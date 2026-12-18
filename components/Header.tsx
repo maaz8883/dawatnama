@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Logo from "@/components/Logo";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site, whatsappLink } from "@/lib/site";
@@ -23,9 +24,8 @@ export default function Header() {
   return (
     <header className={`site-header ${overHero ? "over-hero" : ""} ${menu ? "menu-open" : ""}`}>
       <div className="container header-inner">
-        <Link href="/" className="logo">
-          <span className="logo-mark" aria-hidden>✉</span>
-          {site.name}
+        <Link href="/" className="logo" aria-label={`${site.name} home`}>
+          <Logo />
         </Link>
         <nav className="nav">
           <Link href="/designs">Designs</Link>

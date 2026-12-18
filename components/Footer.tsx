@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Logo from "@/components/Logo";
 import { site, whatsappLink } from "@/lib/site";
 
 export default function Footer() {
@@ -6,7 +7,10 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container footer-grid">
         <div>
-          <p className="logo">{site.name}</p>
+          <Link href="/" className="logo" aria-label={`${site.name} home`}>
+            <Logo size={38} />
+          </Link>
+          <p className="footer-urdu" lang="ur">دعوت بھیجو</p>
           <p className="muted">{site.tagline}.</p>
         </div>
         <div>

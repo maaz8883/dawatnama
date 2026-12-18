@@ -11,6 +11,7 @@ const script = Great_Vibes({ subsets: ["latin"], weight: "400", variable: "--fon
 const urdu = Noto_Nastaliq_Urdu({ subsets: ["arabic"], weight: ["400", "600"], variable: "--font-urdu" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(`https://${site.domain}`),
   title: { default: `${site.name} | ${site.tagline}`, template: `%s | ${site.name}` },
   description:
     "Beautiful animated digital invitations for Mehndi, Baraat, Walima and birthdays. Personalise online and share on WhatsApp.",

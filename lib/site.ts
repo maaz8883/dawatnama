@@ -1,6 +1,7 @@
 // Business details live here. Change these once and the whole site updates.
 export const site = {
-  name: "Dawatnama",
+  name: "DawatBhejo",
+  domain: "dawatbhejo.com",
   tagline: "Animated digital invitations for weddings and birthdays",
   // WhatsApp number in international format, digits only (e.g. 923001234567).
   whatsapp: "923114868883",
