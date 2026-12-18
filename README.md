@@ -20,7 +20,14 @@ Edit `lib/designs.ts`. Each design's look is in `components/Invitation.tsx` (lay
 - `/about`, `/privacy`, `/terms`, `/refund`
 
 ## Phase 2: accounts and dashboard
-- `/login` email login (link or 6-digit code), `/dashboard` customer's invitations, `/dashboard/[id]` edit, pay, publish, share
+- `/login` email login with a 6-digit code, `/dashboard` customer's invitations, `/dashboard/[id]` edit, pay, publish, share
 - `/i/[code]` the guest page; `/i/[code]?e=mehndi` shows one event
-- Database: run `supabase/schema.sql` in the Supabase SQL Editor. Env vars: see `.env.example`.
-- Marking an order paid: Supabase → Table Editor → `invitations` → set `paid` to true. The customer can then publish.
+- Database: MySQL/MariaDB, schema in `db/schema.sql`. Settings: see `.env.example`.
+- Marking an order paid: phpMyAdmin → `invitations` → set `paid` to 1. The customer can then publish.
+
+## Hosting on cPanel
+See `DEPLOY-CPANEL.md`. `scripts/package-cpanel.sh` (also run by GitHub Actions on every push) builds `dawatnama-cpanel.zip`.
+
+## Local development
+    cp .env.example .env.local   # fill in your local MySQL details
+    npm run dev                  # login codes are printed in the terminal when SMTP is not set

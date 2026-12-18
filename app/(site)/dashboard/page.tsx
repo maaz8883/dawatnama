@@ -3,25 +3,24 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import Invitation from "@/components/Invitation";
 import { getDesign, type InviteData } from "@/lib/designs";
-import { coupleTitle } from "@/lib/invite";
-import { createClient } from "@/lib/supabase/server";
+import { coupleTitle, parseInviteData } from "@/lib/invite";
+import { getUser } from "@/lib/auth";
+import { query } from "@/lib/db";
 
 export const metadata: Metadata = { title: "My invitations" };
 
-type Row = { id: string; design_slug: string; data: InviteData; paid: boolean; status: string; updated_at: string };
+type Row = { id: string; design_slug: string; data: InviteData; paid: number; status: string };
 
 export default async function Dashboard() {
-  const supabase = await createClient();
-  if (!supabase) redirect("/login");
-  const { data: claims } = await supabase.auth.getClaims();
-  if (!claims?.claims?.sub) redirect("/login?next=/dashboard");
-  const email = claims.claims.email as string | undefined;
-
-  const { data } = await supabase
-    .from("invitations")
-    .select("id, design_slug, data, paid, status, updated_at")
-    .order("updated_at", { ascending: false });
-  const rows = (data ?? []) as Row[];
+  const user = await getUser();
+  if (!user) redirect("/login?next=/dashboard");
+  const email = user.email;
+  const rows = (
+    await query<Omit<Row, "data"> & { data: string }>(
+      "SELECT id, design_slug, data, paid, status FROM invitations WHERE user_id = ? ORDER BY updated_at DESC",
+      [user.id],
+    )
+  ).map((r) => ({ ...r, data: parseInviteData(r.data) }));
 
   return (
     <section className="section">

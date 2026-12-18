@@ -4,21 +4,23 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import Invitation from "@/components/Invitation";
 import { formatDate, getDesign, type InviteData } from "@/lib/designs";
-import { coupleTitle, eventKeys } from "@/lib/invite";
+import { coupleTitle, eventKeys, parseInviteData } from "@/lib/invite";
 import { site } from "@/lib/site";
-import { createClient } from "@/lib/supabase/server";
+import { dbConfigured, query } from "@/lib/db";
 
 type Params = { params: Promise<{ code: string }>; searchParams: Promise<{ e?: string }> };
 
 const load = cache(async (code: string, eventKey?: string) => {
   if (!/^[0-9a-f]{6,32}$/.test(code)) return null;
-  const supabase = await createClient();
-  if (!supabase) return null;
-  const { data } = await supabase.rpc("get_invitation", { p_code: code });
-  const row = Array.isArray(data) ? data[0] : null;
+  if (!dbConfigured) return null;
+  const [row] = await query<{ design_slug: string; data: string }>(
+    `SELECT design_slug, data FROM invitations
+     WHERE code = ? AND status = 'published' AND (expires_at IS NULL OR expires_at > UTC_TIMESTAMP())`,
+    [code],
+  );
   const design = row && getDesign(row.design_slug);
   if (!row || !design) return null;
-  let invite = row.data as InviteData;
+  let invite = parseInviteData(row.data);
   if (eventKey) {
     const keys = eventKeys(invite.events);
     const only = invite.events.filter((_, i) => keys[i] === eventKey);

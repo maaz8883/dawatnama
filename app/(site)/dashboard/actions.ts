@@ -1,56 +1,77 @@
 "use server";
 
+import { randomBytes, randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
+import { getUser } from "@/lib/auth";
+import { execute, query } from "@/lib/db";
 import { getDesign } from "@/lib/designs";
 import { sanitizeInvite } from "@/lib/invite";
-import { createClient } from "@/lib/supabase/server";
+
+// Every query below is limited to the logged-in customer's own rows (user_id = ?).
+// Customers can never change `paid`; only the business can, from phpMyAdmin.
 
 type Result<T = object> = ({ ok: true } & T) | { ok: false; error: string };
-
-async function client() {
-  const supabase = await createClient();
-  if (!supabase) return null;
-  const { data } = await supabase.auth.getClaims();
-  return data?.claims?.sub ? supabase : null;
-}
+const loggedOut = { ok: false as const, error: "Please log in again." };
 
 export async function createInvitation(designSlug: string, raw: unknown): Promise<Result<{ id: string }>> {
-  const supabase = await client();
-  if (!supabase) return { ok: false, error: "Please log in again." };
-  const design = getDesign(designSlug);
+  const user = await getUser();
+  if (!user) return loggedOut;
+  const design = getDesign(String(designSlug));
   if (!design) return { ok: false, error: "That design no longer exists." };
-  const { data, error } = await supabase
-    .from("invitations")
-    .insert({ design_slug: design.slug, data: sanitizeInvite(raw, design) })
-    .select("id")
-    .single();
-  if (error || !data) return { ok: false, error: "Could not save your invitation. Please try again." };
-  revalidatePath("/dashboard");
-  return { ok: true, id: data.id as string };
+  const id = randomUUID();
+  const data = JSON.stringify(sanitizeInvite(raw, design));
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      await execute("INSERT INTO invitations (id, user_id, design_slug, code, data) VALUES (?, ?, ?, ?, ?)", [
+        id,
+        user.id,
+        design.slug,
+        randomBytes(5).toString("hex"),
+        data,
+      ]);
+      revalidatePath("/dashboard");
+      return { ok: true, id };
+    } catch (err) {
+      // A duplicate link code is astronomically unlikely; try again with a new one.
+      if ((err as { code?: string }).code !== "ER_DUP_ENTRY") break;
+    }
+  }
+  return { ok: false, error: "Could not save your invitation. Please try again." };
 }
 
 export async function saveInvitation(id: string, raw: unknown): Promise<Result> {
-  const supabase = await client();
-  if (!supabase) return { ok: false, error: "Please log in again." };
-  const { data: row } = await supabase.from("invitations").select("design_slug").eq("id", id).maybeSingle();
-  const design = row && getDesign(row.design_slug as string);
+  const user = await getUser();
+  if (!user) return loggedOut;
+  const [row] = await query<{ design_slug: string }>("SELECT design_slug FROM invitations WHERE id = ? AND user_id = ?", [
+    String(id),
+    user.id,
+  ]);
+  const design = row && getDesign(row.design_slug);
   if (!design) return { ok: false, error: "Invitation not found." };
-  const { error } = await supabase.from("invitations").update({ data: sanitizeInvite(raw, design) }).eq("id", id);
-  if (error) return { ok: false, error: "Could not save. Please try again." };
+  await execute("UPDATE invitations SET data = ? WHERE id = ? AND user_id = ?", [
+    JSON.stringify(sanitizeInvite(raw, design)),
+    String(id),
+    user.id,
+  ]);
   revalidatePath(`/dashboard/${id}`);
   revalidatePath("/dashboard");
   return { ok: true };
 }
 
 export async function publishInvitation(id: string): Promise<Result> {
-  const supabase = await client();
-  if (!supabase) return { ok: false, error: "Please log in again." };
-  const { error } = await supabase.from("invitations").update({ status: "published" }).eq("id", id);
-  if (error) {
-    return {
-      ok: false,
-      error: error.message.includes("Payment") ? "We haven't confirmed your payment yet." : "Could not publish. Please try again.",
-    };
+  const user = await getUser();
+  if (!user) return loggedOut;
+  const res = await execute(
+    "UPDATE invitations SET status = 'published', published_at = UTC_TIMESTAMP() WHERE id = ? AND user_id = ? AND paid = 1 AND status = 'draft'",
+    [String(id), user.id],
+  );
+  if (res.affectedRows !== 1) {
+    const [row] = await query<{ paid: number; status: string }>("SELECT paid, status FROM invitations WHERE id = ? AND user_id = ?", [
+      String(id),
+      user.id,
+    ]);
+    if (!row) return { ok: false, error: "Invitation not found." };
+    if (!row.paid) return { ok: false, error: "We haven't confirmed your payment yet." };
   }
   revalidatePath(`/dashboard/${id}`);
   revalidatePath("/dashboard");
@@ -58,10 +79,13 @@ export async function publishInvitation(id: string): Promise<Result> {
 }
 
 export async function deleteInvitation(id: string): Promise<Result> {
-  const supabase = await client();
-  if (!supabase) return { ok: false, error: "Please log in again." };
-  const { error, count } = await supabase.from("invitations").delete({ count: "exact" }).eq("id", id);
-  if (error || !count) return { ok: false, error: "Only unpaid drafts can be deleted." };
+  const user = await getUser();
+  if (!user) return loggedOut;
+  const res = await execute("DELETE FROM invitations WHERE id = ? AND user_id = ? AND paid = 0 AND status = 'draft'", [
+    String(id),
+    user.id,
+  ]);
+  if (res.affectedRows !== 1) return { ok: false, error: "Only unpaid drafts can be deleted." };
   revalidatePath("/dashboard");
   return { ok: true };
 }

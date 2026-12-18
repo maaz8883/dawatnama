@@ -41,3 +41,8 @@ export function eventKeys(events: InviteEvent[]) {
 export function coupleTitle(data: InviteData, isBirthday: boolean) {
   return isBirthday ? `${data.nameA || "Birthday"}'s birthday` : `${data.nameA || "?"} & ${data.nameB || "?"}`;
 }
+
+/** Invitation data from MySQL: a JSON string (LONGTEXT) or an already-parsed object (JSON column). */
+export function parseInviteData(value: unknown): InviteData {
+  return (typeof value === "string" ? JSON.parse(value) : value) as InviteData;
+}

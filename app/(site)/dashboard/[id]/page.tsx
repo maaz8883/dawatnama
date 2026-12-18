@@ -1,31 +1,31 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import InvitationManager from "@/components/InvitationManager";
-import { getDesign, type InviteData } from "@/lib/designs";
-import { createClient } from "@/lib/supabase/server";
+import { getDesign } from "@/lib/designs";
+import { parseInviteData } from "@/lib/invite";
+import { getUser } from "@/lib/auth";
+import { query } from "@/lib/db";
 
 export const metadata: Metadata = { title: "Edit invitation" };
 
 export default async function ManageInvitation({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const supabase = await createClient();
-  if (!supabase) redirect("/login");
-  if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
-  const { data: row } = await supabase
-    .from("invitations")
-    .select("id, design_slug, data, paid, status, code")
-    .eq("id", id)
-    .maybeSingle();
-  const design = row && getDesign(row.design_slug as string);
+  const user = await getUser();
+  if (!user) redirect(`/login?next=/dashboard/${encodeURIComponent(id)}`);
+  const [row] = await query<{ id: string; design_slug: string; data: string; paid: number; status: string; code: string }>(
+    "SELECT id, design_slug, data, paid, status, code FROM invitations WHERE id = ? AND user_id = ?",
+    [id, user.id],
+  );
+  const design = row && getDesign(row.design_slug);
   if (!row || !design) notFound();
   return (
     <InvitationManager
-      id={row.id as string}
+      id={row.id}
       design={design}
-      initial={row.data as InviteData}
-      paid={row.paid as boolean}
+      initial={parseInviteData(row.data)}
+      paid={Boolean(row.paid)}
       published={row.status === "published"}
-      code={row.code as string}
+      code={row.code}
     />
   );
 }
