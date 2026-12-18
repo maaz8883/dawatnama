@@ -1,17 +1,17 @@
 import type { InviteData } from "@/lib/designs";
 
-// The customer's details are kept in the browser between the preview and the order form.
+// The customer's details are kept in this browser between the preview, the order form and login.
 const key = (slug: string) => `invite-draft:${slug}`;
 
 export function saveDraft(slug: string, data: InviteData) {
   try {
-    sessionStorage.setItem(key(slug), JSON.stringify(data));
+    localStorage.setItem(key(slug), JSON.stringify(data));
   } catch {}
 }
 
 export function loadDraft(slug: string): InviteData | null {
   try {
-    const raw = sessionStorage.getItem(key(slug));
+    const raw = localStorage.getItem(key(slug));
     return raw ? (JSON.parse(raw) as InviteData) : null;
   } catch {
     return null;

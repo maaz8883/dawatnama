@@ -1,0 +1,43 @@
+import type { Design, InviteData, InviteEvent } from "@/lib/designs";
+
+const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+
+/** Cleans data coming from the browser before it is saved. */
+export function sanitizeInvite(raw: unknown, design: Design): InviteData {
+  const r = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  const isBirthday = design.category === "birthday";
+  const rawEvents = Array.isArray(r.events) ? r.events : [];
+  const events: InviteEvent[] = rawEvents.slice(0, isBirthday ? 1 : 4).map((e) => {
+    const ev = (e && typeof e === "object" ? e : {}) as Record<string, unknown>;
+    const date = str(ev.date, 10);
+    return {
+      name: str(ev.name, 30) || "Event",
+      date: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : "",
+      time: str(ev.time, 12),
+      venue: str(ev.venue, 80),
+    };
+  });
+  const age = Number(r.age);
+  return {
+    wording: r.wording === "general" ? "general" : "muslim",
+    nameA: str(r.nameA, 30),
+    ...(isBirthday ? { age: Number.isFinite(age) ? Math.min(100, Math.max(1, Math.round(age))) : 1 } : { nameB: str(r.nameB, 30) }),
+    hosts: str(r.hosts, 60),
+    events: events.length ? events : design.sample.events,
+  };
+}
+
+/** A short, stable key per event, used in per-event links (?e=mehndi). */
+export function eventKeys(events: InviteEvent[]) {
+  const seen = new Map<string, number>();
+  return events.map((e) => {
+    const base = e.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "event";
+    const n = (seen.get(base) ?? 0) + 1;
+    seen.set(base, n);
+    return n === 1 ? base : `${base}-${n}`;
+  });
+}
+
+export function coupleTitle(data: InviteData, isBirthday: boolean) {
+  return isBirthday ? `${data.nameA || "Birthday"}'s birthday` : `${data.nameA || "?"} & ${data.nameB || "?"}`;
+}

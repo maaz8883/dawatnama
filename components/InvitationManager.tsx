@@ -1,0 +1,190 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState, useTransition } from "react";
+import { deleteInvitation, publishInvitation, saveInvitation } from "@/app/(site)/dashboard/actions";
+import Invitation from "@/components/Invitation";
+import InviteForm from "@/components/InviteForm";
+import type { Design, InviteData } from "@/lib/designs";
+import { coupleTitle, eventKeys } from "@/lib/invite";
+import { formatPrice, site, whatsappLink } from "@/lib/site";
+
+type Props = { id: string; design: Design; initial: InviteData; paid: boolean; published: boolean; code: string };
+
+export default function InvitationManager({ id, design, initial, paid, published, code }: Props) {
+  const router = useRouter();
+  const isBirthday = design.category === "birthday";
+  const [data, setData] = useState(initial);
+  const [saved, setSaved] = useState(initial);
+  const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+  const [pending, start] = useTransition();
+  const [origin, setOrigin] = useState("");
+  const dirty = JSON.stringify(data) !== JSON.stringify(saved);
+
+  useEffect(() => setOrigin(location.origin), []);
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
+
+  const save = () =>
+    new Promise<boolean>((resolve) =>
+      start(async () => {
+        const res = await saveInvitation(id, data);
+        if (res.ok) {
+          setSaved(data);
+          setMessage({ kind: "ok", text: published ? "Saved. Your guests now see the new details." : "Saved." });
+        } else setMessage({ kind: "error", text: res.error });
+        resolve(res.ok);
+      }),
+    );
+
+  const publish = () =>
+    start(async () => {
+      if (dirty && !(await save())) return;
+      const res = await publishInvitation(id);
+      if (res.ok) {
+        setMessage({ kind: "ok", text: "Your invitation is live! Share the links below." });
+        router.refresh();
+      } else setMessage({ kind: "error", text: res.error });
+    });
+
+  const remove = () => {
+    if (!confirm("Delete this draft? This cannot be undone.")) return;
+    start(async () => {
+      const res = await deleteInvitation(id);
+      if (res.ok) router.replace("/dashboard");
+      else setMessage({ kind: "error", text: res.error });
+    });
+  };
+
+  const title = coupleTitle(saved, isBirthday);
+  const payMessage = `Assalam o Alaikum ${site.name}! I'd like to pay for my invitation.\n\n*Invitation ID:* ${code}\n*Design:* ${design.name} (${design.tier}), ${formatPrice(design.price)}\n*For:* ${title}\n\nPlease send me the payment details.`;
+  const keys = eventKeys(saved.events);
+  const links = [
+    { label: isBirthday ? "Invitation link" : "Full wedding (all events)", url: `${origin}/i/${code}` },
+    ...(isBirthday || saved.events.length < 2
+      ? []
+      : saved.events.map((e, i) => ({ label: `${e.name} only`, url: `${origin}/i/${code}?e=${keys[i]}` }))),
+  ];
+
+  return (
+    <section className="section editor">
+      <div className="container editor-grid">
+        <div className="editor-preview">
+          <Invitation theme={design.theme} data={data} startOpen />
+          <p className="muted small">Live preview</p>
+        </div>
+
+        <div className="editor-panel">
+          <Link href="/dashboard" className="link small">← My invitations</Link>
+          <h1>{title}</h1>
+          <p className="muted">
+            {design.name} · {design.tier} · {formatPrice(design.price)}
+          </p>
+
+          <ol className="progress">
+            <li className="done">Details</li>
+            <li className={paid ? "done" : "current"}>Payment</li>
+            <li className={published ? "done" : paid ? "current" : ""}>Publish</li>
+            <li className={published ? "current" : ""}>Share</li>
+          </ol>
+
+          {message && <p className={`notice ${message.kind === "error" ? "notice-error" : ""}`}>{message.text}</p>}
+
+          {!paid && (
+            <div className="step-box">
+              <h2 className="panel-title">Pay to publish</h2>
+              <p className="muted">
+                Send us a message on WhatsApp and we&apos;ll reply with bank transfer, Easypaisa or JazzCash details. Once we confirm
+                your payment, the <b>Publish</b> button below unlocks. You can keep editing in the meantime.
+              </p>
+              <div className="cta-row">
+                <a className="btn" href={whatsappLink(payMessage)} target="_blank" rel="noreferrer">
+                  Pay via WhatsApp
+                </a>
+                <button className="btn btn-ghost" onClick={() => router.refresh()} disabled={pending}>
+                  I&apos;ve paid, check again
+                </button>
+              </div>
+              <p className="muted small">Your invitation ID: <b>{code}</b></p>
+            </div>
+          )}
+
+          {paid && !published && (
+            <div className="step-box">
+              <h2 className="panel-title">Payment received. Ready to go live</h2>
+              <p className="muted">Check your details one last time, then publish to get your share links.</p>
+              <button className="btn btn-large" onClick={publish} disabled={pending}>
+                {pending ? "Publishing…" : "Publish invitation"}
+              </button>
+            </div>
+          )}
+
+          {published && (
+            <div className="step-box">
+              <h2 className="panel-title">Share your invitation</h2>
+              <p className="muted">
+                {links.length > 1
+                  ? "Send the full link to close family, or a single-event link so guests only see the event they're invited to."
+                  : "Send this link to your guests."}
+              </p>
+              <ul className="share-links">
+                {links.map((l) => (
+                  <ShareLink key={l.url} label={l.label} url={l.url} title={title} />
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <h2 className="panel-title">Edit details</h2>
+          <InviteForm data={data} onChange={setData} isBirthday={isBirthday} />
+          <div className="save-bar">
+            <button className="btn btn-large" onClick={save} disabled={pending || !dirty}>
+              {pending ? "Saving…" : dirty ? "Save changes" : "All changes saved"}
+            </button>
+            {dirty && (
+              <button className="link" onClick={() => setData(saved)} disabled={pending}>
+                Undo changes
+              </button>
+            )}
+          </div>
+
+          {!paid && (
+            <button className="link danger delete" onClick={remove} disabled={pending}>
+              Delete this draft
+            </button>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ShareLink({ label, url, title }: { label: string; url: string; title: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      prompt("Copy this link:", url);
+    }
+  };
+  const share = `https://wa.me/?text=${encodeURIComponent(`You're invited! ${title}\n${url}`)}`;
+  return (
+    <li>
+      <span className="share-label">{label}</span>
+      <code className="share-url">{url}</code>
+      <span className="cta-row">
+        <button className="btn btn-small btn-ghost" onClick={copy}>{copied ? "Copied ✓" : "Copy"}</button>
+        <a className="btn btn-small" href={share} target="_blank" rel="noreferrer">WhatsApp</a>
+        <a className="link small" href={url} target="_blank" rel="noreferrer">Open</a>
+      </span>
+    </li>
+  );
+}

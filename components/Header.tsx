@@ -12,6 +12,7 @@ export default function Header() {
           <Link href="/designs">Designs</Link>
           <Link href="/#pricing">Pricing</Link>
           <Link href="/#faq">FAQ</Link>
+          <Link href="/dashboard">My invitations</Link>
           <a className="btn btn-small" href={whatsappLink(`Assalam o Alaikum! I'd like to know more about ${site.name} invitations.`)} target="_blank" rel="noreferrer">
             WhatsApp us
           </a>
