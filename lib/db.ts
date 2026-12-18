@@ -3,6 +3,7 @@ import mysql from "mysql2/promise";
 
 // Database settings come from environment variables (cPanel → Setup Node.js App → Environment variables):
 // DB_HOST (usually localhost), DB_PORT (3306), DB_NAME, DB_USER, DB_PASSWORD
+// DB_SSL=true for cloud databases that require an encrypted connection (e.g. TiDB Cloud during development).
 export const dbConfigured = Boolean(process.env.DB_NAME && process.env.DB_USER);
 
 const globalForDb = globalThis as unknown as { dawatnamaPool?: mysql.Pool };
@@ -19,6 +20,7 @@ function createPool() {
     connectionLimit: 5, // shared hosting allows only a few connections
     waitForConnections: true,
     enableKeepAlive: true,
+    ...(process.env.DB_SSL === "true" ? { ssl: { minVersion: "TLSv1.2", rejectUnauthorized: true } } : {}),
   });
   // Store and compare all times in UTC.
   pool.on("connection", (conn) => {
