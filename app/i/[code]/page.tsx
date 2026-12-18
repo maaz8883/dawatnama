@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
-import Invitation from "@/components/Invitation";
+import InviteExperience from "@/components/experience/InviteExperience";
 import { formatDate, getDesign, type InviteData } from "@/lib/designs";
 import { coupleTitle, eventKeys, parseInviteData } from "@/lib/invite";
-import { site } from "@/lib/site";
 import { dbConfigured, query } from "@/lib/db";
 
 type Params = { params: Promise<{ code: string }>; searchParams: Promise<{ e?: string }> };
@@ -46,13 +44,8 @@ export default async function GuestInvitation({ params, searchParams }: Params) 
   if (!found) notFound();
   const { design, invite } = found;
   return (
-    <main className={`guest-page guest-${design.theme}`}>
-      <div className="guest-card">
-        <Invitation theme={design.theme} data={invite} />
-      </div>
-      <Link href="/" className="made-with">
-        Made with {site.name}
-      </Link>
+    <main className={`guest-page2 guest-${design.theme}`}>
+      <InviteExperience theme={design.theme} data={invite} scroller="window" />
     </main>
   );
 }

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import Invitation from "@/components/Invitation";
+import InviteExperience from "@/components/experience/InviteExperience";
+import PhoneFrame from "@/components/experience/PhoneFrame";
 import InviteForm from "@/components/InviteForm";
 import type { Design, InviteData } from "@/lib/designs";
 import { loadDraft, saveDraft } from "@/lib/draft";
@@ -25,9 +26,14 @@ export default function Editor({ design }: { design: Design }) {
     <section className="section editor">
       <div className="container editor-grid">
         <div className="editor-preview">
-          <Invitation key={replayKey} theme={design.theme} data={data} />
+          <PhoneFrame>
+            <div className="phone-app">
+              <InviteExperience key={replayKey} theme={design.theme} data={data} demo />
+            </div>
+          </PhoneFrame>
+          <p className="muted small">Hold the seal to open, then scroll inside the phone.</p>
           <button className="link replay" onClick={() => setReplayKey((k) => k + 1)}>
-            ↺ Replay opening
+            ↺ Close the envelope again
           </button>
         </div>
 

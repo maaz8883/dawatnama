@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Great_Vibes, Inter, Noto_Nastaliq_Urdu, Playfair_Display } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
+import "./experience.css";
+import "./home.css";
 
 const serif = Playfair_Display({ subsets: ["latin"], variable: "--font-serif" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });

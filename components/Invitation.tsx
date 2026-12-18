@@ -83,13 +83,13 @@ export default function Invitation({ theme, data, compact = false, startOpen = f
   );
 }
 
-function initials(d: InviteData) {
+export function initials(d: InviteData) {
   const a = (d.nameA || "?").trim()[0] ?? "?";
   const b = d.nameB ? (d.nameB.trim()[0] ?? "") : "";
   return b ? `${a}&${b}` : a;
 }
 
-function parseTime(time: string) {
+export function parseTime(time: string) {
   const m = time.trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i);
   if (!m) return [19, 0];
   let h = Number(m[1]);
@@ -100,7 +100,7 @@ function parseTime(time: string) {
   return [h, min];
 }
 
-function Countdown({ date, time }: { date: string; time: string }) {
+export function Countdown({ date, time }: { date: string; time: string }) {
   const target = useMemo(() => {
     const [h, m] = parseTime(time);
     const d = new Date(date + "T00:00:00");
@@ -137,7 +137,7 @@ function Countdown({ date, time }: { date: string; time: string }) {
 }
 
 /** Theme-specific ornaments drawn behind the card text. */
-function Decor({ theme }: { theme: Theme }) {
+export function Decor({ theme }: { theme: Theme }) {
   switch (theme) {
     case "mehrab":
       return (

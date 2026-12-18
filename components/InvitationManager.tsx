@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { deleteInvitation, publishInvitation, saveInvitation } from "@/app/(site)/dashboard/actions";
-import Invitation from "@/components/Invitation";
+import InviteExperience from "@/components/experience/InviteExperience";
+import PhoneFrame from "@/components/experience/PhoneFrame";
 import InviteForm from "@/components/InviteForm";
 import type { Design, InviteData } from "@/lib/designs";
 import { coupleTitle, eventKeys } from "@/lib/invite";
@@ -75,8 +76,12 @@ export default function InvitationManager({ id, design, initial, paid, published
     <section className="section editor">
       <div className="container editor-grid">
         <div className="editor-preview">
-          <Invitation theme={design.theme} data={data} startOpen />
-          <p className="muted small">Live preview</p>
+          <PhoneFrame>
+            <div className="phone-app">
+              <InviteExperience theme={design.theme} data={data} startOpen demo />
+            </div>
+          </PhoneFrame>
+          <p className="muted small">Live preview · scroll inside the phone</p>
         </div>
 
         <div className="editor-panel">
