@@ -1,0 +1,174 @@
+export type Category = "wedding" | "birthday";
+export type Tier = "Essential" | "Premium" | "Signature" | "Birthday";
+export type Theme = "mehrab" | "gulposh" | "sitara" | "saada" | "ghubbare";
+export type Wording = "muslim" | "general";
+
+export type InviteEvent = {
+  name: string;
+  date: string; // ISO date, e.g. 2027-01-14
+  time: string; // e.g. 7:00 PM
+  venue: string;
+};
+
+export type InviteData = {
+  wording: Wording;
+  nameA: string;
+  nameB?: string; // second partner, weddings only
+  age?: number; // birthdays only
+  hosts: string;
+  events: InviteEvent[];
+};
+
+export type Design = {
+  slug: string;
+  name: string;
+  category: Category;
+  tier: Tier;
+  theme: Theme;
+  price: number;
+  originalPrice: number;
+  summary: string;
+  swatch: [string, string, string]; // background, accent, text
+  sample: InviteData;
+};
+
+const weddingEvents: InviteEvent[] = [
+  { name: "Mehndi", date: "2027-01-14", time: "7:00 PM", venue: "Gulberg Marquee, Lahore" },
+  { name: "Baraat", date: "2027-01-15", time: "8:00 PM", venue: "Royal Palm Hall, Lahore" },
+  { name: "Walima", date: "2027-01-16", time: "8:00 PM", venue: "Pearl Banquet, Lahore" },
+];
+
+export const designs: Design[] = [
+  {
+    slug: "shahi-mehrab",
+    name: "Shahi Mehrab",
+    category: "wedding",
+    tier: "Signature",
+    theme: "mehrab",
+    price: 6500,
+    originalPrice: 12000,
+    summary: "Deep maroon and antique gold under a Mughal arch, with lanterns that glow as the card opens.",
+    swatch: ["#5b1220", "#d4a64a", "#f7e9c8"],
+    sample: {
+      wording: "muslim",
+      nameA: "Hamza",
+      nameB: "Mahnoor",
+      hosts: "Mr. & Mrs. Tariq Mehmood",
+      events: weddingEvents,
+    },
+  },
+  {
+    slug: "gulposh",
+    name: "Gulposh",
+    category: "wedding",
+    tier: "Premium",
+    theme: "gulposh",
+    price: 4500,
+    originalPrice: 8000,
+    summary: "Soft blush florals and sage leaves that bloom across the card. Made for Mehndi and daytime events.",
+    swatch: ["#fbeee9", "#c9707d", "#4a3b3e"],
+    sample: {
+      wording: "muslim",
+      nameA: "Usman",
+      nameB: "Areeba",
+      hosts: "The Siddiqui & Qureshi families",
+      events: weddingEvents.slice(0, 2),
+    },
+  },
+  {
+    slug: "sitara",
+    name: "Sitara",
+    category: "wedding",
+    tier: "Premium",
+    theme: "sitara",
+    price: 4500,
+    originalPrice: 8000,
+    summary: "A midnight sky with drifting stars and clean modern type, for couples who like it understated.",
+    swatch: ["#0f1a33", "#e8c77a", "#eef1f8"],
+    sample: {
+      wording: "general",
+      nameA: "Daniyal",
+      nameB: "Hira",
+      hosts: "Together with their families",
+      events: weddingEvents.slice(1),
+    },
+  },
+  {
+    slug: "saada",
+    name: "Saada",
+    category: "wedding",
+    tier: "Essential",
+    theme: "saada",
+    price: 2000,
+    originalPrice: 3500,
+    summary: "Ivory paper, a fine gold border and nothing else. Simple, elegant and quick to share.",
+    swatch: ["#faf6ee", "#b08d57", "#2f2a24"],
+    sample: {
+      wording: "muslim",
+      nameA: "Bilal",
+      nameB: "Sana",
+      hosts: "Mr. & Mrs. Abdul Rehman",
+      events: [weddingEvents[2]],
+    },
+  },
+  {
+    slug: "ghubbare",
+    name: "Ghubbare",
+    category: "birthday",
+    tier: "Birthday",
+    theme: "ghubbare",
+    price: 1800,
+    originalPrice: 3000,
+    summary: "Bright balloons float up and confetti falls. A cheerful card for kids' birthdays.",
+    swatch: ["#fff6e0", "#ff7a59", "#2b2d42"],
+    sample: {
+      wording: "general",
+      nameA: "Ayaan",
+      age: 5,
+      hosts: "Ayaan's parents",
+      events: [{ name: "Birthday Party", date: "2027-02-20", time: "4:00 PM", venue: "Fun Zone, DHA Karachi" }],
+    },
+  },
+];
+
+export function getDesign(slug: string) {
+  return designs.find((d) => d.slug === slug);
+}
+
+export const tiers: { name: Exclude<Tier, "Birthday">; blurb: string; features: string[] }[] = [
+  {
+    name: "Essential",
+    blurb: "One elegant card for one event.",
+    features: ["1 event", "Animated opening", "Venue map link", "Share on WhatsApp", "Live for 30 days"],
+  },
+  {
+    name: "Premium",
+    blurb: "The full wedding, every event in one card.",
+    features: [
+      "Up to 4 events",
+      "Separate link for each event",
+      "Background music",
+      "Countdown timer",
+      "English & Urdu wording",
+      "Live for 90 days",
+    ],
+  },
+  {
+    name: "Signature",
+    blurb: "Our richest designs and personal guest links.",
+    features: [
+      "Everything in Premium",
+      "Personal link for each guest",
+      "RSVP & guest wishes",
+      "Photo gallery",
+      "Priority WhatsApp support",
+      "Live for 1 year",
+    ],
+  },
+];
+
+export function formatDate(iso: string) {
+  const d = new Date(iso + "T00:00:00");
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+}
