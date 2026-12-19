@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import Invitation from "@/components/Invitation";
 import { getDesign, type InviteData } from "@/lib/designs";
 import { coupleTitle, parseInviteData } from "@/lib/invite";
+import { getAdmin } from "@/lib/admin";
 import { getUser } from "@/lib/auth";
 import { query } from "@/lib/db";
 
@@ -15,6 +16,7 @@ export default async function Dashboard() {
   const user = await getUser();
   if (!user) redirect("/login?next=/dashboard");
   const email = user.email;
+  const isAdmin = Boolean(await getAdmin());
   const rows = (
     await query<Omit<Row, "data"> & { data: string }>(
       "SELECT id, design_slug, data, paid, status FROM invitations WHERE user_id = ? ORDER BY updated_at DESC",
@@ -31,6 +33,7 @@ export default async function Dashboard() {
             {email && <p className="muted small">Logged in as {email}</p>}
           </div>
           <div className="cta-row">
+            {isAdmin && <Link className="btn btn-ghost" href="/admin">Admin panel</Link>}
             <Link className="btn" href="/designs">+ New invitation</Link>
             <form action="/auth/signout" method="post">
               <button className="btn btn-ghost">Log out</button>

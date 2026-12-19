@@ -7,6 +7,7 @@ import { deleteInvitation, publishInvitation, saveInvitation } from "@/app/(site
 import InviteExperience from "@/components/experience/InviteExperience";
 import PhoneFrame from "@/components/experience/PhoneFrame";
 import GuestsPanel from "@/components/dashboard/GuestsPanel";
+import PaymentBox, { type Account, type CustomerPayment } from "@/components/dashboard/PaymentBox";
 import RepliesPanel from "@/components/dashboard/RepliesPanel";
 import InviteForm from "@/components/InviteForm";
 import type { GuestRow, ReplyRow } from "@/lib/guest-data";
@@ -24,9 +25,11 @@ type Props = {
   guests: GuestRow[];
   guestsReady: boolean;
   replies: ReplyRow[];
+  accounts: Account[];
+  payments: CustomerPayment[] | null;
 };
 
-export default function InvitationManager({ id, design, initial, paid, published, code, guests, guestsReady, replies }: Props) {
+export default function InvitationManager({ id, design, initial, paid, published, code, guests, guestsReady, replies, accounts, payments }: Props) {
   const router = useRouter();
   const isBirthday = design.category === "birthday";
   const [data, setData] = useState(initial);
@@ -114,22 +117,7 @@ export default function InvitationManager({ id, design, initial, paid, published
           {message && <p className={`notice ${message.kind === "error" ? "notice-error" : ""}`}>{message.text}</p>}
 
           {!paid && (
-            <div className="step-box">
-              <h2 className="panel-title">Pay to publish</h2>
-              <p className="muted">
-                Send us a message on WhatsApp and we&apos;ll reply with bank transfer, Easypaisa or JazzCash details. Once we confirm
-                your payment, the <b>Publish</b> button below unlocks. You can keep editing in the meantime.
-              </p>
-              <div className="cta-row">
-                <a className="btn" href={whatsappLink(payMessage)} target="_blank" rel="noreferrer">
-                  Pay via WhatsApp
-                </a>
-                <button className="btn btn-ghost" onClick={() => router.refresh()} disabled={pending}>
-                  I&apos;ve paid, check again
-                </button>
-              </div>
-              <p className="muted small">Your invitation ID: <b>{code}</b></p>
-            </div>
+            <PaymentBox invitationId={id} price={design.price} code={code} payMessage={payMessage} accounts={accounts} payments={payments} />
           )}
 
           {paid && !published && (

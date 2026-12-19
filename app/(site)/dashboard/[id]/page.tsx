@@ -6,6 +6,7 @@ import { parseInviteData } from "@/lib/invite";
 import { getUser } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { loadGuestsAndReplies } from "@/lib/guest-data";
+import { isMissingPayments, payAccounts } from "@/lib/payments";
 
 export const metadata: Metadata = { title: "Edit invitation" };
 
@@ -20,6 +21,14 @@ export default async function ManageInvitation({ params }: { params: Promise<{ i
   const design = row && getDesign(row.design_slug);
   if (!row || !design) notFound();
   const { guests, replies, ready } = await loadGuestsAndReplies(row.id);
+  let payments: { method: string; amount: number; reference: string; status: string; note: string }[] | null = null;
+  if (!row.paid) {
+    try {
+      payments = await query("SELECT method, amount, reference, status, note FROM payments WHERE invitation_id = ? ORDER BY created_at DESC LIMIT 5", [row.id]);
+    } catch (err) {
+      if (!isMissingPayments(err)) throw err;
+    }
+  }
   return (
     <InvitationManager
       id={row.id}
@@ -30,6 +39,8 @@ export default async function ManageInvitation({ params }: { params: Promise<{ i
       code={row.code}
       guests={guests}
       guestsReady={ready}
+      accounts={payAccounts()}
+      payments={payments}
       replies={replies}
     />
   );
