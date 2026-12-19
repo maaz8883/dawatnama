@@ -31,3 +31,10 @@ See `DEPLOY-CPANEL.md`. `scripts/package-cpanel.sh` (also run by GitHub Actions 
 ## Local development
     cp .env.example .env.local   # fill in your local MySQL details
     npm run dev                  # login codes are printed in the terminal when SMTP is not set
+
+## Phase 3: guests and replies
+
+- Every guest can have a private link `/i/<invitation code>/<guest code>` that greets them by name and shows only the events ticked for them.
+- Guests reply inside the invitation (coming or not, which events, how many, a dua or message). A guest with a private link can change their reply.
+- The dashboard shows the counts per event, every reply, and a **Download for Excel** button (CSV).
+- **Existing databases:** run `db/migrations/002_guests_rsvps.sql` once (TiDB SQL Editor or phpMyAdmin). New databases get these tables from `db/schema.sql`.

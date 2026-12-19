@@ -6,14 +6,26 @@ import { useEffect, useState, useTransition } from "react";
 import { deleteInvitation, publishInvitation, saveInvitation } from "@/app/(site)/dashboard/actions";
 import InviteExperience from "@/components/experience/InviteExperience";
 import PhoneFrame from "@/components/experience/PhoneFrame";
+import GuestsPanel from "@/components/dashboard/GuestsPanel";
+import RepliesPanel from "@/components/dashboard/RepliesPanel";
 import InviteForm from "@/components/InviteForm";
+import type { GuestRow, ReplyRow } from "@/lib/guest-data";
 import type { Design, InviteData } from "@/lib/designs";
 import { coupleTitle, eventKeys } from "@/lib/invite";
 import { formatPrice, site, whatsappLink } from "@/lib/site";
 
-type Props = { id: string; design: Design; initial: InviteData; paid: boolean; published: boolean; code: string };
+type Props = {
+  id: string;
+  design: Design;
+  initial: InviteData;
+  paid: boolean;
+  published: boolean;
+  code: string;
+  guests: GuestRow[];
+  replies: ReplyRow[];
+};
 
-export default function InvitationManager({ id, design, initial, paid, published, code }: Props) {
+export default function InvitationManager({ id, design, initial, paid, published, code, guests, replies }: Props) {
   const router = useRouter();
   const isBirthday = design.category === "birthday";
   const [data, setData] = useState(initial);
@@ -145,6 +157,10 @@ export default function InvitationManager({ id, design, initial, paid, published
             </div>
           )}
 
+          {published && <RepliesPanel invitationId={id} data={saved} guests={guests} replies={replies} />}
+          <GuestsPanel invitationId={id} code={code} data={saved} title={title} published={published} guests={guests} replies={replies} />
+
+          <div className="edit-block">
           <h2 className="panel-title">Edit details</h2>
           <InviteForm data={data} onChange={setData} isBirthday={isBirthday} />
           <div className="save-bar">
@@ -156,6 +172,7 @@ export default function InvitationManager({ id, design, initial, paid, published
                 Undo changes
               </button>
             )}
+          </div>
           </div>
 
           {!paid && (

@@ -5,6 +5,7 @@ import { getDesign } from "@/lib/designs";
 import { parseInviteData } from "@/lib/invite";
 import { getUser } from "@/lib/auth";
 import { query } from "@/lib/db";
+import { loadGuestsAndReplies } from "@/lib/guest-data";
 
 export const metadata: Metadata = { title: "Edit invitation" };
 
@@ -18,6 +19,7 @@ export default async function ManageInvitation({ params }: { params: Promise<{ i
   );
   const design = row && getDesign(row.design_slug);
   if (!row || !design) notFound();
+  const { guests, replies } = await loadGuestsAndReplies(row.id);
   return (
     <InvitationManager
       id={row.id}
@@ -26,6 +28,8 @@ export default async function ManageInvitation({ params }: { params: Promise<{ i
       paid={Boolean(row.paid)}
       published={row.status === "published"}
       code={row.code}
+      guests={guests}
+      replies={replies}
     />
   );
 }

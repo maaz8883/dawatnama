@@ -504,3 +504,19 @@
 .env-doors .env-hint { color: var(--ink); }
 .is-opening .env-doors::after { opacity: 0; transition: opacity 0.3s; }
 .exp-closing { padding-top: 24cqw; }
+
+/* RSVP: answer, inputs */
+.rsvp-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; width: 100%; padding: 1cqw; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+.rsvp-choice button { padding: 2.8cqw 2cqw; border-radius: 99px; border: 0; background: none; color: var(--ink); font: 600 3.3cqw var(--font-sans), sans-serif; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.rsvp-choice button.on { background: var(--accent); color: var(--bg-solid, #fff); }
+.rsvp-input {
+  width: 100%; padding: 3cqw 4cqw; border-radius: 3cqw; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--bg-solid, #fff) 55%, transparent); color: var(--ink); font: 400 3.6cqw var(--font-sans), sans-serif; resize: none;
+}
+.rsvp-input::placeholder { color: color-mix(in srgb, var(--ink) 55%, transparent); }
+.rsvp-input:focus { outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 1px; }
+.rsvp-error { color: #d8452f; font-size: 3.3cqw; margin: -2cqw 0 0; font-weight: 600; }
+.rsvp-send:disabled { opacity: 0.6; cursor: wait; }
+.rsvp-thanks.small { font-size: 10cqw; }
+.link-btn { margin-top: 4cqw; background: none; border: 0; padding: 1cqw; color: var(--accent); font: 600 3.4cqw var(--font-sans), sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.exp-window .rsvp-input { font-size: max(16px, 3.6cqw); } /* stops iPhone zooming into the field */

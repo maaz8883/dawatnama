@@ -1,0 +1,33 @@
+import "server-only";
+import { query } from "@/lib/db";
+import { parseKeys } from "@/lib/guests";
+
+export type GuestRow = { id: string; code: string; name: string; phone: string; events: string[] };
+export type ReplyRow = { id: string; guestId: string | null; name: string; attending: boolean; events: string[]; party: number; message: string; at: string };
+
+/** A customer's guests and replies for one invitation. Call only after checking the invitation is theirs. */
+export async function loadGuestsAndReplies(invitationId: string) {
+  const [guests, replies] = await Promise.all([
+    query<{ id: string; code: string; name: string; phone: string; events: string }>(
+      "SELECT id, code, name, phone, events FROM guests WHERE invitation_id = ? ORDER BY created_at, name",
+      [invitationId],
+    ),
+    query<{ id: string; guest_id: string | null; name: string; attending: number; events: string; party: number; message: string; updated_at: Date | string }>(
+      "SELECT id, guest_id, name, attending, events, party, message, updated_at FROM rsvps WHERE invitation_id = ? ORDER BY updated_at DESC",
+      [invitationId],
+    ),
+  ]);
+  return {
+    guests: guests.map<GuestRow>((g) => ({ id: g.id, code: g.code, name: g.name, phone: g.phone, events: parseKeys(g.events) })),
+    replies: replies.map<ReplyRow>((r) => ({
+      id: r.id,
+      guestId: r.guest_id,
+      name: r.name,
+      attending: Boolean(r.attending),
+      events: parseKeys(r.events),
+      party: Number(r.party),
+      message: r.message,
+      at: new Date(typeof r.updated_at === "string" ? r.updated_at.replace(" ", "T") + "Z" : r.updated_at).toISOString(),
+    })),
+  };
+}

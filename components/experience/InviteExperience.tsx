@@ -5,7 +5,8 @@ import { Decor, initials } from "@/components/Invitation";
 import { Bird, Confetti, Diya, DoorPanel, FlipCountdown, Lantern, Sparks, StarDial } from "@/components/experience/scenes";
 import { calendarLink, mapLink } from "@/lib/calendar";
 import { formatDate, type InviteData, type Theme } from "@/lib/designs";
-import { coupleTitle } from "@/lib/invite";
+import type { Reply, RsvpInput } from "@/lib/guests";
+import { coupleTitle, eventKeys } from "@/lib/invite";
 import { site } from "@/lib/site";
 import { getSound, type Sfx } from "@/lib/sound";
 import { urduName } from "@/lib/urdu";
@@ -33,9 +34,15 @@ type Props = {
   startOpen?: boolean;
   /** Real links are disabled inside marketing demos, and sound starts muted. */
   demo?: boolean;
-  /** Shows the RSVP moment. Replies are not stored yet, so only demos turn this on. */
+  /** Shows the RSVP moment. Without `onRsvp` it is a demo that stores nothing. */
   rsvp?: boolean;
-  /** Name on the letter. Per-guest links will fill this in. */
+  /** Saves a reply (guest page). */
+  onRsvp?: (reply: RsvpInput) => Promise<{ ok: true } | { ok: false; error: string }>;
+  /** Keys of `data.events` (they stay the same when the list is filtered for a guest). */
+  eventIds?: string[];
+  /** This guest's earlier reply, if any. */
+  previous?: Reply | null;
+  /** Name on the letter, from a per-guest link. */
   guestName?: string;
   onOpenChange?: (open: boolean) => void;
 };
@@ -60,7 +67,7 @@ const MOMENT_SOUND: Partial<Record<SectionId, [Sfx, number?, number?][]>> = {
 };
 
 const InviteExperience = forwardRef<ExperienceHandle, Props>(function InviteExperience(
-  { theme, data, scroller = "self", startOpen = false, demo = false, rsvp = false, guestName, onOpenChange },
+  { theme, data, scroller = "self", startOpen = false, demo = false, rsvp = false, onRsvp, eventIds, previous = null, guestName, onOpenChange },
   ref,
 ) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -68,9 +75,18 @@ const InviteExperience = forwardRef<ExperienceHandle, Props>(function InviteExpe
   const [hold, setHold] = useState(0);
   const [nudge, setNudge] = useState(false);
   const [letterOpen, setLetterOpen] = useState(false);
+  const ids = eventIds ?? eventKeys(data.events);
   const [rsvpSent, setRsvpSent] = useState(false);
-  const [going, setGoing] = useState<boolean[]>(() => data.events.map(() => true));
-  const [party, setParty] = useState(2);
+  const [editing, setEditing] = useState(!previous);
+  const [attending, setAttending] = useState(previous ? previous.attending : true);
+  const [going, setGoing] = useState<boolean[]>(() =>
+    ids.map((k) => (previous && previous.attending ? previous.events.includes(k) : true)),
+  );
+  const [party, setParty] = useState(previous?.party || 2);
+  const [rName, setRName] = useState("");
+  const [rMsg, setRMsg] = useState(previous?.message ?? "");
+  const [rError, setRError] = useState("");
+  const [sending, setSending] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
   const soundRef = useRef(false);
   const ownsMusic = useRef(false);
@@ -233,12 +249,24 @@ const InviteExperience = forwardRef<ExperienceHandle, Props>(function InviteExpe
     sfx("chime", 650, 1.5);
   };
 
-  const sendRsvp = (e?: React.FormEvent) => {
+  const sendRsvp = async (e?: React.FormEvent) => {
     e?.preventDefault();
-    if (rsvpSent) return;
+    if (rsvpSent || sending) return;
+    const chosen = ids.filter((_, i) => going[i] !== false);
+    const coming = attending && chosen.length > 0;
+    if (onRsvp) {
+      if (!guestName && !rName.trim()) return setRError("Please write your name.");
+      setSending(true);
+      setRError("");
+      const res = await onRsvp({ name: rName, attending: coming, events: coming ? chosen : [], party: coming ? party : 0, message: rMsg });
+      setSending(false);
+      if (!res.ok) return setRError(res.error);
+    }
+    setAttending(coming);
     setRsvpSent(true);
-    sfx("flutter");
-    sfx("chime", 900, 1.25);
+    setEditing(false);
+    sfx(coming ? "flutter" : "paper");
+    sfx("chime", 900, coming ? 1.25 : 0.8);
   };
 
   useImperativeHandle(
@@ -254,6 +282,7 @@ const InviteExperience = forwardRef<ExperienceHandle, Props>(function InviteExpe
         setState("closed");
         setLetterOpen(false);
         setRsvpSent(false);
+        setEditing(!previous);
         played.current.clear();
         rootRef.current?.querySelectorAll(".seen, .on").forEach((el) => el.classList.remove("seen", "on"));
         const el = scrollEl();
@@ -518,48 +547,101 @@ const InviteExperience = forwardRef<ExperienceHandle, Props>(function InviteExpe
           </section>
         )}
 
-        {/* 7. RSVP (demo only until replies are stored) */}
+        {/* 7. RSVP */}
         {rsvp && (
           <section className={`exp-rsvp moment ${rsvpSent ? "is-sent" : ""}`} data-section="rsvp" data-moment="rsvp">
-            <p className="exp-kicker rv">Will you join us?</p>
-            {!rsvpSent ? (
+            <p className="exp-kicker rv">{guestName ? `${guestName}, will you join us?` : "Will you join us?"}</p>
+            {rsvpSent ? (
+              <div className="rsvp-done">
+                {attending && <Bird />}
+                <p className="rsvp-thanks">{attending ? "Shukriya!" : "We'll miss you"}</p>
+                <p>
+                  {attending
+                    ? `Your reply is on its way to ${isBirthday ? "the family" : "the families"}.`
+                    : "Thank you for letting us know. Your duas mean a lot to us."}
+                </p>
+                {onRsvp && guestName && (
+                  <button type="button" className="link-btn" onClick={() => { setRsvpSent(false); setEditing(true); }}>
+                    Change my reply
+                  </button>
+                )}
+              </div>
+            ) : !editing && previous ? (
+              <div className="rsvp-done rsvp-prev rv">
+                <p className="rsvp-thanks small">{previous.attending ? "You're coming!" : "You replied"}</p>
+                <p>
+                  {previous.attending
+                    ? `${previous.party} ${previous.party === 1 ? "guest" : "guests"} · ${data.events
+                        .filter((_, i) => previous.events.includes(ids[i]))
+                        .map((e) => e.name)
+                        .join(", ")}`
+                    : "You let us know you can't make it."}
+                </p>
+                <button type="button" className="link-btn" onClick={() => setEditing(true)}>
+                  Change my reply
+                </button>
+              </div>
+            ) : (
               <form className="rsvp-form rv" onSubmit={sendRsvp}>
-                <div className="rsvp-events">
-                  {data.events.map((ev, i) => (
-                    <button
-                      type="button"
-                      key={i}
-                      className={`rsvp-chip ${going[i] !== false ? "on" : ""}`}
-                      aria-pressed={going[i] !== false}
-                      onClick={() => {
-                        setGoing((g) => data.events.map((_, j) => (j === i ? g[j] === false : g[j] !== false)));
-                        sfx("tap");
-                      }}
-                    >
-                      {ev.name}
-                    </button>
-                  ))}
-                </div>
-                <div className="rsvp-party">
-                  <span>Guests</span>
-                  <button type="button" onClick={() => setParty((p) => Math.max(1, p - 1))} aria-label="Fewer guests">
-                    −
+                <div className="rsvp-choice" role="radiogroup" aria-label="Your answer">
+                  <button type="button" role="radio" aria-checked={attending} className={attending ? "on" : ""} onClick={() => { setAttending(true); sfx("tap"); }}>
+                    Joyfully accept
                   </button>
-                  <b>{party}</b>
-                  <button type="button" onClick={() => setParty((p) => Math.min(12, p + 1))} aria-label="More guests">
-                    +
+                  <button type="button" role="radio" aria-checked={!attending} className={!attending ? "on" : ""} onClick={() => { setAttending(false); sfx("tap"); }}>
+                    Regretfully decline
                   </button>
                 </div>
-                <button type="submit" className="rsvp-send" data-action="rsvp-send">
-                  Send my reply
+                {attending && (
+                  <>
+                    {data.events.length > 1 && (
+                      <div className="rsvp-events">
+                        {data.events.map((ev, i) => (
+                          <button
+                            type="button"
+                            key={i}
+                            className={`rsvp-chip ${going[i] !== false ? "on" : ""}`}
+                            aria-pressed={going[i] !== false}
+                            onClick={() => {
+                              setGoing((g) => data.events.map((_, j) => (j === i ? g[j] === false : g[j] !== false)));
+                              sfx("tap");
+                            }}
+                          >
+                            {ev.name}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                    <div className="rsvp-party">
+                      <span>Guests</span>
+                      <button type="button" onClick={() => setParty((p) => Math.max(1, p - 1))} aria-label="Fewer guests">
+                        −
+                      </button>
+                      <b>{party}</b>
+                      <button type="button" onClick={() => setParty((p) => Math.min(20, p + 1))} aria-label="More guests">
+                        +
+                      </button>
+                    </div>
+                  </>
+                )}
+                {onRsvp && !guestName && (
+                  <input className="rsvp-input" value={rName} onChange={(e) => setRName(e.target.value)} placeholder="Your name" maxLength={80} aria-label="Your name" />
+                )}
+                {onRsvp && (
+                  <textarea
+                    className="rsvp-input"
+                    value={rMsg}
+                    onChange={(e) => setRMsg(e.target.value)}
+                    placeholder={isBirthday ? "A birthday wish (optional)" : "A dua or a message for the couple (optional)"}
+                    maxLength={500}
+                    rows={3}
+                    aria-label="Your message"
+                  />
+                )}
+                {rError && <p className="rsvp-error">{rError}</p>}
+                <button type="submit" className="rsvp-send" data-action="rsvp-send" disabled={sending}>
+                  {sending ? "Sending…" : "Send my reply"}
                 </button>
               </form>
-            ) : (
-              <div className="rsvp-done">
-                <Bird />
-                <p className="rsvp-thanks">Shukriya!</p>
-                <p>Your reply is on its way to {isBirthday ? "the family" : "the families"}.</p>
-              </div>
             )}
           </section>
         )}
