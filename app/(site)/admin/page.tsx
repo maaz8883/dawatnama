@@ -89,7 +89,10 @@ export default async function AdminHome({ searchParams }: Search) {
             <p className="eyebrow">Admin</p>
             <h1 className="section-title">Orders &amp; payments</h1>
           </div>
-          <Link className="btn btn-ghost" href="/dashboard">My invitations</Link>
+          <div className="admin-head-links">
+            <Link className="btn btn-ghost" href="/admin/settings">Payment settings</Link>
+            <Link className="btn btn-ghost" href="/dashboard">My invitations</Link>
+          </div>
         </div>
 
         {!paymentsReady && (

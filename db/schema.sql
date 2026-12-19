@@ -98,3 +98,11 @@ CREATE TABLE IF NOT EXISTS payments (
   INDEX payments_status (status, created_at),
   CONSTRAINT payments_invitation_fk FOREIGN KEY (invitation_id) REFERENCES invitations (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Settings the admin edits in the admin panel (payment accounts).
+CREATE TABLE IF NOT EXISTS settings (
+  k          VARCHAR(64)  NOT NULL PRIMARY KEY,
+  v          TEXT         NOT NULL,
+  updated_by VARCHAR(254) NULL,
+  updated_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

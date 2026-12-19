@@ -39,7 +39,7 @@ export default async function ManageInvitation({ params }: { params: Promise<{ i
       code={row.code}
       guests={guests}
       guestsReady={ready}
-      accounts={payAccounts()}
+      accounts={row.paid ? [] : await payAccounts()}
       payments={payments}
       replies={replies}
     />

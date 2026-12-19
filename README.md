@@ -42,6 +42,6 @@ See `DEPLOY-CPANEL.md`. `scripts/package-cpanel.sh` (also run by GitHub Actions 
 ## Admin panel and manual payments
 
 - `/admin` is open only to emails listed in the `ADMIN_EMAILS` environment variable (comma separated). Everyone else gets "not found".
-- Customers see your bank / Easypaisa / JazzCash details (`PAY_*` variables, see `.env.example`), pay, and submit the transaction ID.
+- Customers see your bank / Easypaisa / JazzCash details, which you edit in **Admin → Payment settings** (`/admin/settings`), pay, and submit the transaction ID.
 - In the admin panel you approve (the invitation becomes paid at once) or reject with a reason the customer sees. You can also mark an order paid yourself (cash, WhatsApp transfer), undo it before it goes live, publish for the customer, or take an invitation offline.
-- **Existing databases:** run `db/migrations/003_payments.sql` once.
+- **Existing databases:** run `db/migrations/003_payments.sql` and `db/migrations/004_settings.sql` once.
