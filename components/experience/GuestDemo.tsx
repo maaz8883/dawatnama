@@ -64,6 +64,11 @@ export default function GuestDemo({ designs, data, autoplay = true, showPicker =
     };
   }, []);
 
+  /** Clicks an element inside the card for the demo (an untrusted click, so it doesn't count as the visitor taking over). */
+  const clickIn = useCallback((selector: string) => {
+    screenRef.current?.querySelector<HTMLElement>(selector)?.click();
+  }, []);
+
   useEffect(() => {
     if (mode !== "auto" || !visible) return;
     const my = ++token.current;
@@ -105,19 +110,38 @@ export default function GuestDemo({ designs, data, autoplay = true, showPicker =
         setFinger((f) => ({ ...f, visible: false }));
         await wait(1900);
 
-        await swipe(() => exp.scrollTo("events", 1300), 1300);
-        await wait(500);
-        const cal = pos('[data-event="0"] [data-action="calendar"]');
-        if (cal) {
-          await move(cal.x, cal.y, 600);
+        const tap = async (selector: string, after: number, onTap?: () => void) => {
+          const p = pos(selector);
+          if (!p) return;
+          await move(p.x, p.y, 600);
           setFinger((f) => ({ ...f, pressing: true, ms: 120 }));
-          await wait(180);
-          showToast("Added to calendar ✓");
+          await wait(160);
+          onTap?.();
           setFinger((f) => ({ ...f, pressing: false, ms: 160 }));
-          await wait(1300);
+          await wait(after);
+        };
+        const has = (section: string) => !!exp.rectOf(`[data-section="${section}"]`);
+
+        await swipe(() => exp.scrollTo("letter", 1200), 1200);
+        await wait(400);
+        await tap('[data-action="letter"]', 2600, () => clickIn('[data-action="letter"]'));
+
+        if (has("families")) {
+          await swipe(() => exp.scrollTo("families", 1100), 1100);
+          await wait(2600);
         }
+
+        await swipe(() => exp.scrollTo("events", 1100), 1100);
+        await wait(1300);
+        await tap('[data-event="0"] [data-action="calendar"]', 1300, () => showToast("Added to calendar ✓"));
+
         await swipe(() => exp.scrollTo("countdown", 1100), 1100);
-        await wait(1800);
+        await wait(2000);
+        if (has("rsvp")) {
+          await swipe(() => exp.scrollTo("rsvp", 1000), 1000);
+          await wait(500);
+          await tap('[data-action="rsvp-send"]', 2600, () => clickIn('[data-action="rsvp-send"]'));
+        }
         await swipe(() => exp.scrollTo("closing", 1000), 1000);
         setFinger((f) => ({ ...f, visible: false }));
         await wait(1800);
@@ -134,7 +158,7 @@ export default function GuestDemo({ designs, data, autoplay = true, showPicker =
     return () => {
       token.current++;
     };
-  }, [mode, visible, index, round, designs, pos, showToast, onDesignChange]);
+  }, [mode, visible, index, round, designs, pos, showToast, onDesignChange, clickIn]);
 
   const takeOver = (e: React.SyntheticEvent) => {
     if (mode !== "auto" || !e.isTrusted) return;
@@ -169,6 +193,7 @@ export default function GuestDemo({ designs, data, autoplay = true, showPicker =
             theme={design.theme}
             data={data ?? design.sample}
             demo
+            rsvp
             startOpen={mode === "user" && !autoplay}
           />
         </div>

@@ -53,6 +53,28 @@ export default function InviteForm({ data, onChange, isBirthday }: Props) {
         Invited by
         <input value={data.hosts} onChange={(e) => set("hosts", e.target.value)} maxLength={60} />
       </label>
+      {!isBirthday && (
+        <div className="row">
+          <label>
+            Groom&apos;s family
+            <input value={data.familyA ?? ""} onChange={(e) => set("familyA", e.target.value)} maxLength={60} placeholder="Mr. & Mrs. …" />
+          </label>
+          <label>
+            Bride&apos;s family
+            <input value={data.familyB ?? ""} onChange={(e) => set("familyB", e.target.value)} maxLength={60} placeholder="Mr. & Mrs. …" />
+          </label>
+        </div>
+      )}
+      <label>
+        Letter to your guests <span className="muted small">(optional)</span>
+        <textarea
+          value={data.message ?? ""}
+          onChange={(e) => set("message", e.target.value)}
+          maxLength={400}
+          rows={3}
+          placeholder="Leave empty for our default message"
+        />
+      </label>
 
       <p className="panel-title small">Events</p>
       {data.events.map((ev, i) => (

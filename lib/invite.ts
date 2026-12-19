@@ -23,6 +23,8 @@ export function sanitizeInvite(raw: unknown, design: Design): InviteData {
     nameA: str(r.nameA, 30),
     ...(isBirthday ? { age: Number.isFinite(age) ? Math.min(100, Math.max(1, Math.round(age))) : 1 } : { nameB: str(r.nameB, 30) }),
     hosts: str(r.hosts, 60),
+    ...(isBirthday ? {} : { familyA: str(r.familyA, 60), familyB: str(r.familyB, 60) }),
+    message: str(r.message, 400),
     events: events.length ? events : design.sample.events,
   };
 }

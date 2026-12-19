@@ -72,7 +72,7 @@ export default function StoryPhone({ step, design }: { step: number; design: Des
   return (
     <PhoneFrame ref={screenRef} className="story-phone">
       <div className="phone-app">
-        <InviteExperience ref={expRef} theme={design.theme} data={design.sample} demo />
+        <InviteExperience ref={expRef} theme={design.theme} data={design.sample} demo rsvp />
       </div>
       <div className={`chat ${step === 0 ? "on" : ""}`} aria-hidden={step !== 0}>
         <div className="chat-head">

@@ -16,6 +16,11 @@ export type InviteData = {
   nameB?: string; // second partner, weddings only
   age?: number; // birthdays only
   hosts: string;
+  /** The two families, shown in their own moment. Weddings only, optional. */
+  familyA?: string;
+  familyB?: string;
+  /** The letter guests open. Empty means a default message for the wording. */
+  message?: string;
   events: InviteEvent[];
 };
 
@@ -54,6 +59,8 @@ export const designs: Design[] = [
       nameA: "Hamza",
       nameB: "Mahnoor",
       hosts: "Mr. & Mrs. Tariq Mehmood",
+      familyA: "Mr. & Mrs. Tariq Mehmood",
+      familyB: "Mr. & Mrs. Khalid Rasheed",
       events: weddingEvents,
     },
   },
@@ -72,6 +79,8 @@ export const designs: Design[] = [
       nameA: "Usman",
       nameB: "Areeba",
       hosts: "The Siddiqui & Qureshi families",
+      familyA: "Mr. & Mrs. Imran Siddiqui",
+      familyB: "Mr. & Mrs. Faisal Qureshi",
       events: weddingEvents.slice(0, 2),
     },
   },
@@ -90,6 +99,8 @@ export const designs: Design[] = [
       nameA: "Daniyal",
       nameB: "Hira",
       hosts: "Together with their families",
+      familyA: "Mr. & Mrs. Adeel Ahmed",
+      familyB: "Mr. & Mrs. Naveed Akhtar",
       events: weddingEvents.slice(1),
     },
   },
@@ -108,6 +119,8 @@ export const designs: Design[] = [
       nameA: "Bilal",
       nameB: "Sana",
       hosts: "Mr. & Mrs. Abdul Rehman",
+      familyA: "Mr. & Mrs. Abdul Rehman",
+      familyB: "Mr. & Mrs. Shahid Hussain",
       events: [weddingEvents[2]],
     },
   },
