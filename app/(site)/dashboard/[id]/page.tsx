@@ -19,7 +19,7 @@ export default async function ManageInvitation({ params }: { params: Promise<{ i
   );
   const design = row && getDesign(row.design_slug);
   if (!row || !design) notFound();
-  const { guests, replies } = await loadGuestsAndReplies(row.id);
+  const { guests, replies, ready } = await loadGuestsAndReplies(row.id);
   return (
     <InvitationManager
       id={row.id}
@@ -29,6 +29,7 @@ export default async function ManageInvitation({ params }: { params: Promise<{ i
       published={row.status === "published"}
       code={row.code}
       guests={guests}
+      guestsReady={ready}
       replies={replies}
     />
   );

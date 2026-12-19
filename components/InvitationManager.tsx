@@ -22,10 +22,11 @@ type Props = {
   published: boolean;
   code: string;
   guests: GuestRow[];
+  guestsReady: boolean;
   replies: ReplyRow[];
 };
 
-export default function InvitationManager({ id, design, initial, paid, published, code, guests, replies }: Props) {
+export default function InvitationManager({ id, design, initial, paid, published, code, guests, guestsReady, replies }: Props) {
   const router = useRouter();
   const isBirthday = design.category === "birthday";
   const [data, setData] = useState(initial);
@@ -157,8 +158,20 @@ export default function InvitationManager({ id, design, initial, paid, published
             </div>
           )}
 
-          {published && <RepliesPanel invitationId={id} data={saved} guests={guests} replies={replies} />}
-          <GuestsPanel invitationId={id} code={code} data={saved} title={title} published={published} guests={guests} replies={replies} />
+          {guestsReady ? (
+            <>
+              {published && <RepliesPanel invitationId={id} data={saved} guests={guests} replies={replies} />}
+              <GuestsPanel invitationId={id} code={code} data={saved} title={title} published={published} guests={guests} replies={replies} />
+            </>
+          ) : (
+            <div className="step-box">
+              <h2 className="panel-title">Guests and replies</h2>
+              <p className="notice notice-error">
+                Guest links and replies are not switched on yet: the database needs two new tables. Run
+                db/migrations/002_guests_rsvps.sql on the database, then reload this page.
+              </p>
+            </div>
+          )}
 
           <div className="edit-block">
           <h2 className="panel-title">Edit details</h2>

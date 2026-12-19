@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { getDesign } from "@/lib/designs";
 import { dbConfigured, query } from "@/lib/db";
+import { isMissingTable } from "@/lib/guest-data";
 import { eventsFor, parseKeys, type Reply } from "@/lib/guests";
 import { parseInviteData } from "@/lib/invite";
 
@@ -27,7 +28,10 @@ export const loadGuestView = cache(async (code: string, guestCode?: string, even
     const [g] = await query<{ id: string; name: string; events: string }>(
       "SELECT id, name, events FROM guests WHERE code = ? AND invitation_id = ?",
       [guestCode, row.id],
-    );
+    ).catch((err) => {
+      if (isMissingTable(err)) return [];
+      throw err;
+    });
     if (!g) return null;
     guest = { name: g.name, code: guestCode };
     allowed = parseKeys(g.events);

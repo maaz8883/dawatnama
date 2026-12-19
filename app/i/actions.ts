@@ -2,14 +2,27 @@
 
 import { randomUUID } from "node:crypto";
 import { execute, query } from "@/lib/db";
+import { isMissingTable } from "@/lib/guest-data";
 import { cleanName, eventsFor, parseKeys, type RsvpInput } from "@/lib/guests";
 import { parseInviteData } from "@/lib/invite";
 
 const CODE = /^[0-9a-f]{6,32}$/;
 const MAX_REPLIES = 2000;
 
+type Res = { ok: true } | { ok: false; error: string };
+
 /** Saves a guest's reply. Anyone with the link can call this, so everything is checked here. */
-export async function submitRsvp(code: string, guestCode: string | null, input: RsvpInput): Promise<{ ok: true } | { ok: false; error: string }> {
+export async function submitRsvp(code: string, guestCode: string | null, input: RsvpInput): Promise<Res> {
+  try {
+    return await save(code, guestCode, input);
+  } catch (err) {
+    if (!isMissingTable(err)) throw err;
+    console.error("[rsvp] The guests/rsvps tables are missing. Run db/migrations/002_guests_rsvps.sql on the database.");
+    return { ok: false, error: "Replies aren't switched on for this invitation yet. Please try again later." };
+  }
+}
+
+async function save(code: string, guestCode: string | null, input: RsvpInput): Promise<Res> {
   if (!CODE.test(String(code)) || (guestCode !== null && !CODE.test(String(guestCode)))) return { ok: false, error: "This link is not valid." };
   const [inv] = await query<{ id: string; data: string }>(
     `SELECT id, data FROM invitations

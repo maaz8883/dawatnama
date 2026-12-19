@@ -5,8 +5,24 @@ import { parseKeys } from "@/lib/guests";
 export type GuestRow = { id: string; code: string; name: string; phone: string; events: string[] };
 export type ReplyRow = { id: string; guestId: string | null; name: string; attending: boolean; events: string[]; party: number; message: string; at: string };
 
+/** True when the Phase 3 tables have not been created yet (db/migrations/002_guests_rsvps.sql). */
+export function isMissingTable(err: unknown) {
+  const e = err as { code?: string; errno?: number };
+  return e?.code === "ER_NO_SUCH_TABLE" || e?.errno === 1146;
+}
+
 /** A customer's guests and replies for one invitation. Call only after checking the invitation is theirs. */
 export async function loadGuestsAndReplies(invitationId: string) {
+  try {
+    return { ...(await load(invitationId)), ready: true };
+  } catch (err) {
+    if (!isMissingTable(err)) throw err;
+    console.error("[guests] The guests/rsvps tables are missing. Run db/migrations/002_guests_rsvps.sql on the database.");
+    return { guests: [] as GuestRow[], replies: [] as ReplyRow[], ready: false };
+  }
+}
+
+async function load(invitationId: string) {
   const [guests, replies] = await Promise.all([
     query<{ id: string; code: string; name: string; phone: string; events: string }>(
       "SELECT id, code, name, phone, events FROM guests WHERE invitation_id = ? ORDER BY created_at, name",
