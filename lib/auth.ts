@@ -20,7 +20,7 @@ function secret() {
   return "dev-only-secret-dev-only-secret-dev-only";
 }
 
-const hmac = (value: string) => createHmac("sha256", secret()).update(value).digest("hex");
+export const hmac = (value: string) => createHmac("sha256", secret()).update(value).digest("hex");
 
 export function normaliseEmail(email: string) {
   const e = email.trim().toLowerCase();

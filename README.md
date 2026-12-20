@@ -41,7 +41,9 @@ See `DEPLOY-CPANEL.md`. `scripts/package-cpanel.sh` (also run by GitHub Actions 
 
 ## Admin panel and manual payments
 
-- `/admin` is open only to emails listed in the `ADMIN_EMAILS` environment variable (comma separated). Everyone else gets "not found".
-- Customers see your bank / Easypaisa / JazzCash details, which you edit in **Admin → Payment settings** (`/admin/settings`), pay, and submit the transaction ID.
-- In the admin panel you approve (the invitation becomes paid at once) or reject with a reason the customer sees. You can also mark an order paid yourself (cash, WhatsApp transfer), undo it before it goes live, publish for the customer, or take an invitation offline.
-- **Existing databases:** run `db/migrations/003_payments.sql` and `db/migrations/004_settings.sql` once.
+- The admin panel at `/admin` is a separate app with its own theme (Tabler, built on Bootstrap 5) and its own login: **username + password**, nothing shared with customer accounts.
+- **First admin:** add `ADMIN_SETUP_KEY` (long random text, 12+ characters) in the hosting settings, open `/admin/setup`, enter the key and choose a username and password. The setup page closes for good once an admin exists. More admins are added from **Admins & password**.
+- Passwords are stored as scrypt hashes. After 5 wrong tries an account is locked for 15 minutes. Admin sessions last 12 hours.
+- Pages: Dashboard (stats, payments to check, latest orders), Orders (search, filters, paging), order detail (actions, payments, events, live card preview), Payments, Customers, Payment settings, Admins & password.
+- Customers see your bank / Easypaisa / JazzCash details, which you edit in **Payment settings**, pay, and submit the transaction ID. You approve (the invitation becomes paid at once) or reject with a reason the customer sees. You can also mark an order paid yourself, undo it before it goes live, publish for the customer, or take an invitation offline.
+- **Existing databases:** run `db/migrations/003_payments.sql`, `004_settings.sql` and `005_admins.sql` once.

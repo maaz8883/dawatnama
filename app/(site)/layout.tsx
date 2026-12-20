@@ -1,14 +1,24 @@
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 import ScrollReveal from "@/components/ScrollReveal";
+import { fontVars } from "@/lib/fonts";
+import { siteMetadata } from "@/lib/site-metadata";
+import "../globals.css";
+import "../experience.css";
+import "../home.css";
 
+export const metadata = siteMetadata;
+
+/** Root layout of the public website (marketing pages, customer login and dashboard). */
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      <Header />
-      <main>{children}</main>
-      <Footer />
-      <ScrollReveal />
-    </>
+    <html lang="en" className={fontVars}>
+      <body>
+        <Header />
+        <main>{children}</main>
+        <Footer />
+        <ScrollReveal />
+      </body>
+    </html>
   );
 }

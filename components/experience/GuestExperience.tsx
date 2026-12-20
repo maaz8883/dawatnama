@@ -1,6 +1,6 @@
 "use client";
 
-import { submitRsvp } from "@/app/i/actions";
+import { submitRsvp } from "@/app/(guest)/i/actions";
 import InviteExperience from "@/components/experience/InviteExperience";
 import type { InviteData, Theme } from "@/lib/designs";
 import type { Reply } from "@/lib/guests";

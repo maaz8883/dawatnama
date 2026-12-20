@@ -8,6 +8,8 @@
     "start": "next start"
   },
   "dependencies": {
+    "@tabler/core": "^1.8.4",
+    "@tabler/icons-react": "^3.60.0",
     "mysql2": "^3.27.0",
     "next": "^16.5.3",
     "nodemailer": "^10.6.7",

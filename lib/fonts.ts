@@ -1,0 +1,9 @@
+import { Great_Vibes, Inter, Noto_Nastaliq_Urdu, Playfair_Display } from "next/font/google";
+
+const serif = Playfair_Display({ subsets: ["latin"], variable: "--font-serif" });
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const script = Great_Vibes({ subsets: ["latin"], weight: "400", variable: "--font-script" });
+const urdu = Noto_Nastaliq_Urdu({ subsets: ["arabic"], weight: ["400", "600"], variable: "--font-urdu" });
+
+/** Class names that define the site's font CSS variables; put them on <html>. */
+export const fontVars = `${serif.variable} ${sans.variable} ${script.variable} ${urdu.variable}`;

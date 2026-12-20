@@ -1,0 +1,31 @@
+/* DawatBhejo admin: Tabler with the brand's peacock teal. */
+:root,
+[data-bs-theme="light"] {
+  --tblr-primary: #0f5f5a;
+  --tblr-font-sans-serif: var(--admin-font), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+body { font-feature-settings: "cv03", "cv04", "cv11"; }
+
+.admin-sidebar { --tblr-navbar-bg: #0a2a28; background: linear-gradient(180deg, #0b2f2c 0%, #071c1b 100%) !important; }
+.admin-sidebar .navbar-brand { gap: 10px; color: #fff; font-weight: 700; letter-spacing: 0.01em; }
+.admin-sidebar .brand-sub { display: block; font-size: 0.68rem; font-weight: 500; color: #c99a5b; letter-spacing: 0.14em; text-transform: uppercase; }
+.admin-sidebar .nav-link { border-radius: 8px; margin: 1px 10px; }
+.admin-sidebar .nav-item.active .nav-link { background: rgba(201, 154, 91, 0.16); color: #f3dfb3; }
+.admin-sidebar .nav-item.active .nav-link-icon { color: #f3dfb3; }
+.admin-sidebar .nav-link .badge { margin-inline-start: auto; }
+.admin-sidebar .sidebar-foot { padding: 14px 18px; border-top: 1px solid rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.7); font-size: 0.85rem; }
+.admin-sidebar .sidebar-foot b { color: #fff; display: block; }
+
+.admin-login { background: radial-gradient(1200px 600px at 10% -10%, #0f5f5a22, transparent), radial-gradient(900px 500px at 110% 110%, #c99a5b22, transparent), #f4f6f5; }
+.admin-login .brand-big { display: inline-flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 700; color: #0a2a28; text-decoration: none; }
+.admin-login .brand-big em { color: #c2603f; font-style: italic; font-weight: 600; }
+
+.stat-icon { width: 2.5rem; height: 2.5rem; border-radius: 10px; display: grid; place-items: center; }
+.order-preview { width: 100%; max-width: 360px; aspect-ratio: 9 / 18; border: 10px solid #0b1f1e; border-radius: 34px; overflow: hidden; background: #000; box-shadow: 0 20px 50px rgba(0,0,0,.18); margin-inline: auto; }
+.order-preview iframe { width: 100%; height: 100%; border: 0; display: block; }
+.text-break-all { word-break: break-all; }
+.table td, .table th { vertical-align: middle; }
+.admin-sidebar .navbar-toggler { color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); padding: 6px 8px; border-radius: 8px; }
+.admin-sidebar .navbar-toggler svg { width: 24px; height: 24px; }
+.page-title .badge { font-size: 0.72rem; font-weight: 600; }
+.table .fw-bold, .table td:has(> code) { white-space: nowrap; }
