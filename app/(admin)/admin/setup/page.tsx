@@ -12,7 +12,7 @@ export default async function AdminSetupPage() {
   const count = await adminCount();
   const keySet = count === 0 && (await setupKeys()).length > 0;
   return (
-    <AuthPage title="Create the first admin" foot={<Link href="/admin/login" className="text-secondary">Already have an account? Sign in</Link>}>
+    <AuthPage title="Create the first admin" subtitle="Use the setup key once. After this, the setup page closes for good." foot={<Link href="/admin/login" className="text-secondary">Already have an account? Sign in</Link>}>
       {count === null ? (
         <div className="alert alert-warning mb-0">The admin tables are missing. Run <code>db/migrations/005_admins.sql</code> on the database first.</div>
       ) : count > 0 ? (

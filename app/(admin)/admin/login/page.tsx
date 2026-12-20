@@ -13,7 +13,7 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
   if (await getAdmin()) redirect(safeNext(next));
   const count = await adminCount();
   return (
-    <AuthPage title="Sign in to the admin panel" foot={<a href="/" className="text-secondary">← Back to the website</a>}>
+    <AuthPage title="Welcome back" subtitle="Sign in with your admin username and password." foot={<a href="/" className="text-secondary">← Back to the website</a>}>
       {count === null && (
         <div className="alert alert-warning">The admin tables are missing. Run <code>db/migrations/005_admins.sql</code> on the database first.</div>
       )}
