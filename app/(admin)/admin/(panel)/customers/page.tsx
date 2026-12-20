@@ -2,6 +2,7 @@ import { IconSearch } from "@tabler/icons-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AdminPage from "@/components/admin/AdminPage";
+import Avatar from "@/components/admin/Avatar";
 import { requireAdmin } from "@/lib/admin";
 import { likeTerm, when } from "@/lib/admin-format";
 import { query } from "@/lib/db";
@@ -37,7 +38,7 @@ export default async function AdminCustomers({ searchParams }: { searchParams: P
             <tbody>
               {rows.map((u) => (
                 <tr key={u.id}>
-                  <td className="text-break-all">{u.email}</td>
+                  <td><div className="d-flex align-items-center gap-2"><Avatar name={u.email} /><span className="text-break-all">{u.email}</span></div></td>
                   <td>{Number(u.orders)}</td>
                   <td>{Number(u.paid)}</td>
                   <td>{Number(u.live)}</td>

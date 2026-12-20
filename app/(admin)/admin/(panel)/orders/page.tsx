@@ -2,6 +2,7 @@ import { IconSearch } from "@tabler/icons-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AdminPage from "@/components/admin/AdminPage";
+import Avatar from "@/components/admin/Avatar";
 import { requireAdmin } from "@/lib/admin";
 import { orderTitle } from "@/lib/admin-data";
 import { likeTerm, orderState, STATE_BADGE, when } from "@/lib/admin-format";
@@ -110,10 +111,10 @@ export default async function AdminOrders({ searchParams }: Search) {
                       <Link href={`/admin/orders/${o.id}`} className="fw-medium">{orderTitle(o)}</Link>
                       <div className="text-secondary small"><code>{o.code}</code></div>
                     </td>
-                    <td className="text-break-all">{o.email}</td>
+                    <td><div className="d-flex align-items-center gap-2"><Avatar name={o.email} size="xs" /><span className="text-break-all">{o.email}</span></div></td>
                     <td>{d?.name ?? o.design_slug}<div className="text-secondary small">{d?.tier}</div></td>
                     <td>{d ? formatPrice(d.price) : "—"}</td>
-                    <td><span className={`badge ${cls}`}>{label}</span></td>
+                    <td><span className={`badge badge-dot-status ${cls}`}>{label}</span></td>
                     <td className="text-secondary">{when(o.created_at)}</td>
                   </tr>
                 );
