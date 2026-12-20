@@ -120,13 +120,32 @@ export async function adminLogin(rawUser: unknown, rawPassword: unknown): Promis
   return { ok: true };
 }
 
-/** Creates the very first admin. Needs ADMIN_SETUP_KEY and works only while there are no admins. */
+/**
+ * One-time keys that allow creating the first admin: the ADMIN_SETUP_KEY environment variable,
+ * or a row in the settings table (k = 'admin_setup_key'), which can be added from the database's SQL editor.
+ * Keys shorter than 12 characters are ignored.
+ */
+export async function setupKeys(): Promise<string[]> {
+  const keys = [process.env.ADMIN_SETUP_KEY ?? ""];
+  if (dbConfigured) {
+    try {
+      const [row] = await query<{ v: string }>("SELECT v FROM settings WHERE k = 'admin_setup_key'");
+      if (row) keys.push(row.v.trim());
+    } catch (err) {
+      const e = err as { code?: string; errno?: number };
+      if (!(e?.code === "ER_NO_SUCH_TABLE" || e?.errno === 1146)) throw err;
+    }
+  }
+  return keys.filter((k) => k.length >= 12);
+}
+
+/** Creates the very first admin. Needs a setup key and works only while there are no admins. */
 export async function createFirstAdmin(key: unknown, rawUser: unknown, name: unknown, rawPassword: unknown): Promise<Result> {
-  const setupKey = process.env.ADMIN_SETUP_KEY ?? "";
-  if (setupKey.length < 12) return { ok: false, error: "Setup is switched off. Add ADMIN_SETUP_KEY (at least 12 characters) in the hosting settings first." };
-  const a = Buffer.from(hmac("setup:" + String(key ?? "")));
-  const b = Buffer.from(hmac("setup:" + setupKey));
-  if (!timingSafeEqual(a, b)) return { ok: false, error: "The setup key is not correct." };
+  const keys = await setupKeys();
+  if (keys.length === 0) return { ok: false, error: "Setup is switched off. Add a setup key first (see the steps on this page)." };
+  const given = Buffer.from(hmac("setup:" + String(key ?? "")));
+  const match = keys.some((k) => timingSafeEqual(given, Buffer.from(hmac("setup:" + k))));
+  if (!match) return { ok: false, error: "The setup key is not correct." };
   const count = await adminCount();
   if (count === null) return { ok: false, error: "Run db/migrations/005_admins.sql on the database first." };
   if (count > 0) return { ok: false, error: "An admin already exists. Log in instead." };
@@ -148,6 +167,8 @@ export async function createFirstAdmin(key: unknown, rawUser: unknown, name: unk
     await execute("DELETE FROM admins WHERE id = ?", [id]);
     return { ok: false, error: "An admin already exists. Log in instead." };
   }
+  // The one-time key in the database has done its job.
+  await execute("DELETE FROM settings WHERE k = 'admin_setup_key'").catch(() => undefined);
   await startSession(id);
   return { ok: true };
 }

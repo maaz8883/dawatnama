@@ -51,7 +51,7 @@ export function SetupForm({ min }: { min: number }) {
       <div className="mb-3">
         <label className="form-label" htmlFor="key">Setup key</label>
         <input id="key" name="key" type="password" className="form-control" autoComplete="off" required />
-        <small className="form-hint">The ADMIN_SETUP_KEY you saved in the hosting settings.</small>
+        <small className="form-hint">The setup key you saved in the database (or ADMIN_SETUP_KEY in the hosting settings).</small>
       </div>
       <div className="mb-3">
         <label className="form-label" htmlFor="name">Your name</label>
