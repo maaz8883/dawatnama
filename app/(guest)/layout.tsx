@@ -3,6 +3,7 @@ import { siteMetadata } from "@/lib/site-metadata";
 import "../globals.css";
 import "../experience.css";
 import "../gulzaar.css";
+import "../savedate.css";
 
 export const metadata = siteMetadata;
 

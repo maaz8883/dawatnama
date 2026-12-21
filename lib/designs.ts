@@ -1,6 +1,6 @@
 export type Category = "wedding" | "birthday";
 export type Tier = "Essential" | "Premium" | "Signature" | "Birthday";
-export type Theme = "mehrab" | "gulposh" | "sitara" | "saada" | "ghubbare" | "gulzaar";
+export type Theme = "mehrab" | "gulposh" | "sitara" | "saada" | "ghubbare" | "gulzaar" | "qufl";
 export type Wording = "muslim" | "general";
 
 export type InviteEvent = {
@@ -34,6 +34,8 @@ export type Design = {
   originalPrice: number;
   summary: string;
   swatch: [string, string, string]; // background, accent, text
+  /** Most events the customer can add (default: 1 for birthdays, 4 for weddings). */
+  maxEvents?: number;
   sample: InviteData;
 };
 
@@ -44,6 +46,26 @@ const weddingEvents: InviteEvent[] = [
 ];
 
 export const designs: Design[] = [
+  {
+    slug: "save-the-date",
+    name: "Save the Date: Qufl",
+    category: "wedding",
+    tier: "Essential",
+    theme: "qufl",
+    price: 1500,
+    originalPrice: 3000,
+    maxEvents: 1,
+    summary: "A one-screen save the date. Guests turn a golden key in an ornate lock, and a candle-lit hall reveals your date.",
+    swatch: ["#f3ece2", "#b8925a", "#6b5a45"],
+    sample: {
+      wording: "muslim",
+      nameA: "Rayyan",
+      nameB: "Mehwish",
+      hosts: "The Ahmed & Qureshi families",
+      message: "Formal invitation to follow",
+      events: [{ name: "Nikah", date: "2027-03-20", time: "7:00 PM", venue: "Faletti's Hotel, Lahore" }],
+    },
+  },
   {
     slug: "gulzaar",
     name: "Gulzaar",

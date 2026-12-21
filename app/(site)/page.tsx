@@ -6,6 +6,9 @@ import Story from "@/components/home/Story";
 import { designs, tiers } from "@/lib/designs";
 import { site, whatsappLink } from "@/lib/site";
 
+/** Designs with their own layout; the homepage autoplay demos are scripted for the classic one. */
+const CUSTOM_LAYOUT = new Set(["gulzaar", "qufl"]);
+
 const faqs = [
   ["Do guests need to install an app?", "No. Guests open your invitation link in any phone, tablet or computer browser."],
   ["How do guests open the card?", "They press and hold the wax seal. A gold ring fills, the seal breaks and the envelope opens. Then they scroll through your events."],
@@ -70,7 +73,7 @@ export default function Home() {
 
           <div className="hero2-stage">
             <div className="hero-halo" aria-hidden />
-            <GuestDemo designs={designs.filter((d) => d.theme !== "gulzaar")} showPicker className="hero-demo" />
+            <GuestDemo designs={designs.filter((d) => !CUSTOM_LAYOUT.has(d.theme))} showPicker className="hero-demo" />
             <span className="float-chip c1" aria-hidden>
               <b>💌</b> Link sent on WhatsApp
             </span>
@@ -98,7 +101,7 @@ export default function Home() {
         </div>
       </div>
 
-      <Story design={designs.find((d) => d.theme !== "gulzaar") ?? designs[0]} />
+      <Story design={designs.find((d) => !CUSTOM_LAYOUT.has(d.theme)) ?? designs[0]} />
 
       <section className="section section-tint" id="designs">
         <div className="container">

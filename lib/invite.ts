@@ -7,7 +7,7 @@ export function sanitizeInvite(raw: unknown, design: Design): InviteData {
   const r = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   const isBirthday = design.category === "birthday";
   const rawEvents = Array.isArray(r.events) ? r.events : [];
-  const events: InviteEvent[] = rawEvents.slice(0, isBirthday ? 1 : 4).map((e) => {
+  const events: InviteEvent[] = rawEvents.slice(0, design.maxEvents ?? (isBirthday ? 1 : 4)).map((e) => {
     const ev = (e && typeof e === "object" ? e : {}) as Record<string, unknown>;
     const date = str(ev.date, 10);
     return {

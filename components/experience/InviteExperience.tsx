@@ -2,6 +2,7 @@
 
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { Decor, initials } from "@/components/Invitation";
+import SaveTheDateExperience from "@/components/experience/SaveTheDateExperience";
 import GulzaarExperience from "@/components/experience/GulzaarExperience";
 import { Bird, Confetti, Diya, DoorPanel, FlipCountdown, Lantern, Sparks, StarDial } from "@/components/experience/scenes";
 import { calendarLink, mapLink } from "@/lib/calendar";
@@ -59,6 +60,7 @@ const OPENER: Record<Theme, "doors" | "envelope"> = {
   saada: "envelope",
   ghubbare: "envelope",
   gulzaar: "doors",
+  qufl: "doors",
 };
 
 /** The sound each moment makes the first time it comes on screen. */
@@ -680,7 +682,9 @@ const ClassicExperience = forwardRef<ExperienceHandle, Props>(function ClassicEx
 
 /** Picks the card engine for the design: Gulzaar has its own garden layout, the rest share the classic one. */
 const InviteExperience = forwardRef<ExperienceHandle, Props>(function InviteExperience(props, ref) {
-  return props.theme === "gulzaar" ? <GulzaarExperience ref={ref} {...props} /> : <ClassicExperience ref={ref} {...props} />;
+  if (props.theme === "gulzaar") return <GulzaarExperience ref={ref} {...props} />;
+  if (props.theme === "qufl") return <SaveTheDateExperience ref={ref} {...props} />;
+  return <ClassicExperience ref={ref} {...props} />;
 });
 
 export default InviteExperience;

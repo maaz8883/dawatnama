@@ -249,7 +249,7 @@ const GulzaarExperience = forwardRef<ExperienceHandle, ExperienceProps>(function
             <GardenDoor side="r" />
             <div className="gz-gate-light" />
           </div>
-          <button type="button" className="gz-plaque env-seal-alt" onClick={pressOpen} aria-label="Tap to open the invitation">
+          <button type="button" className="gz-plaque" onClick={pressOpen} aria-label="Tap to open the invitation">
             <span className="gz-plaque-mono">{initials(data)}</span>
             <span className="gz-plaque-text">Tap to open</span>
           </button>

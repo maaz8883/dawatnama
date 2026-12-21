@@ -31,9 +31,15 @@ export default function Editor({ design }: { design: Design }) {
               <InviteExperience key={replayKey} theme={design.theme} data={data} demo />
             </div>
           </PhoneFrame>
-          <p className="muted small">Hold the seal to open, then scroll inside the phone.</p>
+          <p className="muted small">
+            {design.theme === "qufl"
+              ? "Tap the lock to turn the key."
+              : design.theme === "gulzaar"
+                ? "Tap the doors to open, then scroll inside the phone."
+                : "Hold the seal to open, then scroll inside the phone."}
+          </p>
           <button className="link replay" onClick={() => setReplayKey((k) => k + 1)}>
-            ↺ Close the envelope again
+            ↺ Play the opening again
           </button>
         </div>
 
@@ -46,7 +52,7 @@ export default function Editor({ design }: { design: Design }) {
           </p>
 
           <h2 className="panel-title">Try it with your details</h2>
-          <InviteForm data={data} onChange={setData} isBirthday={design.category === "birthday"} />
+          <InviteForm data={data} onChange={setData} isBirthday={design.category === "birthday"} maxEvents={design.maxEvents} />
 
           <div className="editor-cta">
             <div className="cta-row">

@@ -8,9 +8,11 @@ type Props = {
   data: InviteData;
   onChange: (next: InviteData) => void;
   isBirthday: boolean;
+  /** Most events allowed for this design. */
+  maxEvents?: number;
 };
 
-export default function InviteForm({ data, onChange, isBirthday }: Props) {
+export default function InviteForm({ data, onChange, isBirthday, maxEvents = isBirthday ? 1 : 4 }: Props) {
   const set = <K extends keyof InviteData>(k: K, v: InviteData[K]) => onChange({ ...data, [k]: v });
   const setEvent = (i: number, patch: Partial<InviteEvent>) =>
     onChange({ ...data, events: data.events.map((e, j) => (j === i ? { ...e, ...patch } : e)) });
@@ -112,7 +114,7 @@ export default function InviteForm({ data, onChange, isBirthday }: Props) {
           )}
         </fieldset>
       ))}
-      {!isBirthday && data.events.length < 4 && (
+      {!isBirthday && data.events.length < maxEvents && (
         <button type="button" className="btn btn-ghost" onClick={addEvent}>
           + Add an event
         </button>

@@ -163,7 +163,7 @@ export default function InvitationManager({ id, design, initial, paid, published
 
           <div className="edit-block">
           <h2 className="panel-title">Edit details</h2>
-          <InviteForm data={data} onChange={setData} isBirthday={isBirthday} />
+          <InviteForm data={data} onChange={setData} isBirthday={isBirthday} maxEvents={design.maxEvents} />
           <div className="save-bar">
             <button className="btn btn-large" onClick={save} disabled={pending || !dirty}>
               {pending ? "Saving…" : dirty ? "Save changes" : "All changes saved"}

@@ -24,6 +24,7 @@ const STYLES: Record<Theme, MusicStyle> = {
   sitara: { root: 138.59, scale: [0, 2, 4, 6, 7, 9, 11], bpm: 64, bright: 0.65 },
   gulposh: { root: 164.81, scale: [0, 2, 4, 7, 9], bpm: 78, bright: 1 },
   saada: { root: 155.56, scale: [0, 2, 4, 7, 9], bpm: 70, bright: 0.85 },
+  qufl: { root: 130.81, scale: [0, 2, 3, 7, 8], bpm: 60, bright: 0.7 },
   gulzaar: { root: 174.61, scale: [0, 2, 4, 7, 9], bpm: 74, bright: 0.95 },
   ghubbare: { root: 196.0, scale: [0, 2, 4, 5, 7, 9, 11], bpm: 104, bright: 1.2 },
 };
