@@ -431,8 +431,9 @@ p { margin: 0 0 1em; }
 }
 .inv-gulzaar .inv-names { color: #9a4f55; }
 .inv-gulzaar .inv-bismillah { color: #7d9270; }
-.gz-thumb-arch { position: absolute; inset: 6cqw 7cqw 5cqw; border: 1.5px solid #c79a55; border-radius: 45cqw 45cqw 4cqw 4cqw; box-shadow: inset 0 0 0 2cqw rgba(255, 255, 255, 0.35); }
-.gz-thumb-rose { position: absolute; width: 16cqw; height: 16cqw; border-radius: 50%; background: radial-gradient(circle, #b8646c 0 18%, #d98f8f 19% 45%, #f3c7bf 46% 70%, transparent 71%); }
-.gz-thumb-rose::after { content: ""; position: absolute; width: 10cqw; height: 5cqw; left: 60%; top: 62%; border-radius: 0 80% 0 80%; background: #7d9270; }
-.gz-thumb-rose.tl { left: 2cqw; top: 2cqw; } .gz-thumb-rose.tr { right: 2cqw; top: 2cqw; }
-.gz-thumb-rose.bl { left: 2cqw; bottom: 2cqw; } .gz-thumb-rose.br { right: 2cqw; bottom: 2cqw; }
+/* Thumbnail: the real doors picture, with the names on the step below */
+.gz-thumb { background: url("/designs/gulzaar/doors.webp") center 40% / cover no-repeat; }
+.gz-thumb::after { content: ""; position: absolute; inset: auto 0 0; height: 34%; background: linear-gradient(180deg, transparent, rgba(251, 242, 230, 0.95) 65%); }
+.inv-gulzaar.inv-compact .inv-card > *:not(.inv-names) { display: none; }
+.inv-gulzaar.inv-compact .inv-card { position: absolute; inset: auto 0 6%; z-index: 2; padding: 0; text-align: center; }
+.inv-gulzaar.inv-compact .inv-names { font-size: 9cqw; margin: 0; }

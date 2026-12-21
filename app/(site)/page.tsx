@@ -1,7 +1,8 @@
 import Link from "next/link";
 import DesignCard from "@/components/DesignCard";
-import GuestDemo from "@/components/experience/GuestDemo";
+import HeroShowcase from "@/components/home/HeroShowcase";
 import LiveBuilder from "@/components/home/LiveBuilder";
+import { Bento, Compare, FeatureStrip, Icon } from "@/components/home/Sections";
 import Story from "@/components/home/Story";
 import { designs, tiers } from "@/lib/designs";
 import { site, whatsappLink } from "@/lib/site";
@@ -18,31 +19,17 @@ const faqs = [
   ["How do I pay?", "Bank transfer, Easypaisa or JazzCash. Message us on WhatsApp and your card goes live as soon as payment is confirmed."],
 ];
 
-const features = [
-  ["seal", "Hold-to-open seal", "Guests press the seal and watch it break. Opening your card becomes a moment."],
-  ["scroll", "Scroll-through card", "Names, every event and the countdown, revealed one section at a time."],
-  ["pin", "Directions in one tap", "Each venue opens straight in Maps, so nobody gets lost on the day."],
-  ["cal", "Add to calendar", "Guests save each event to their phone's calendar with one tap."],
-  ["link", "A link per event", "Send the Mehndi link to some guests and the full wedding to family."],
-  ["edit", "Edit any time", "Venue changed? Update it and every guest sees the new details instantly."],
-];
-
 const words = ["Invitations", "your", "guests", "open,", "not", "just", "see."];
 
 export default function Home() {
   const weddings = designs.filter((d) => d.category === "wedding");
   return (
     <>
-      <section className="hero2">
-        <div className="hero-bg" aria-hidden>
-          <span className="orb o1" />
-          <span className="orb o2" />
-          <span className="orb o3" />
-          {Array.from({ length: 14 }, (_, i) => (
-            <span key={i} className="petal" style={{ ["--i" as string]: i }} />
-          ))}
+      <section className="hero2 hero3">
+        <div className="hero3-bg" aria-hidden>
+          <img src="/designs/qufl/hall.webp" alt="" />
         </div>
-        <div className="container hero2-grid">
+        <div className="container hero3-grid">
           <div className="hero2-copy">
             <p className="eyebrow light">Digital invitations · Made in Pakistan</p>
             <h1 className="hero2-title">
@@ -53,55 +40,42 @@ export default function Home() {
               ))}
             </h1>
             <p className="hero2-lead">
-              Animated cards for your Mehndi, Baraat, Walima and birthdays. One link on WhatsApp. Your guests press the seal,
-              the envelope opens, and every detail is one scroll away.
+              Your card on its own link: every function, venue and map, and a personal invitation for each guest, sent on WhatsApp. Guests open the doors, and
+              the whole day unfolds as they scroll.
             </p>
             <div className="hero-actions">
-              <Link className="btn btn-gold btn-large" href="/designs">
-                Explore designs
+              <Link className="pill-btn light" href="/designs">
+                Choose your design
+                <span className="pill-ico" aria-hidden>
+                  <Icon name="arrow" />
+                </span>
               </Link>
-              <Link className="btn btn-outline-light btn-large" href="/#try">
-                Try with your names
+              <Link className="text-link light" href="/#features">
+                See what&apos;s included
               </Link>
             </div>
-            <ul className="hero2-points">
-              <li>No app needed</li>
-              <li>English &amp; Urdu</li>
-              <li>Ready in 24 hours</li>
+            <ul className="hero3-points">
+              <li>
+                <Icon name="spark" />
+                Try it with your names free
+              </li>
+              <li>
+                <Icon name="noapp" />
+                No app for guests
+              </li>
+              <li>
+                <Icon name="check" />
+                Ready in 24 hours
+              </li>
             </ul>
           </div>
-
           <div className="hero2-stage">
-            <div className="hero-halo" aria-hidden />
-            <GuestDemo designs={designs.filter((d) => !CUSTOM_LAYOUT.has(d.theme))} showPicker className="hero-demo" />
-            <span className="float-chip c1" aria-hidden>
-              <b>💌</b> Link sent on WhatsApp
-            </span>
-            <span className="float-chip c2" aria-hidden>
-              <b>✋</b> Hold the seal to open
-            </span>
-            <span className="float-chip c3" aria-hidden>
-              <b>📍</b> Directions · Calendar · Countdown
-            </span>
+            <HeroShowcase />
           </div>
         </div>
       </section>
 
-      <div className="marquee" aria-hidden>
-        <div className="marquee-track">
-          {Array.from({ length: 2 }, (_, k) => (
-            <span key={k}>
-              {["Mehndi", "Mayun", "Dholki", "Nikah", "Baraat", "Rukhsati", "Walima", "Birthday", "Aqiqah", "Engagement"].map((t) => (
-                <span key={t}>
-                  {t} <i>✦</i>{" "}
-                </span>
-              ))}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <Story design={designs.find((d) => !CUSTOM_LAYOUT.has(d.theme)) ?? designs[0]} />
+      <FeatureStrip />
 
       <section className="section section-tint" id="designs">
         <div className="container">
@@ -125,27 +99,13 @@ export default function Home() {
         </div>
       </section>
 
+      <Bento />
+
+      <Story design={designs.find((d) => !CUSTOM_LAYOUT.has(d.theme)) ?? designs[0]} />
+
       <LiveBuilder designs={[...weddings, ...designs.filter((d) => d.category === "birthday")]} />
 
-      <section className="section features">
-        <div className="container">
-          <div data-reveal>
-            <p className="eyebrow">Inside every card</p>
-            <h2 className="display">
-              Everything your guests ask, <em>answered once.</em>
-            </h2>
-          </div>
-          <div className="feature-grid">
-            {features.map(([icon, title, text], i) => (
-              <div key={title} className="feature" data-reveal style={{ ["--d" as string]: `${i * 70}ms` }}>
-                <FeatureIcon name={icon} />
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Compare />
 
       <section className="section section-tint" id="pricing">
         <div className="container">
@@ -182,86 +142,40 @@ export default function Home() {
             <p className="eyebrow">FAQ</p>
             <h2 className="display">Questions you might have</h2>
           </div>
-          {faqs.map(([q, a]) => (
-            <details key={q} className="faq" data-reveal>
-              <summary>{q}</summary>
+          {faqs.map(([q, a], i) => (
+            <details key={q} className="faq faq-num" data-reveal open={i === 0}>
+              <summary>
+                <span className="faq-n">{i + 1}.</span>
+                {q}
+              </summary>
               <p>{a}</p>
             </details>
           ))}
         </div>
       </section>
 
-      <section className="section cta">
-        <div className="hero-bg" aria-hidden>
-          <span className="orb o1" />
-          <span className="orb o2" />
-        </div>
-        <div className="container narrow center" data-reveal>
-          <h2 className="display light">
-            Your story deserves <em>a beautiful beginning.</em>
+      <section className="section cta2">
+        <div className="container" data-reveal>
+          <p className="kicker light">Still deciding?</p>
+          <h2 className="cta2-title">
+            Ask us anything. <em>We reply on WhatsApp.</em>
           </h2>
-          <p className="lead">Tell us about your event and we&apos;ll help you pick the right card.</p>
-          <div className="cta-row center-row">
-            <Link className="btn btn-gold btn-large" href="/designs">
-              Choose a design
-            </Link>
-            <a
-              className="btn btn-outline-light btn-large"
-              href={whatsappLink(`Assalam o Alaikum! I need help choosing a ${site.name} invitation.`)}
-              target="_blank"
-              rel="noreferrer"
-            >
+          <div className="hero-actions">
+            <a className="pill-btn light" href={whatsappLink(`Assalam o Alaikum! I need help choosing a ${site.name} invitation.`)} target="_blank" rel="noreferrer">
               Chat on WhatsApp
+              <span className="pill-ico" aria-hidden>
+                <Icon name="send" />
+              </span>
             </a>
+            <Link className="pill-btn ghost" href="/designs">
+              See the designs
+              <span className="pill-ico" aria-hidden>
+                <Icon name="arrow" />
+              </span>
+            </Link>
           </div>
         </div>
       </section>
     </>
-  );
-}
-
-function FeatureIcon({ name }: { name: string }) {
-  const paths: Record<string, React.ReactNode> = {
-    seal: (
-      <>
-        <circle cx="12" cy="12" r="7" />
-        <path d="M12 8.5l1.1 2.3 2.4.3-1.8 1.6.5 2.4L12 14l-2.2 1.1.5-2.4-1.8-1.6 2.4-.3z" />
-      </>
-    ),
-    scroll: (
-      <>
-        <rect x="7" y="2.5" width="10" height="19" rx="3" />
-        <path d="M12 7v6M9.5 10.5 12 13l2.5-2.5" />
-      </>
-    ),
-    pin: (
-      <>
-        <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" />
-        <circle cx="12" cy="10" r="2.5" />
-      </>
-    ),
-    cal: (
-      <>
-        <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
-        <path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4" />
-      </>
-    ),
-    link: (
-      <>
-        <path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1" />
-        <path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" />
-      </>
-    ),
-    edit: (
-      <>
-        <path d="M4 20h4L19 9l-4-4L4 16z" />
-        <path d="M13.5 6.5l4 4" />
-      </>
-    ),
-  };
-  return (
-    <svg className="feature-icon" viewBox="0 0 24 24" aria-hidden>
-      {paths[name]}
-    </svg>
   );
 }
