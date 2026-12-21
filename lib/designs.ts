@@ -1,6 +1,6 @@
 export type Category = "wedding" | "birthday";
 export type Tier = "Essential" | "Premium" | "Signature" | "Birthday";
-export type Theme = "mehrab" | "gulposh" | "sitara" | "saada" | "ghubbare";
+export type Theme = "mehrab" | "gulposh" | "sitara" | "saada" | "ghubbare" | "gulzaar";
 export type Wording = "muslim" | "general";
 
 export type InviteEvent = {
@@ -44,6 +44,31 @@ const weddingEvents: InviteEvent[] = [
 ];
 
 export const designs: Design[] = [
+  {
+    slug: "gulzaar",
+    name: "Gulzaar",
+    category: "wedding",
+    tier: "Signature",
+    theme: "gulzaar",
+    price: 7500,
+    originalPrice: 14000,
+    summary: "A rose garden in peach and sage: carved garden doors, a scratch-to-reveal heart, and every event under its own arch.",
+    swatch: ["#f7e6d6", "#7d9270", "#9a4f55"],
+    sample: {
+      wording: "muslim",
+      nameA: "Zain",
+      nameB: "Alizeh",
+      hosts: "The Malik & Sheikh families",
+      familyA: "Mr. & Mrs. Asif Malik",
+      familyB: "Mr. & Mrs. Nadeem Sheikh",
+      events: [
+        { name: "Mayun", date: "2027-02-11", time: "4:00 PM", venue: "Malik House, Model Town, Lahore" },
+        { name: "Mehndi", date: "2027-02-12", time: "8:00 PM", venue: "Gulberg Garden Lawn, Lahore" },
+        { name: "Baraat", date: "2027-02-13", time: "7:30 PM", venue: "Pearl Continental, Lahore" },
+        { name: "Walima", date: "2027-02-14", time: "8:00 PM", venue: "Royal Palm Golf Club, Lahore" },
+      ],
+    },
+  },
   {
     slug: "shahi-mehrab",
     name: "Shahi Mehrab",

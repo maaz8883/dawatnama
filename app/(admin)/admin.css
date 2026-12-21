@@ -271,6 +271,7 @@ body { font-feature-settings: "cv03", "cv04", "cv11"; -webkit-font-smoothing: an
 .theme-gulposh { --chip: #e48aa0; }
 .theme-sitara { --chip: #24356b; }
 .theme-saada { --chip: #c9a46b; }
+.theme-gulzaar { --chip: #7d9270; }
 .theme-ghubbare { --chip: #f08a24; }
 .method-chip::before, .pay-method::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--chip, #888); }
 .m-bank { --chip: #206bc4; }

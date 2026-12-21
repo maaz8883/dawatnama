@@ -2,6 +2,7 @@
 
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { Decor, initials } from "@/components/Invitation";
+import GulzaarExperience from "@/components/experience/GulzaarExperience";
 import { Bird, Confetti, Diya, DoorPanel, FlipCountdown, Lantern, Sparks, StarDial } from "@/components/experience/scenes";
 import { calendarLink, mapLink } from "@/lib/calendar";
 import { formatDate, type InviteData, type Theme } from "@/lib/designs";
@@ -57,6 +58,7 @@ const OPENER: Record<Theme, "doors" | "envelope"> = {
   gulposh: "envelope",
   saada: "envelope",
   ghubbare: "envelope",
+  gulzaar: "doors",
 };
 
 /** The sound each moment makes the first time it comes on screen. */
@@ -66,7 +68,7 @@ const MOMENT_SOUND: Partial<Record<SectionId, [Sfx, number?, number?][]>> = {
   closing: [["rise", 0]],
 };
 
-const InviteExperience = forwardRef<ExperienceHandle, Props>(function InviteExperience(
+const ClassicExperience = forwardRef<ExperienceHandle, Props>(function ClassicExperience(
   { theme, data, scroller = "self", startOpen = false, demo = false, rsvp = false, onRsvp, eventIds, previous = null, guestName, onOpenChange },
   ref,
 ) {
@@ -676,7 +678,13 @@ const InviteExperience = forwardRef<ExperienceHandle, Props>(function InviteExpe
   );
 });
 
+/** Picks the card engine for the design: Gulzaar has its own garden layout, the rest share the classic one. */
+const InviteExperience = forwardRef<ExperienceHandle, Props>(function InviteExperience(props, ref) {
+  return props.theme === "gulzaar" ? <GulzaarExperience ref={ref} {...props} /> : <ClassicExperience ref={ref} {...props} />;
+});
+
 export default InviteExperience;
+export type { Props as ExperienceProps };
 
 function SoundIcon({ on }: { on: boolean }) {
   return (

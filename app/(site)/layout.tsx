@@ -5,6 +5,7 @@ import { fontVars } from "@/lib/fonts";
 import { siteMetadata } from "@/lib/site-metadata";
 import "../globals.css";
 import "../experience.css";
+import "../gulzaar.css";
 import "../home.css";
 
 export const metadata = siteMetadata;

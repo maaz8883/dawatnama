@@ -195,6 +195,15 @@ export function Decor({ theme }: { theme: Theme }) {
           <span className="moon" />
         </div>
       );
+    case "gulzaar":
+      return (
+        <div className="decor gz-thumb" aria-hidden>
+          <span className="gz-thumb-arch" />
+          {["tl", "tr", "bl", "br"].map((c) => (
+            <span key={c} className={`gz-thumb-rose ${c}`} />
+          ))}
+        </div>
+      );
     case "saada":
       return (
         <div className="decor" aria-hidden>

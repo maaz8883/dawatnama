@@ -70,7 +70,7 @@ export default function Home() {
 
           <div className="hero2-stage">
             <div className="hero-halo" aria-hidden />
-            <GuestDemo designs={designs} showPicker className="hero-demo" />
+            <GuestDemo designs={designs.filter((d) => d.theme !== "gulzaar")} showPicker className="hero-demo" />
             <span className="float-chip c1" aria-hidden>
               <b>💌</b> Link sent on WhatsApp
             </span>
@@ -98,7 +98,7 @@ export default function Home() {
         </div>
       </div>
 
-      <Story design={designs[0]} />
+      <Story design={designs.find((d) => d.theme !== "gulzaar") ?? designs[0]} />
 
       <section className="section section-tint" id="designs">
         <div className="container">
