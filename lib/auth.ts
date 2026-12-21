@@ -83,11 +83,16 @@ export async function verifyLoginCode(rawEmail: string, rawCode: string): Promis
 
   await execute("INSERT IGNORE INTO users (id, email) VALUES (?, ?)", [randomUUID(), email]);
   const [user] = await query<{ id: string }>("SELECT id FROM users WHERE email = ?", [email]);
+  await startSession(user.id);
+  return { ok: true };
+}
 
+/** Logs this browser in as the given user. */
+export async function startSession(userId: string) {
   const token = randomBytes(32).toString("base64url");
   await execute(
     `INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?, ?, UTC_TIMESTAMP() + INTERVAL ${SESSION_DAYS} DAY)`,
-    [hmac(token), user.id],
+    [hmac(token), userId],
   );
   (await cookies()).set(COOKIE, token, {
     httpOnly: true,
@@ -96,7 +101,6 @@ export async function verifyLoginCode(rawEmail: string, rawCode: string): Promis
     path: "/",
     maxAge: SESSION_DAYS * 86400,
   });
-  return { ok: true };
 }
 
 /** The logged-in customer, or null. */

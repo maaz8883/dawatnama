@@ -166,3 +166,18 @@
   .buy .pay-account div { display: grid; grid-template-columns: 1fr; gap: 2px; }
   .buy .pay-account dd { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; word-break: break-all; }
 }
+
+/* Receipt step */
+.buy-label { display: block; font-weight: 600; font-size: 0.92rem; }
+.buy-sub { display: block; font-size: 0.82rem; color: var(--muted); font-weight: 400; margin-top: 2px; }
+.buy-file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.buy-drop { margin-top: 8px; width: 100%; padding: 22px; border-radius: 16px; border: 1.5px dashed #c9bda6; background: #fdfbf7; cursor: pointer; display: grid; gap: 4px; justify-items: center; font: inherit; color: inherit; transition: border-color 0.2s, background 0.2s; }
+.buy-drop:hover { border-color: var(--accent); background: #fff; }
+.buy-drop span { font-size: 0.82rem; color: var(--muted); }
+.buy-file { margin-top: 8px; display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 10px; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
+.buy-file img, .buy-pdf { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; }
+.buy-pdf { display: grid; place-items: center; background: #b23b2a; color: #fff; font-weight: 700; font-size: 0.8rem; }
+.buy-file-name { font-size: 0.88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.buy-as { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--tint); font-size: 0.9rem; }
+.buy-done { text-align: center; display: grid; justify-items: center; gap: 4px; }
+.buy-tick { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-size: 1.8rem; margin-bottom: 8px; animation: twIn 0.4s ease; }

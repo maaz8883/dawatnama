@@ -9,6 +9,7 @@ import { loadPayments, orderTitle, planLabel } from "@/lib/admin-data";
 import { PAY_BADGE, when } from "@/lib/admin-format";
 import { query } from "@/lib/db";
 import { isMissingPayments, METHODS } from "@/lib/payments";
+import ReceiptLinks from "@/components/admin/ReceiptLinks";
 import { formatPrice } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Payments" };
@@ -86,7 +87,10 @@ export default async function AdminPayments({ searchParams }: { searchParams: Pr
                           <span className={`method-chip m-${p.method}`}>{METHODS[p.method] ?? p.method}</span>
                           {p.payer_name && <div className="text-secondary small mt-1">from {p.payer_name}</div>}
                         </td>
-                        <td>{p.reference ? <code>{p.reference}</code> : <span className="text-secondary">—</span>}</td>
+                        <td>
+                          {p.reference ? <code>{p.reference}</code> : <span className="text-secondary">—</span>}
+                          <ReceiptLinks id={p.id} phone={p.phone} hasReceipt={p.has_receipt} />
+                        </td>
                         <td>
                           <span className={`badge badge-dot-status ${cls}`}>{label}</span>
                           {p.decided_at && <div className="text-secondary small mt-1">{when(p.decided_at)}{p.decided_by && ` · ${p.decided_by}`}</div>}

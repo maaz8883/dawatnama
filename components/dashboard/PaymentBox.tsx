@@ -29,12 +29,12 @@ export default function PaymentBox({ invitationId, slug, price, code, payMessage
       <div className="step-box pay-box">
         <h2 className="panel-title">We&apos;re checking your payment</h2>
         <p className="muted">
-          You sent <b>{formatPrice(latest.amount)}</b> (transaction ID <code>{latest.reference}</code>). We usually confirm within a
+          You sent <b>{formatPrice(latest.amount)}</b>{latest.reference ? <> (transaction ID <code>{latest.reference}</code>)</> : " and your receipt"}. We usually confirm within a
           few hours. Once confirmed, the <b>Publish</b> button unlocks here.
         </p>
         <div className="cta-row">
           <button className="btn btn-ghost" onClick={() => router.refresh()} disabled={pending}>Check again</button>
-          <a className="link" href={whatsappLink(`${payMessage}\n\n*Transaction ID:* ${latest.reference}`)} target="_blank" rel="noreferrer">
+          <a className="link" href={whatsappLink(latest.reference ? `${payMessage}\n\n*Transaction ID:* ${latest.reference}` : payMessage)} target="_blank" rel="noreferrer">
             Message us on WhatsApp
           </a>
         </div>
@@ -47,7 +47,7 @@ export default function PaymentBox({ invitationId, slug, price, code, payMessage
       <h2 className="panel-title">Pay to publish <span className="muted small">from {formatPrice(price)}</span></h2>
       {rejected && (
         <p className="notice notice-error">
-          We couldn&apos;t confirm your last payment (transaction ID <code>{rejected.reference}</code>). {rejected.note}
+          We couldn&apos;t confirm your last payment {rejected.reference && <>(transaction ID <code>{rejected.reference}</code>)</>}. {rejected.note}
         </p>
       )}
 

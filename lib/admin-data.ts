@@ -35,6 +35,8 @@ export type PaymentRow = {
   email: string;
   plan?: string | null;
   setup_help?: number;
+  phone?: string;
+  has_receipt?: number;
 };
 
 /** Payments with their order and customer. Returns null when the payments table is missing. */
@@ -49,10 +51,15 @@ export async function loadPayments(status: "pending" | "approved" | "rejected" |
       status === "all" ? [] : [status],
     );
   try {
-    return await run(", p.plan, p.setup_help");
+    return await run(", p.plan, p.setup_help, p.phone, (p.receipt IS NOT NULL) AS has_receipt");
   } catch (err) {
     if (isMissingPayments(err)) return null;
-    if (isMissingColumn(err)) return run("");
+    if (!isMissingColumn(err)) throw err;
+  }
+  try {
+    return await run(", p.plan, p.setup_help"); // before migration 007
+  } catch (err) {
+    if (isMissingColumn(err)) return run(""); // before migration 006
     throw err;
   }
 }

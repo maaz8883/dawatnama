@@ -25,11 +25,12 @@ import { isMissingTable } from "@/lib/guest-data";
 import { parseInviteData } from "@/lib/invite";
 import { isMissingPayments, METHODS } from "@/lib/payments";
 import { isMissingColumn } from "@/lib/plans";
+import ReceiptLinks from "@/components/admin/ReceiptLinks";
 import { formatPrice } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Order" };
 
-type Pay = { id: string; method: string; amount: number; reference: string; payer_name: string; status: string; note: string; decided_by: string | null; decided_at: Date | null; created_at: Date; plan?: string | null; setup_help?: number };
+type Pay = { id: string; method: string; amount: number; reference: string; payer_name: string; status: string; note: string; decided_by: string | null; decided_at: Date | null; created_at: Date; plan?: string | null; setup_help?: number; phone?: string; has_receipt?: number };
 
 export default async function AdminOrder({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -47,10 +48,15 @@ export default async function AdminOrder({ params }: { params: Promise<{ id: str
   try {
     const cols = "id, method, amount, reference, payer_name, status, note, decided_by, decided_at, created_at";
     const sql = (extra: string) => `SELECT ${cols}${extra} FROM payments WHERE invitation_id = ? ORDER BY created_at DESC`;
-    payments = await query<Pay>(sql(", plan, setup_help"), [o.id]).catch((err) => {
-      if (isMissingColumn(err)) return query<Pay>(sql(""), [o.id]);
-      throw err;
-    });
+    payments = await query<Pay>(sql(", plan, setup_help, phone, (receipt IS NOT NULL) AS has_receipt"), [o.id])
+      .catch((err) => {
+        if (isMissingColumn(err)) return query<Pay>(sql(", plan, setup_help"), [o.id]);
+        throw err;
+      })
+      .catch((err) => {
+        if (isMissingColumn(err)) return query<Pay>(sql(""), [o.id]);
+        throw err;
+      });
   } catch (err) {
     if (!isMissingPayments(err)) throw err;
   }
@@ -157,6 +163,7 @@ export default async function AdminOrder({ params }: { params: Promise<{ id: str
                               <div className="text-secondary small">
                                 {METHODS[p.method] ?? p.method}{p.reference && <> · TID <code>{p.reference}</code></>}{p.payer_name && ` · from ${p.payer_name}`}{planLabel(p) && ` · ${planLabel(p)}`} · sent {when(p.created_at)}
                               </div>
+                              <ReceiptLinks id={p.id} phone={p.phone} hasReceipt={p.has_receipt} />
                               {p.decided_at && <div className="text-secondary small">{p.status === "approved" ? "Approved" : "Rejected"} {when(p.decided_at)}{p.decided_by && ` by ${p.decided_by}`}</div>}
                               {p.note && <div className="small mt-1 pay-note">{p.note}</div>}
                             </div>

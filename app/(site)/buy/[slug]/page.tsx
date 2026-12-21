@@ -37,9 +37,9 @@ export default async function BuyPage({ params, searchParams }: { params: Promis
       initialSetup={sp.setup === "1"}
       setupPrice={SETUP_HELP_PRICE}
       accounts={await payAccounts()}
-      loggedIn={Boolean(user)}
+      userEmail={user?.email ?? null}
       invitationId={invitationId}
-      startOnReceipt={sp.step === "2" && Boolean(user)}
+      startOnReceipt={sp.step === "2"}
     />
   );
 }

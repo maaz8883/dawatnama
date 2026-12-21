@@ -24,6 +24,7 @@ import { loadActivity, loadDashboardStats, type Activity } from "@/lib/admin-sta
 import { query } from "@/lib/db";
 import { getDesign } from "@/lib/designs";
 import { METHODS } from "@/lib/payments";
+import ReceiptLinks from "@/components/admin/ReceiptLinks";
 import { formatPrice } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Dashboard" };
@@ -196,7 +197,8 @@ export default async function AdminDashboard() {
                             <Avatar name={p.email} />
                             <div>
                               <Link href={`/admin/orders/${p.inv_id}`} className="fw-medium">{orderTitle(p)}</Link>
-                              <div className="text-secondary small">{METHODS[p.method] ?? p.method} · <code>{p.reference}</code>{p.payer_name && ` · ${p.payer_name}`}{planLabel(p) && ` · ${planLabel(p)}`}</div>
+                              <div className="text-secondary small">{METHODS[p.method] ?? p.method}{p.reference && <> · <code>{p.reference}</code></>}{p.payer_name && ` · ${p.payer_name}`}{planLabel(p) && ` · ${planLabel(p)}`}</div>
+                              <ReceiptLinks id={p.id} phone={p.phone} hasReceipt={p.has_receipt} />
                             </div>
                           </div>
                         </td>
