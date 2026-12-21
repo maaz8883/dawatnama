@@ -2,7 +2,7 @@
 
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { initials } from "@/components/Invitation";
-import { ArchCap, Drapes, EventIcon, GardenDoor, GardenScene, GzLantern, Rose, RoseSpray } from "@/components/experience/gulzaar-art";
+import { ArchCap, EventIcon, GardenDoor, GardenScene, GzLantern, Rose, RoseSpray } from "@/components/experience/gulzaar-art";
 import type { ExperienceHandle, ExperienceProps, SectionId } from "@/components/experience/InviteExperience";
 import { calendarLink, mapLink } from "@/lib/calendar";
 import { formatDate } from "@/lib/designs";
@@ -278,7 +278,6 @@ const GulzaarExperience = forwardRef<ExperienceHandle, ExperienceProps>(function
       <div className="gz-body" key={resetKey}>
         {/* 1. Hero: names in the garden */}
         <section className="gz-hero moment" data-section="top" data-moment="top">
-          <Drapes />
           <div className="gz-hero-inner" data-section="names">
             <p className="gz-hero-top rv">{data.hosts || "Together with their families"}</p>
             <h1 className="gz-names rv">
