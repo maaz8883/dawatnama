@@ -7,6 +7,7 @@ import { getUser } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { loadGuestsAndReplies } from "@/lib/guest-data";
 import { isMissingPayments, payAccounts } from "@/lib/payments";
+import { isMissingColumn } from "@/lib/plans";
 
 export const metadata: Metadata = { title: "Edit invitation" };
 
@@ -14,10 +15,15 @@ export default async function ManageInvitation({ params }: { params: Promise<{ i
   const { id } = await params;
   const user = await getUser();
   if (!user) redirect(`/login?next=/dashboard/${encodeURIComponent(id)}`);
-  const [row] = await query<{ id: string; design_slug: string; data: string; paid: number; status: string; code: string }>(
-    "SELECT id, design_slug, data, paid, status, code FROM invitations WHERE id = ? AND user_id = ?",
-    [id, user.id],
-  );
+  type Row = { id: string; design_slug: string; data: string; paid: number; status: string; code: string; plan?: string | null };
+  const sql = (extra: string) => `SELECT id, design_slug, data, paid, status, code${extra} FROM invitations WHERE id = ? AND user_id = ?`;
+  let row: Row | undefined;
+  try {
+    [row] = await query<Row>(sql(", plan"), [id, user.id]);
+  } catch (err) {
+    if (!isMissingColumn(err)) throw err;
+    [row] = await query<Row>(sql(""), [id, user.id]); // database not updated with 006_plans.sql yet
+  }
   const design = row && getDesign(row.design_slug);
   if (!row || !design) notFound();
   const { guests, replies, ready } = await loadGuestsAndReplies(row.id);
@@ -37,6 +43,7 @@ export default async function ManageInvitation({ params }: { params: Promise<{ i
       paid={Boolean(row.paid)}
       published={row.status === "published"}
       code={row.code}
+      plan={row.plan ?? null}
       guests={guests}
       guestsReady={ready}
       accounts={row.paid ? [] : await payAccounts()}

@@ -5,7 +5,7 @@ import AdminPage, { Empty, MissingTable, StatStrip, Tabs } from "@/components/ad
 import Avatar from "@/components/admin/Avatar";
 import PaymentButtons from "@/components/admin/PaymentButtons";
 import { requireAdmin } from "@/lib/admin";
-import { loadPayments, orderTitle } from "@/lib/admin-data";
+import { loadPayments, orderTitle, planLabel } from "@/lib/admin-data";
 import { PAY_BADGE, when } from "@/lib/admin-format";
 import { query } from "@/lib/db";
 import { isMissingPayments, METHODS } from "@/lib/payments";
@@ -78,7 +78,10 @@ export default async function AdminPayments({ searchParams }: { searchParams: Pr
                             </div>
                           </div>
                         </td>
-                        <td className="text-end fw-bold text-nowrap">{formatPrice(p.amount)}</td>
+                        <td className="text-end text-nowrap">
+                          <div className="fw-bold">{formatPrice(p.amount)}</div>
+                          {planLabel(p) && <div className="text-secondary small">{planLabel(p)}</div>}
+                        </td>
                         <td>
                           <span className={`method-chip m-${p.method}`}>{METHODS[p.method] ?? p.method}</span>
                           {p.payer_name && <div className="text-secondary small mt-1">from {p.payer_name}</div>}

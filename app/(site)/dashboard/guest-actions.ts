@@ -6,6 +6,7 @@ import { getUser } from "@/lib/auth";
 import { execute, query } from "@/lib/db";
 import { cleanName } from "@/lib/guests";
 import { eventKeys, parseInviteData } from "@/lib/invite";
+import { hasGuestList, isMissingColumn } from "@/lib/plans";
 
 type Result<T = object> = ({ ok: true } & T) | { ok: false; error: string };
 const MAX_GUESTS = 1000;
@@ -36,6 +37,12 @@ async function ownInvitation(invitationId: string) {
 export async function addGuests(invitationId: string, list: string, events: string[]): Promise<Result<{ added: number }>> {
   const inv = await ownInvitation(invitationId);
   if (!inv) return { ok: false, error: "Please log in again." };
+  try {
+    const [p] = await query<{ paid: number; plan: string | null }>("SELECT paid, plan FROM invitations WHERE id = ?", [inv.id]);
+    if (p?.paid && !hasGuestList(p.plan)) return { ok: false, error: "Guest links come with the Guest List plan." };
+  } catch (err) {
+    if (!isMissingColumn(err)) throw err;
+  }
   const valid = eventKeys(parseInviteData(inv.data).events);
   const picked = (Array.isArray(events) ? events : []).filter((k) => valid.includes(k));
   if (!picked.length) return { ok: false, error: "Tick at least one event for these guests." };

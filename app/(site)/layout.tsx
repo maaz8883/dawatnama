@@ -8,6 +8,7 @@ import "../experience.css";
 import "../gulzaar.css";
 import "../savedate.css";
 import "../home.css";
+import "../order.css";
 
 export const metadata = siteMetadata;
 

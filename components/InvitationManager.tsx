@@ -14,6 +14,7 @@ import type { GuestRow, ReplyRow } from "@/lib/guest-data";
 import type { Design, InviteData } from "@/lib/designs";
 import { coupleTitle, eventKeys } from "@/lib/invite";
 import { formatPrice, site, whatsappLink } from "@/lib/site";
+import { hasGuestList, PLAN_NAMES } from "@/lib/plans";
 
 type Props = {
   id: string;
@@ -22,6 +23,7 @@ type Props = {
   paid: boolean;
   published: boolean;
   code: string;
+  plan: string | null;
   guests: GuestRow[];
   guestsReady: boolean;
   replies: ReplyRow[];
@@ -29,7 +31,7 @@ type Props = {
   payments: CustomerPayment[] | null;
 };
 
-export default function InvitationManager({ id, design, initial, paid, published, code, guests, guestsReady, replies, accounts, payments }: Props) {
+export default function InvitationManager({ id, design, initial, paid, published, code, plan, guests, guestsReady, replies, accounts, payments }: Props) {
   const router = useRouter();
   const isBirthday = design.category === "birthday";
   const [data, setData] = useState(initial);
@@ -104,7 +106,7 @@ export default function InvitationManager({ id, design, initial, paid, published
           <Link href="/dashboard" className="link small">← My invitations</Link>
           <h1>{title}</h1>
           <p className="muted">
-            {design.name} · {design.tier} · {formatPrice(design.price)}
+            {design.name} · {design.tier} · {paid && plan ? PLAN_NAMES[plan] ?? formatPrice(design.price) : formatPrice(design.price)}
           </p>
 
           <ol className="progress">
@@ -117,7 +119,7 @@ export default function InvitationManager({ id, design, initial, paid, published
           {message && <p className={`notice ${message.kind === "error" ? "notice-error" : ""}`}>{message.text}</p>}
 
           {!paid && (
-            <PaymentBox invitationId={id} price={design.price} code={code} payMessage={payMessage} accounts={accounts} payments={payments} />
+            <PaymentBox invitationId={id} slug={design.slug} price={design.price} code={code} payMessage={payMessage} accounts={accounts} payments={payments} />
           )}
 
           {paid && !published && (
@@ -146,7 +148,18 @@ export default function InvitationManager({ id, design, initial, paid, published
             </div>
           )}
 
-          {guestsReady ? (
+          {paid && !hasGuestList(plan) ? (
+            <div className="step-box">
+              <h2 className="panel-title">Guest list</h2>
+              <p className="muted">
+                Your plan ({PLAN_NAMES[plan ?? ""] ?? plan}) has one link for everyone. To give each guest a private link with their name and count their
+                replies, upgrade to Invitation + Guest List.
+              </p>
+              <a className="btn btn-ghost" href={whatsappLink(`Assalam o alaikum, I'd like to upgrade invitation ${code} to the Guest List plan.`)} target="_blank" rel="noreferrer">
+                Upgrade on WhatsApp
+              </a>
+            </div>
+          ) : guestsReady ? (
             <>
               {published && <RepliesPanel invitationId={id} data={saved} guests={guests} replies={replies} />}
               <GuestsPanel invitationId={id} code={code} data={saved} title={title} published={published} guests={guests} replies={replies} />
@@ -163,7 +176,7 @@ export default function InvitationManager({ id, design, initial, paid, published
 
           <div className="edit-block">
           <h2 className="panel-title">Edit details</h2>
-          <InviteForm data={data} onChange={setData} isBirthday={isBirthday} maxEvents={design.maxEvents} />
+          <InviteForm data={data} onChange={setData} isBirthday={isBirthday} maxEvents={paid && plan === "one" ? 1 : design.maxEvents} />
           <div className="save-bar">
             <button className="btn btn-large" onClick={save} disabled={pending || !dirty}>
               {pending ? "Saving…" : dirty ? "Save changes" : "All changes saved"}

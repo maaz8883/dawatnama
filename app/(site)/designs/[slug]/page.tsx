@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Editor from "@/components/Editor";
+import DesignDetail from "@/components/order/DesignDetail";
 import { designs, getDesign } from "@/lib/designs";
+import { offersOneFunction, plansFor } from "@/lib/plans";
 
 export function generateStaticParams() {
   return designs.map((d) => ({ slug: d.slug }));
@@ -17,5 +18,8 @@ export default async function DesignPage({ params }: { params: Promise<{ slug: s
   const { slug } = await params;
   const design = getDesign(slug);
   if (!design) notFound();
-  return <Editor design={design} />;
+  const plans = plansFor(design);
+  const one = offersOneFunction(design) ? plans.find((p) => p.id === "one") : undefined;
+  const others = designs.filter((d) => d.slug !== design.slug).slice(0, 4);
+  return <DesignDetail design={design} plans={plans} onePrice={one?.price} others={others} />;
 }

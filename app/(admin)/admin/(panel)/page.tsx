@@ -18,7 +18,7 @@ import Avatar from "@/components/admin/Avatar";
 import { DailyBars, Sparkline } from "@/components/admin/Charts";
 import PaymentButtons from "@/components/admin/PaymentButtons";
 import { requireAdmin } from "@/lib/admin";
-import { loadPayments, orderTitle } from "@/lib/admin-data";
+import { loadPayments, orderTitle, planLabel } from "@/lib/admin-data";
 import { orderState, STATE_BADGE, when } from "@/lib/admin-format";
 import { loadActivity, loadDashboardStats, type Activity } from "@/lib/admin-stats";
 import { query } from "@/lib/db";
@@ -196,7 +196,7 @@ export default async function AdminDashboard() {
                             <Avatar name={p.email} />
                             <div>
                               <Link href={`/admin/orders/${p.inv_id}`} className="fw-medium">{orderTitle(p)}</Link>
-                              <div className="text-secondary small">{METHODS[p.method] ?? p.method} · <code>{p.reference}</code>{p.payer_name && ` · ${p.payer_name}`}</div>
+                              <div className="text-secondary small">{METHODS[p.method] ?? p.method} · <code>{p.reference}</code>{p.payer_name && ` · ${p.payer_name}`}{planLabel(p) && ` · ${planLabel(p)}`}</div>
                             </div>
                           </div>
                         </td>

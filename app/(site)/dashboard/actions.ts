@@ -5,7 +5,8 @@ import { revalidatePath } from "next/cache";
 import { getUser } from "@/lib/auth";
 import { execute, query } from "@/lib/db";
 import { getDesign } from "@/lib/designs";
-import { sanitizeInvite } from "@/lib/invite";
+import { parseInviteData, sanitizeInvite } from "@/lib/invite";
+import { isMissingColumn } from "@/lib/plans";
 
 // Every query below is limited to the logged-in customer's own rows (user_id = ?).
 // Customers can never change `paid`; only the business can, from phpMyAdmin.
@@ -61,6 +62,13 @@ export async function saveInvitation(id: string, raw: unknown): Promise<Result> 
 export async function publishInvitation(id: string): Promise<Result> {
   const user = await getUser();
   if (!user) return loggedOut;
+  try {
+    const [p] = await query<{ plan: string | null; data: string }>("SELECT plan, data FROM invitations WHERE id = ? AND user_id = ?", [String(id), user.id]);
+    if (p?.plan === "one" && parseInviteData(p.data).events.length > 1)
+      return { ok: false, error: "Your One Function plan covers one event. Remove the others, save, then publish." };
+  } catch (err) {
+    if (!isMissingColumn(err)) throw err;
+  }
   const res = await execute(
     "UPDATE invitations SET status = 'published', published_at = UTC_TIMESTAMP() WHERE id = ? AND user_id = ? AND paid = 1 AND status = 'draft'",
     [String(id), user.id],

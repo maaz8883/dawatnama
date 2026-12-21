@@ -128,3 +128,9 @@ CREATE TABLE IF NOT EXISTS admin_sessions (
   INDEX admin_sessions_admin (admin_id),
   CONSTRAINT admin_sessions_admin_fk FOREIGN KEY (admin_id) REFERENCES admins (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Plans (see db/migrations/006_plans.sql)
+ALTER TABLE invitations ADD COLUMN IF NOT EXISTS plan VARCHAR(12) NULL;
+ALTER TABLE invitations ADD COLUMN IF NOT EXISTS setup_help TINYINT(1) NOT NULL DEFAULT 0;
+ALTER TABLE payments ADD COLUMN IF NOT EXISTS plan VARCHAR(12) NULL;
+ALTER TABLE payments ADD COLUMN IF NOT EXISTS setup_help TINYINT(1) NOT NULL DEFAULT 0;

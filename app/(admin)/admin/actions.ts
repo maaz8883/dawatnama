@@ -17,6 +17,7 @@ import {
 import { db, execute, query } from "@/lib/db";
 import { getDesign } from "@/lib/designs";
 import { isMissingSettings, PAY_FIELDS } from "@/lib/payments";
+import { isMissingColumn } from "@/lib/plans";
 
 type Result = { ok: true } | { ok: false; error: string };
 export type FormState = { error?: string; ok?: string; values?: Record<string, string> } | null;
@@ -65,6 +66,15 @@ export async function approvePayment(paymentId: string): Promise<Result> {
     }
     await conn.query("UPDATE payments SET status = 'approved', decided_by = ?, decided_at = UTC_TIMESTAMP() WHERE id = ?", [admin.username, String(paymentId)]);
     await conn.query("UPDATE invitations SET paid = 1 WHERE id = ?", [row.invitation_id]);
+    try {
+      // The card gets the plan the customer paid for (columns from migration 006).
+      await conn.query(
+        "UPDATE invitations i JOIN payments p ON p.id = ? SET i.plan = p.plan, i.setup_help = p.setup_help WHERE i.id = ?",
+        [String(paymentId), row.invitation_id],
+      );
+    } catch (err) {
+      if (!isMissingColumn(err)) throw err;
+    }
     await conn.commit();
     refresh(row.invitation_id);
     return { ok: true };

@@ -3,6 +3,13 @@ import { query } from "@/lib/db";
 import { getDesign } from "@/lib/designs";
 import { coupleTitle, parseInviteData } from "@/lib/invite";
 import { isMissingPayments } from "@/lib/payments";
+import { isMissingColumn, PLAN_NAMES } from "@/lib/plans";
+
+/** "Invitation + Guest List · set-up help", for admin lists. */
+export function planLabel(p: { plan?: string | null; setup_help?: number | boolean | null }) {
+  if (!p.plan) return "";
+  return `${PLAN_NAMES[p.plan] ?? p.plan}${p.setup_help ? " · set-up help" : ""}`;
+}
 
 /** A readable name for an order: the couple / birthday child, or its code. */
 export function orderTitle(o: { design_slug: string; data: string; code: string }) {
@@ -26,21 +33,26 @@ export type PaymentRow = {
   design_slug: string;
   data: string;
   email: string;
+  plan?: string | null;
+  setup_help?: number;
 };
 
 /** Payments with their order and customer. Returns null when the payments table is missing. */
 export async function loadPayments(status: "pending" | "approved" | "rejected" | "all", limit = 200): Promise<PaymentRow[] | null> {
-  try {
-    return await query<PaymentRow>(
+  const run = (extra: string) =>
+    query<PaymentRow>(
       `SELECT p.id, p.method, p.amount, p.reference, p.payer_name, p.status, p.note, p.decided_by, p.decided_at, p.created_at,
-              i.id AS inv_id, i.code, i.design_slug, i.data, u.email
+              i.id AS inv_id, i.code, i.design_slug, i.data, u.email${extra}
        FROM payments p JOIN invitations i ON i.id = p.invitation_id JOIN users u ON u.id = i.user_id
        ${status === "all" ? "" : "WHERE p.status = ?"}
        ORDER BY ${status === "pending" ? "p.created_at" : "p.created_at DESC"} LIMIT ${Number(limit)}`,
       status === "all" ? [] : [status],
     );
+  try {
+    return await run(", p.plan, p.setup_help");
   } catch (err) {
     if (isMissingPayments(err)) return null;
+    if (isMissingColumn(err)) return run("");
     throw err;
   }
 }

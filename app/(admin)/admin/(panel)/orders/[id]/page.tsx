@@ -17,18 +17,19 @@ import Avatar from "@/components/admin/Avatar";
 import OrderActions from "@/components/admin/OrderActions";
 import PaymentButtons from "@/components/admin/PaymentButtons";
 import { requireAdmin } from "@/lib/admin";
-import { orderTitle } from "@/lib/admin-data";
+import { orderTitle, planLabel } from "@/lib/admin-data";
 import { orderState, PAY_BADGE, STATE_BADGE, when } from "@/lib/admin-format";
 import { query } from "@/lib/db";
 import { formatDate, getDesign } from "@/lib/designs";
 import { isMissingTable } from "@/lib/guest-data";
 import { parseInviteData } from "@/lib/invite";
 import { isMissingPayments, METHODS } from "@/lib/payments";
+import { isMissingColumn } from "@/lib/plans";
 import { formatPrice } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Order" };
 
-type Pay = { id: string; method: string; amount: number; reference: string; payer_name: string; status: string; note: string; decided_by: string | null; decided_at: Date | null; created_at: Date };
+type Pay = { id: string; method: string; amount: number; reference: string; payer_name: string; status: string; note: string; decided_by: string | null; decided_at: Date | null; created_at: Date; plan?: string | null; setup_help?: number };
 
 export default async function AdminOrder({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -44,10 +45,16 @@ export default async function AdminOrder({ params }: { params: Promise<{ id: str
 
   let payments: Pay[] = [];
   try {
-    payments = await query<Pay>("SELECT id, method, amount, reference, payer_name, status, note, decided_by, decided_at, created_at FROM payments WHERE invitation_id = ? ORDER BY created_at DESC", [o.id]);
+    const cols = "id, method, amount, reference, payer_name, status, note, decided_by, decided_at, created_at";
+    const sql = (extra: string) => `SELECT ${cols}${extra} FROM payments WHERE invitation_id = ? ORDER BY created_at DESC`;
+    payments = await query<Pay>(sql(", plan, setup_help"), [o.id]).catch((err) => {
+      if (isMissingColumn(err)) return query<Pay>(sql(""), [o.id]);
+      throw err;
+    });
   } catch (err) {
     if (!isMissingPayments(err)) throw err;
   }
+  const lastPlan = payments.find((p) => p.status === "approved" && p.plan) ?? payments.find((p) => p.plan);
   let guests = 0;
   let replies = { n: 0, coming: 0, declined: 0 };
   try {
@@ -81,7 +88,7 @@ export default async function AdminOrder({ params }: { params: Promise<{ id: str
       pretitle={<Link href="/admin/orders" className="text-reset"><IconArrowLeft size={14} /> All orders</Link>}
       title={<>{orderTitle(o)} <span className={`badge badge-dot-status ${cls} ms-2 align-middle`}>{label}</span></>}
       icon={<IconReceipt size={24} />}
-      description={<>{design.name} · {design.tier} · <b>{formatPrice(design.price)}</b> · code <code>{o.code}</code></>}
+      description={<>{design.name} · {design.tier} · <b>{formatPrice(design.price)}</b>{lastPlan && <> · plan <b>{planLabel(lastPlan)}</b></>} · code <code>{o.code}</code></>}
       actions={
         <a className="btn btn-outline-primary" href={`mailto:${o.email}?subject=${encodeURIComponent(`Your DawatBhejo order ${o.code}`)}`}>
           <IconMail size={16} className="me-1" /> Email customer
@@ -148,7 +155,7 @@ export default async function AdminOrder({ params }: { params: Promise<{ id: str
                                 <span className={`badge badge-dot-status ${pc}`}>{pl}</span>
                               </div>
                               <div className="text-secondary small">
-                                {METHODS[p.method] ?? p.method}{p.reference && <> · TID <code>{p.reference}</code></>}{p.payer_name && ` · from ${p.payer_name}`} · sent {when(p.created_at)}
+                                {METHODS[p.method] ?? p.method}{p.reference && <> · TID <code>{p.reference}</code></>}{p.payer_name && ` · from ${p.payer_name}`}{planLabel(p) && ` · ${planLabel(p)}`} · sent {when(p.created_at)}
                               </div>
                               {p.decided_at && <div className="text-secondary small">{p.status === "approved" ? "Approved" : "Rejected"} {when(p.decided_at)}{p.decided_by && ` by ${p.decided_by}`}</div>}
                               {p.note && <div className="small mt-1 pay-note">{p.note}</div>}
