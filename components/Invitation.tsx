@@ -197,10 +197,7 @@ export function Decor({ theme }: { theme: Theme }) {
       );
     case "qufl":
       return (
-        <div className="decor qf-thumb" aria-hidden>
-          <span className="qf-thumb-lock" />
-          <span className="qf-thumb-key" />
-        </div>
+        <div className="decor qf-thumb" aria-hidden />
       );
     case "gulzaar":
       return (

@@ -7,61 +7,57 @@
 .qf.exp-window { height: 100svh; }
 .qf .exp-sound { color: var(--qf-gold); border-color: rgba(184, 146, 90, 0.4); background: rgba(250, 245, 236, 0.75); }
 
-/* ---------- Lock screen ---------- */
-.qf-lockscreen { position: absolute; inset: 0; z-index: 6; width: 100%; height: var(--screen-h); border: 0; padding: 0; margin: 0; background: none; cursor: pointer; color: inherit; font: inherit; -webkit-tap-highlight-color: transparent; }
+/* ---------- A "stage" that covers the screen like a photo, so spots on the picture stay put ---------- */
+.qf-stage { position: absolute; left: 50%; top: 50%; width: max(100%, calc(var(--screen-h) * 0.5625)); aspect-ratio: 756 / 1344; transform: translate(-50%, -50%); }
+.qf-stage > img { display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+
+/* ---------- Lock screen (keyhole sits at 50% / 31.2% of the picture) ---------- */
+.qf-lockscreen { position: absolute; inset: 0; z-index: 6; width: 100%; height: var(--screen-h); border: 0; padding: 0; margin: 0; background: #efe9df; cursor: pointer; color: inherit; font: inherit; overflow: hidden; -webkit-tap-highlight-color: transparent; transition: background 0.8s ease 2.1s; }
 .exp-window .qf-lockscreen { position: fixed; left: 50%; width: min(100vw, 500px); transform: translateX(-50%); }
 .qf-lockscreen:focus-visible { outline: 2px solid var(--qf-gold); outline-offset: -8px; }
-.qf-paper { position: absolute; inset: 0;
-  background:
-    radial-gradient(70% 45% at 50% var(--lock-y), rgba(255, 255, 255, 0.7), transparent 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .47 0 0 0 0 .38 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #f4eee5, #ece3d6);
-  transition: opacity 0.9s ease; }
-.qf-lock { position: absolute; left: 50%; top: var(--lock-y); width: 46cqw; transform: translate(-50%, -50%); transition: transform 1.2s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.9s ease; }
-.qf-escutcheon { display: block; width: 100%; height: auto; }
-.qf-flash { position: absolute; left: 50%; top: 50%; width: 6cqw; height: 6cqw; margin: -3cqw 0 0 -3cqw; border-radius: 50%; background: radial-gradient(circle, #fff, #ffe9b3 40%, transparent 70%); opacity: 0; }
-.qf-key { position: absolute; left: 50%; top: var(--key-y); width: 46cqw; transform: translate(-50%, -50%); animation: qfKeyBob 3s ease-in-out infinite; }
-.qf-key svg { display: block; width: 100%; height: auto; }
-.qf-lock-names { position: absolute; left: 0; right: 0; top: 81%; font-size: 6.6cqw; letter-spacing: 0.12em; color: var(--qf-gold); }
+.qf-lock-stage { transition: opacity 1s ease 2s, transform 1.6s cubic-bezier(0.5, 0, 0.2, 1) 1.9s; }
+.qf-lock-img { width: 100%; height: 100%; object-fit: cover; }
+.qf-flash { position: absolute; left: 50%; top: 31.2%; width: 4%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, #fff, #ffe9b3 40%, transparent 70%); opacity: 0; mix-blend-mode: screen; }
+.qf-key { position: absolute; left: 50%; top: 70%; width: 50%; height: auto; transform: translate(-50%, -50%); filter: drop-shadow(0 6px 5px rgba(70, 45, 10, 0.35)); animation: qfKeyBob 3s ease-in-out infinite; }
+.qf-lock-names { position: absolute; left: 0; right: 0; top: 81%; font-size: 6.6cqw; letter-spacing: 0.12em; color: #a07a3e; }
 .qf-lock-hint { position: absolute; left: 0; right: 0; top: 88%; font: 600 2.9cqw var(--font-sans), sans-serif; letter-spacing: 0.34em; color: var(--qf-gold); animation: breathe 2.4s ease-in-out infinite; }
 @keyframes qfKeyBob { 50% { transform: translate(-50%, calc(-50% - 1.2cqw)); } }
 
-/* Unlocking: the key slides into the hole, turns, and the lock opens in light. */
-.qf.is-opening .qf-key { animation: qfKeyIn 1.05s cubic-bezier(0.5, 0, 0.25, 1) forwards, qfKeyTurn 0.7s cubic-bezier(0.6, 0, 0.3, 1) 1.1s forwards; }
+/* Unlocking: the key rises, turns upright, slides into the hole (the blade hides as it goes in), turns, and light floods out. */
+.qf.is-opening .qf-key { animation: qfKeyIn 1.1s cubic-bezier(0.5, 0, 0.25, 1) forwards, qfKeyTurn 0.7s cubic-bezier(0.6, 0, 0.3, 1) 1.15s forwards; }
 @keyframes qfKeyIn {
-  0% { transform: translate(-50%, -50%); top: var(--key-y); clip-path: inset(0 0 0 0); }
-  55% { transform: translate(-50%, -50%) rotate(-90deg) scale(0.8); top: calc(var(--lock-y) + 6cqw); clip-path: inset(0 0 0 0); }
-  100% { transform: translate(-50%, -50%) rotate(-90deg) scale(0.8); top: calc(var(--lock-y) - 3cqw); clip-path: inset(0 77% 0 0); }
+  0% { top: 70%; transform: translate(-50%, -50%); clip-path: inset(0 0 0 0); }
+  55% { top: 37%; transform: translate(-50%, -50%) rotate(-90deg) scale(0.55); clip-path: inset(0 0 0 0); }
+  100% { top: 25.8%; transform: translate(-50%, -50%) rotate(-90deg) scale(0.55); clip-path: inset(0 69% 0 0); }
 }
 @keyframes qfKeyTurn {
-  from { top: calc(var(--lock-y) - 3cqw); clip-path: inset(0 77% 0 0); transform: translate(-50%, -50%) rotateY(0) rotate(-90deg) scale(0.8); }
-  to { top: calc(var(--lock-y) - 3cqw); clip-path: inset(0 77% 0 0); transform: translate(-50%, -50%) rotateY(80deg) rotate(-90deg) scale(0.8); }
+  from { top: 25.8%; clip-path: inset(0 69% 0 0); transform: translate(-50%, -50%) rotateY(0) rotate(-90deg) scale(0.55); }
+  to { top: 25.8%; clip-path: inset(0 69% 0 0); transform: translate(-50%, -50%) rotateY(75deg) rotate(-90deg) scale(0.55); }
 }
 .qf.is-opening .qf-lock-names, .qf.is-opening .qf-lock-hint { opacity: 0; transition: opacity 0.4s; animation: none; }
-.qf.is-opening .qf-flash { animation: qfFlash 1.4s ease-out 1.75s forwards; }
-@keyframes qfFlash { 0% { opacity: 0; transform: scale(0.5); } 25% { opacity: 1; } 100% { opacity: 1; transform: scale(60); } }
-.qf.is-opening .qf-lock { transform: translate(-50%, -50%) scale(1.35); opacity: 0; transition-delay: 1.9s; }
-.qf.is-opening .qf-key svg { transition: opacity 0.4s 2s; opacity: 0; }
-.qf.is-opening .qf-paper { opacity: 0; transition-delay: 2.1s; }
-.qf.is-opening .qf-lockscreen { pointer-events: none; }
+.qf.is-opening .qf-flash { animation: qfFlash 1.5s ease-out 1.75s forwards; }
+@keyframes qfFlash { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); } 25% { opacity: 1; } 100% { opacity: 1; transform: translate(-50%, -50%) scale(70); } }
+.qf.is-opening .qf-lock-stage { opacity: 0; transform: translate(-50%, -50%) scale(1.25); }
+.qf.is-opening .qf-lockscreen { background: transparent; pointer-events: none; }
 
 /* ---------- The hall ---------- */
-.qf-hall { position: absolute; inset: 0; height: var(--screen-h); overflow: hidden; }
+.qf-hall { position: absolute; inset: 0; height: var(--screen-h); overflow: hidden; background: #efe6d8; }
 .exp-window .qf-hall { position: fixed; left: 50%; width: min(100vw, 500px); transform: translateX(-50%); }
-.qf-hall-art { position: absolute; inset: 0; width: 100%; height: 100%; }
-.qf.is-open .qf-hall-art, .qf.is-opening .qf-hall-art { animation: qfHallIn 3.2s ease-out 1.9s both; }
-@keyframes qfHallIn { from { transform: scale(1.12); filter: brightness(1.25) blur(3px); } }
-.qf.is-open .qf-hall-art { animation-delay: 0s; }
-.qf-chandelier { opacity: 0.7; transform-origin: 200px 0; animation: qfSway 7s ease-in-out infinite; }
-@keyframes qfSway { 0%, 100% { transform: rotate(-0.6deg); } 50% { transform: rotate(0.6deg); } }
-.qf-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: qfFlicker 0.9s ease-in-out infinite alternate; }
-@keyframes qfFlicker { 0% { transform: scale(1, 1); opacity: 0.9; } 50% { transform: scale(0.85, 1.12) skewX(3deg); } 100% { transform: scale(1.05, 0.92) skewX(-2deg); opacity: 1; } }
-.qf-crystals path { transform-box: fill-box; animation: qfGlint 3.4s ease-in-out infinite; }
-@keyframes qfGlint { 0%, 70%, 100% { fill: #fff; } 80% { fill: #fff6d8; filter: drop-shadow(0 0 3px #fff1c4); } }
+.qf-hall-img { width: 100%; height: 100%; object-fit: cover; }
+.qf.is-opening .qf-hall-stage { animation: qfHallIn 3s ease-out 1.9s both; }
+.qf.is-open .qf-hall-stage { animation: qfDrift 26s ease-in-out infinite alternate; }
+@keyframes qfHallIn { from { transform: translate(-50%, -50%) scale(1.14); filter: brightness(1.3) blur(4px); } to { transform: translate(-50%, -50%) scale(1); filter: none; } }
+@keyframes qfDrift { from { transform: translate(-50%, -50%) scale(1); } to { transform: translate(-50%, -51.5%) scale(1.06); } }
+/* warm candle light breathing over the chandelier (at 67.5% / 25% of the picture) */
+.qf-candle-glow { position: absolute; left: 67.5%; top: 25%; width: 62%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 226, 160, 0.55), rgba(255, 214, 140, 0.18) 40%, transparent 68%); mix-blend-mode: soft-light; animation: qfGlow 2.6s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes qfGlow { 0% { opacity: 0.55; } 40% { opacity: 0.9; } 55% { opacity: 0.7; } 100% { opacity: 1; } }
+.qf-hall-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(246, 240, 231, 0) 26%, rgba(246, 240, 231, 0.55) 40%, rgba(246, 240, 231, 0.85) 56%, rgba(246, 240, 231, 0.94) 100%); pointer-events: none; }
+.qf-motes { position: absolute; inset: 0; pointer-events: none; }
 .qf-motes i { position: absolute; width: 1cqw; height: 1cqw; border-radius: 50%; background: radial-gradient(circle, #fff6dc, rgba(232, 200, 140, 0)); animation: qfMote 9s ease-in-out infinite; opacity: 0; }
 @keyframes qfMote { 0% { transform: translateY(4cqw); opacity: 0; } 30%, 70% { opacity: 0.9; } 100% { transform: translateY(-14cqw); opacity: 0; } }
 
-.qf-text { position: absolute; left: 6cqw; right: 6cqw; top: 33%; display: grid; justify-items: center; text-align: center; z-index: 2; }
+.qf-text { position: absolute; left: 6cqw; right: 6cqw; bottom: 10cqw; display: grid; justify-items: center; text-align: center; z-index: 2; }
 .qf-text > * { opacity: 0; transform: translateY(3cqw); }
 .qf.is-opening .qf-text > *, .qf.is-open .qf-text > * { animation: qfRise 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .qf.is-opening .qf-text > * { animation-delay: calc(2.4s + var(--i, 0) * 0.18s); }
@@ -90,13 +86,13 @@
 .qf-made { position: absolute; left: 50%; bottom: 3.5cqw; transform: translateX(-50%); font: 600 2.3cqw var(--font-sans), sans-serif; letter-spacing: 0.24em; text-transform: uppercase; color: #a8916f; text-decoration: none; opacity: 0.8; z-index: 2; }
 
 @media (prefers-reduced-motion: reduce) {
-  .qf-chandelier, .qf-flame, .qf-crystals path, .qf-motes i, .qf-key, .qf-names > span { animation: none !important; }
+  .qf-hall-stage, .qf-candle-glow, .qf-motes i, .qf-key, .qf-names > span { animation: none !important; }
 }
 
 /* Thumbnail for the design gallery */
 .inv-qufl { --bg: radial-gradient(90% 60% at 50% 40%, #fbf7f0, #efe5d7); --ink: #6b5a45; --accent: #a07a3e; --bg-solid: #f3ece2; }
-.qf-thumb-lock { position: absolute; left: 50%; top: 40%; width: 34cqw; height: 50cqw; transform: translate(-50%, -50%); border-radius: 50%; border: 2cqw solid #c9a56a; box-shadow: inset 0 0 0 1.4cqw #f3ece2, inset 0 0 0 2cqw #d9bb85, 0 1cqw 2cqw rgba(110, 80, 30, 0.3); }
-.qf-thumb-lock::after { content: ""; position: absolute; left: 50%; top: 34%; width: 8cqw; height: 8cqw; margin-left: -4cqw; border-radius: 50%; background: #3a2a1a; box-shadow: 0 6cqw 0 -1.4cqw #3a2a1a, 0 3cqw 0 -1.4cqw #3a2a1a; }
-.qf-thumb-key { position: absolute; left: 50%; top: 74%; width: 40cqw; height: 2cqw; margin-left: -20cqw; border-radius: 2cqw; background: linear-gradient(#e5c487, #a87a3c); }
-.qf-thumb-key::before { content: ""; position: absolute; left: -4cqw; top: -4cqw; width: 10cqw; height: 10cqw; border-radius: 50%; border: 2cqw solid #c9a56a; box-sizing: border-box; }
-.qf-thumb-key::after { content: ""; position: absolute; right: 2cqw; top: 2cqw; width: 4cqw; height: 4cqw; background: #b8925a; }
+.qf-thumb { background: url("/designs/qufl/lock-thumb.webp") center 31% / cover no-repeat; }
+/* Thumbnail: the lock picture is the whole card, so hide the list-style text. */
+.inv-qufl .inv-card > *:not(.inv-names) { display: none; }
+.inv-qufl .inv-card { justify-content: flex-end; padding-bottom: 8%; }
+.inv-qufl .inv-names { margin-top: auto; font-size: 1.15em; text-shadow: 0 1px 6px #f6f0e7; }
