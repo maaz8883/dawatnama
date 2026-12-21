@@ -237,6 +237,9 @@ export default function TryWizard({ design }: { design: Design }) {
                   </PhoneFrame>
                 </div>
                 <p className="tw-saved">Saved on this phone. Nothing to pay yet.</p>
+                <a className="text-link" href={`/try/${design.slug}/preview`} target="_blank" rel="noreferrer">
+                  Open full-screen preview ↗
+                </a>
                 <div className="tw-final">
                   <button className="pill-btn dark" onClick={() => router.push(`/buy/${design.slug}`)}>
                     Buy now · {formatPrice(design.price)} <span aria-hidden>↗</span>

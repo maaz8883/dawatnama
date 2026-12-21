@@ -520,3 +520,15 @@
 .rsvp-thanks.small { font-size: 10cqw; }
 .link-btn { margin-top: 4cqw; background: none; border: 0; padding: 1cqw; color: var(--accent); font: 600 3.4cqw var(--font-sans), sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .exp-window .rsvp-input { font-size: max(16px, 3.6cqw); } /* stops iPhone zooming into the field */
+
+/* Free preview of a customer's own card (/try/[slug]/preview) */
+.pv-bar {
+  position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60;
+  display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px;
+  background: rgba(19, 32, 31, 0.86); backdrop-filter: blur(10px); box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.55);
+  font: 600 0.88rem var(--font-sans), sans-serif; white-space: nowrap; animation: pvIn 0.5s 0.6s both cubic-bezier(.2, .8, .2, 1);
+}
+.pv-tag { padding: 0 10px 0 12px; color: #d9c08f; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.7rem; }
+.pv-btn { padding: 9px 16px; border-radius: 999px; color: #f4ead9; text-decoration: none; border: 1px solid rgba(244, 234, 217, 0.25); }
+.pv-buy { background: #f4ead9; color: #13201f; border-color: transparent; }
+@keyframes pvIn { from { opacity: 0; transform: translate(-50%, 20px); } }
