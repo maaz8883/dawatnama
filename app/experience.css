@@ -532,3 +532,8 @@
 .pv-btn { padding: 9px 16px; border-radius: 999px; color: #f4ead9; text-decoration: none; border: 1px solid rgba(244, 234, 217, 0.25); }
 .pv-buy { background: #f4ead9; color: #13201f; border-color: transparent; }
 @keyframes pvIn { from { opacity: 0; transform: translate(-50%, 20px); } }
+
+/* Watermark on free previews (design page, editor, /try/[slug]/preview). Paid cards never show it. */
+.wm { position: absolute; inset: 0; z-index: 55; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='260'%20height='170'%3E%3Cg%20transform='rotate(-28%20130%2085)'%20font-family='Arial,%20sans-serif'%20font-weight='700'%20font-size='17'%20letter-spacing='3'%20text-anchor='middle'%3E%3Ctext%20x='131'%20y='91'%20fill='rgba(255,255,255,0.32)'%3EPREVIEW%20%C2%B7%20DawatBhejo%3C/text%3E%3Ctext%20x='130'%20y='90'%20fill='rgba(20,30,28,0.16)'%3EPREVIEW%20%C2%B7%20DawatBhejo%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0 / 260px 170px repeat; }
+.wm-fixed { position: fixed; }
+.phone-screen > .wm { background-size: 180px 118px; border-radius: inherit; }

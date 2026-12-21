@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import InviteExperience from "@/components/experience/InviteExperience";
 import PhoneFrame from "@/components/experience/PhoneFrame";
+import Watermark from "@/components/order/Watermark";
 import type { Design, InviteData, InviteEvent } from "@/lib/designs";
 import { loadDraft, saveDraft } from "@/lib/draft";
 import { formatPrice } from "@/lib/site";
@@ -234,6 +235,7 @@ export default function TryWizard({ design }: { design: Design }) {
                     <div className="phone-app">
                       <InviteExperience key={`p${replay}`} theme={design.theme} data={data} demo />
                     </div>
+                    <Watermark />
                   </PhoneFrame>
                 </div>
                 <p className="tw-saved">Saved on this phone. Nothing to pay yet.</p>
@@ -270,6 +272,7 @@ export default function TryWizard({ design }: { design: Design }) {
             <div className="phone-app">
               <InviteExperience key={`l${replay}`} theme={design.theme} data={data} demo />
             </div>
+            <Watermark />
           </PhoneFrame>
           <button className="link tw-replay" onClick={() => setReplay((r) => r + 1)}>
             ↺ Play the opening again

@@ -6,6 +6,7 @@ import DesignCard from "@/components/DesignCard";
 import Invitation from "@/components/Invitation";
 import InviteExperience from "@/components/experience/InviteExperience";
 import PhoneFrame from "@/components/experience/PhoneFrame";
+import Watermark from "@/components/order/Watermark";
 import type { Design } from "@/lib/designs";
 import { loadDraft } from "@/lib/draft";
 import type { Plan } from "@/lib/plans";
@@ -167,6 +168,7 @@ export default function DesignDetail({ design, plans, onePrice, others }: Props)
               <div className="phone-app">
                 <InviteExperience theme={design.theme} data={data} demo />
               </div>
+              <Watermark />
             </PhoneFrame>
             <p className="dd-modal-tip">{tip(design)}</p>
           </div>

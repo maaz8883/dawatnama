@@ -6,6 +6,7 @@ import InviteExperience from "@/components/experience/InviteExperience";
 import type { Design, InviteData } from "@/lib/designs";
 import { loadDraft } from "@/lib/draft";
 import { formatPrice } from "@/lib/site";
+import Watermark from "@/components/order/Watermark";
 
 export default function DraftPreview({ design }: { design: Design }) {
   const router = useRouter();
@@ -22,6 +23,7 @@ export default function DraftPreview({ design }: { design: Design }) {
   return (
     <main className={`guest-page2 guest-${design.theme}`}>
       <InviteExperience theme={design.theme} data={data} scroller="window" rsvp />
+      <Watermark fixed />
       <div className="pv-bar" role="region" aria-label="Preview options">
         <span className="pv-tag">Preview</span>
         <a className="pv-btn" href={`/try/${design.slug}`}>
