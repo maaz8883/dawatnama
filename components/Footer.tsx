@@ -71,9 +71,6 @@ export default function Footer() {
           Back to top <span aria-hidden>↑</span>
         </a>
       </div>
-      <p className="footer-word" aria-hidden>
-        {site.name}
-      </p>
     </footer>
   );
 }
