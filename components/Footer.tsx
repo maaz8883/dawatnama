@@ -46,7 +46,6 @@ export default function Footer() {
           <Link href="/designs/save-the-date">Save the date</Link>
           <Link href="/designs?category=birthday">Birthday invitations</Link>
           <Link href="/#try">Try a design free</Link>
-          <Link href="/dashboard">Log in</Link>
         </div>
         <div>
           <p className="footer-title">Company</p>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { site, whatsappLink } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export default function Header() {
   const pathname = usePathname();
@@ -32,15 +32,9 @@ export default function Header() {
           <Link href="/#experience">Experience</Link>
           <Link href="/#pricing">Pricing</Link>
           <Link href="/#faq">FAQ</Link>
-          <Link href="/dashboard">My invitations</Link>
-          <a
-            className="btn btn-small"
-            href={whatsappLink(`Assalam o Alaikum! I'd like to know more about ${site.name} invitations.`)}
-            target="_blank"
-            rel="noreferrer"
-          >
-            WhatsApp us
-          </a>
+          <Link className="btn btn-small" href="/designs">
+            Order now
+          </Link>
         </nav>
         <button className="menu-btn" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
           <span />
