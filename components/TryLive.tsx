@@ -40,7 +40,7 @@ export default function TryLive({ design, className = "btn btn-ghost", label = "
               <h2>{design.name}</h2>
               <p className="muted">{design.summary}</p>
               <p className="price">
-                <strong>{formatPrice(design.price)}</strong> <s>{formatPrice(design.originalPrice)}</s>
+                <strong>{formatPrice(design.price)}</strong> {design.originalPrice > design.price && <s>{formatPrice(design.originalPrice)}</s>}
               </p>
               <div className="cta-row">
                 <Link className="btn" href={`/designs/${design.slug}`}>

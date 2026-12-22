@@ -88,7 +88,7 @@ export default function OrderForm({ design }: { design: Design }) {
           <p className="eyebrow">Your order</p>
           <h1>{design.name}</h1>
           <p className="price">
-            <strong>{formatPrice(design.price)}</strong> <s>{formatPrice(design.originalPrice)}</s>
+            <strong>{formatPrice(design.price)}</strong> {design.originalPrice > design.price && <s>{formatPrice(design.originalPrice)}</s>}
           </p>
           <div className="order-thumb">
             <Invitation theme={design.theme} data={invite} compact />

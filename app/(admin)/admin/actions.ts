@@ -18,6 +18,7 @@ import { db, execute, query } from "@/lib/db";
 import { getDesign } from "@/lib/designs";
 import { isMissingSettings, PAY_FIELDS } from "@/lib/payments";
 import { isMissingColumn } from "@/lib/plans";
+import { designKey, PRICING_KEY } from "@/lib/catalog";
 
 type Result = { ok: true } | { ok: false; error: string };
 export type FormState = { error?: string; ok?: string; values?: Record<string, string> } | null;
@@ -197,6 +198,75 @@ export async function savePaySettings(input: Record<string, unknown>): Promise<R
   revalidatePath("/admin/settings");
   revalidatePath("/dashboard", "layout");
   return { ok: true };
+}
+
+/* ---------- Designs & prices ---------- */
+
+const MAX_PRICE = 1_000_000;
+
+function money(v: unknown, label: string, allowZero = false): number | string {
+  const raw = String(v ?? "").replace(/[,\s]/g, "").replace(/^rs\.?/i, "");
+  if (raw === "") return allowZero ? 0 : `Write the ${label}.`;
+  if (!/^\d+$/.test(raw)) return `The ${label} must be a whole number of rupees.`;
+  const n = Number(raw);
+  if (n > MAX_PRICE) return `The ${label} looks too high.`;
+  if (!allowZero && n < 100) return `The ${label} must be at least Rs 100.`;
+  return n;
+}
+
+async function saveSetting(k: string, v: string, by: string): Promise<Result> {
+  try {
+    await execute("INSERT INTO settings (k, v, updated_by) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v), updated_by = VALUES(updated_by)", [k, v, by]);
+  } catch (err) {
+    if (isMissingSettings(err)) return { ok: false, error: "The settings table is missing. Run db/migrations/004_settings.sql on the database first." };
+    throw err;
+  }
+  // Every public page that shows a price or the design list.
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+/** Price, crossed-out price and visibility of one design. originalPrice 0 (or not higher) = no discount shown. */
+export async function saveDesignPrice(slug: string, input: { price: unknown; originalPrice: unknown; hidden: unknown }): Promise<Result> {
+  const admin = await getAdmin();
+  if (!admin) return denied;
+  const design = getDesign(String(slug));
+  if (!design) return { ok: false, error: "That design does not exist." };
+  const price = money(input.price, "price");
+  if (typeof price === "string") return { ok: false, error: price };
+  const original = money(input.originalPrice, "original price", true);
+  if (typeof original === "string") return { ok: false, error: original };
+  if (original !== 0 && original <= price) return { ok: false, error: "The original price must be higher than the price, or empty for no discount." };
+  return saveSetting(designKey(design.slug), JSON.stringify({ price, originalPrice: original, hidden: input.hidden === true }), admin.username);
+}
+
+/** Back to the price written in the code. */
+export async function resetDesignPrice(slug: string): Promise<Result> {
+  const admin = await getAdmin();
+  if (!admin) return denied;
+  const design = getDesign(String(slug));
+  if (!design) return { ok: false, error: "That design does not exist." };
+  try {
+    await execute("DELETE FROM settings WHERE k = ?", [designKey(design.slug)]);
+  } catch (err) {
+    if (isMissingSettings(err)) return { ok: false, error: "The settings table is missing. Run db/migrations/004_settings.sql on the database first." };
+    throw err;
+  }
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+/** The add-ons and the One Function share, used for every design. */
+export async function savePlanPricing(input: { guestListExtra: unknown; setupPrice: unknown; oneFunctionPercent: unknown }): Promise<Result> {
+  const admin = await getAdmin();
+  if (!admin) return denied;
+  const guestListExtra = money(input.guestListExtra, "Guest List price", true);
+  if (typeof guestListExtra === "string") return { ok: false, error: guestListExtra };
+  const setupPrice = money(input.setupPrice, "set-up price", true);
+  if (typeof setupPrice === "string") return { ok: false, error: setupPrice };
+  const pct = Number(String(input.oneFunctionPercent ?? "").replace("%", "").trim());
+  if (!Number.isInteger(pct) || pct < 10 || pct > 100) return { ok: false, error: "One Function must be between 10% and 100% of the design price." };
+  return saveSetting(PRICING_KEY, JSON.stringify({ guestListExtra, setupPrice, oneFunctionPercent: pct }), admin.username);
 }
 
 /* ---------- Admin accounts ---------- */

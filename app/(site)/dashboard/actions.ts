@@ -4,6 +4,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { getUser } from "@/lib/auth";
 import { execute, query } from "@/lib/db";
+import { findSaleDesign } from "@/lib/catalog";
 import { getDesign } from "@/lib/designs";
 import { parseInviteData, sanitizeInvite } from "@/lib/invite";
 import { isMissingColumn } from "@/lib/plans";
@@ -17,8 +18,8 @@ const loggedOut = { ok: false as const, error: "Please log in again." };
 export async function createInvitation(designSlug: string, raw: unknown): Promise<Result<{ id: string }>> {
   const user = await getUser();
   if (!user) return loggedOut;
-  const design = getDesign(String(designSlug));
-  if (!design) return { ok: false, error: "That design no longer exists." };
+  const design = await findSaleDesign(String(designSlug));
+  if (!design) return { ok: false, error: "This design is not available right now." };
   const id = randomUUID();
   const data = JSON.stringify(sanitizeInvite(raw, design));
   for (let attempt = 0; attempt < 3; attempt++) {

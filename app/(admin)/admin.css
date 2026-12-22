@@ -368,3 +368,15 @@ body { font-feature-settings: "cv03", "cv04", "cv11"; -webkit-font-smoothing: an
 .order-facts > div > b { font-weight: 600; word-break: break-word; }
 .card .order-steps { border: 0; box-shadow: none; margin: 0; background: transparent; }
 .admin-pagehead-title .badge { font-size: 0.75rem; font-weight: 600; padding: 5px 10px; }
+
+/* Designs & prices */
+.design-price-card { overflow: hidden; transition: box-shadow 0.2s, opacity 0.2s; }
+.design-price-card.is-hidden .dp-top { opacity: 0.55; }
+.dp-top { display: flex; gap: 14px; align-items: center; padding: 16px 16px 4px; }
+.dp-thumb { flex: 0 0 64px; height: 84px; border-radius: 10px; overflow: hidden; display: grid; place-items: center; box-shadow: 0 6px 16px -8px rgba(40, 10, 20, 0.45); }
+.dp-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.dp-thumb span { font: 600 1.6rem/1 Georgia, serif; }
+.dp-head { min-width: 0; }
+.dp-preview { margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: var(--tblr-bg-surface-secondary, #f6f2ee); }
+.dp-preview strong { font-size: 1.15rem; color: var(--tblr-primary); }
+.design-price-card .input-group .btn { padding-inline: 10px; }

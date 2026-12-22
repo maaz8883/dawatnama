@@ -63,8 +63,8 @@ export default function DesignDetail({ design, plans, onePrice, others }: Props)
             <p className="kicker">{design.tier} · {design.category === "birthday" ? "Birthday" : design.maxEvents === 1 ? "Save the Date" : "Wedding"}</p>
             <h1 className="dd-title">{design.name}</h1>
             <p className="dd-price">
-              <strong>{formatPrice(design.price)}</strong> <s>{formatPrice(design.originalPrice)}</s>
-              <span className="dd-off">{Math.round((1 - design.price / design.originalPrice) * 100)}% off</span>
+              <strong>{formatPrice(design.price)}</strong> {design.originalPrice > design.price && <s>{formatPrice(design.originalPrice)}</s>}
+              {design.originalPrice > design.price && <span className="dd-off">{Math.round((1 - design.price / design.originalPrice) * 100)}% off</span>}
             </p>
             <p className="muted">{design.summary}</p>
 

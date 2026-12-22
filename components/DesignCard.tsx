@@ -21,7 +21,7 @@ export default function DesignCard({ design }: { design: Design }) {
         <h3>{design.name}</h3>
         <p className="design-summary">{design.summary}</p>
         <p className="price">
-          <strong>{formatPrice(design.price)}</strong> <s>{formatPrice(design.originalPrice)}</s> <span className="off">{off}% off</span>
+          <strong>{formatPrice(design.price)}</strong> {design.originalPrice > design.price && <s>{formatPrice(design.originalPrice)}</s>} {off > 0 && <span className="off">{off}% off</span>}
         </p>
         <div className="design-actions">
           <TryLive design={design} />

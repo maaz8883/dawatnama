@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import DesignCard from "@/components/DesignCard";
-import { designs, type Category } from "@/lib/designs";
+import { listDesigns } from "@/lib/catalog";
+import type { Category } from "@/lib/designs";
 
 export const metadata: Metadata = { title: "Invitation designs" };
 
@@ -13,6 +14,7 @@ const filters: { label: string; value?: Category }[] = [
 
 export default async function DesignsPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const { category } = await searchParams;
+  const designs = await listDesigns();
   const list = category ? designs.filter((d) => d.category === category) : designs;
   return (
     <section className="section">

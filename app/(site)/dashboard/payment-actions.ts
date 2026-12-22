@@ -4,7 +4,8 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { getUser, normaliseEmail, startSession } from "@/lib/auth";
 import { execute, query } from "@/lib/db";
-import { getDesign, type Design } from "@/lib/designs";
+import { findDesign, findSaleDesign, getPricing } from "@/lib/catalog";
+import type { Design } from "@/lib/designs";
 import { sanitizeInvite } from "@/lib/invite";
 import { getPlan, isMissingColumn, planTotal } from "@/lib/plans";
 
@@ -63,9 +64,11 @@ async function recordPayment(inv: { id: string }, design: Design, input: Payment
   const [{ n }] = await query<{ n: number }>("SELECT COUNT(*) AS n FROM payments WHERE invitation_id = ? AND status = 'pending'", [inv.id]);
   if (Number(n) > 0) return { ok: false, error: "We're already checking a payment for this invitation." };
 
-  const plan = getPlan(design, input.plan);
+  // Prices come from the admin's current settings, never from the browser.
+  const pricing = await getPricing();
+  const plan = getPlan(design, input.plan, pricing);
   const setup = Boolean(input.setup);
-  const amount = planTotal(design, plan.id, setup);
+  const amount = planTotal(design, plan.id, setup, pricing);
   const id = randomUUID();
   const base = [id, inv.id, input.method, amount, ref, name];
   try {
@@ -101,7 +104,7 @@ export async function submitPayment(invitationId: string, method: string, refere
     "SELECT id, design_slug, paid FROM invitations WHERE id = ? AND user_id = ?",
     [String(invitationId), user.id],
   );
-  const design = inv && getDesign(inv.design_slug);
+  const design = inv ? await findDesign(inv.design_slug) : undefined;
   if (!inv || !design) return { ok: false, error: "Invitation not found." };
   if (inv.paid) return { ok: false, error: "This invitation is already paid." };
   return recordPayment(inv, design, { method, reference, payerName, plan, setup });
@@ -113,8 +116,8 @@ export async function submitPayment(invitationId: string, method: string, refere
  * (that needs the emailed code), so nobody can open someone else's account by typing their email.
  */
 export async function checkout(form: FormData): Promise<Result<{ id: string; signedIn: boolean; email: string }>> {
-  const design = getDesign(String(form.get("slug") ?? ""));
-  if (!design) return { ok: false, error: "That design no longer exists." };
+  const design = await findSaleDesign(String(form.get("slug") ?? ""));
+  if (!design) return { ok: false, error: "This design is not available right now. Message us on WhatsApp." };
 
   const name = String(form.get("name") ?? "").replace(/\s+/g, " ").trim();
   if (name.length < 2) return { ok: false, error: "Write your name." };

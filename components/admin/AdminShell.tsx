@@ -10,6 +10,7 @@ import {
   IconReceipt,
   IconSearch,
   IconSettings,
+  IconTag,
   IconSun,
   IconUsers,
   IconUserShield,
@@ -35,6 +36,7 @@ const SECTIONS = [
   {
     title: "Settings",
     items: [
+      { href: "/admin/designs", label: "Designs & prices", icon: IconTag },
       { href: "/admin/settings", label: "Payment accounts", icon: IconSettings },
       { href: "/admin/admins", label: "Admins & password", icon: IconUserShield },
     ],

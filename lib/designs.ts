@@ -36,6 +36,8 @@ export type Design = {
   swatch: [string, string, string]; // background, accent, text
   /** Most events the customer can add (default: 1 for birthdays, 4 for weddings). */
   maxEvents?: number;
+  /** Hidden by the admin: not listed and not for sale; existing cards keep working. */
+  hidden?: boolean;
   sample: InviteData;
 };
 

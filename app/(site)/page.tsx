@@ -4,8 +4,9 @@ import HeroSlider from "@/components/home/HeroSlider";
 import LiveBuilder from "@/components/home/LiveBuilder";
 import { Bento, Compare, FeatureStrip, Icon } from "@/components/home/Sections";
 import Story from "@/components/home/Story";
-import { designs } from "@/lib/designs";
-import { plansFor, SETUP_HELP_PRICE, type Plan } from "@/lib/plans";
+import { getPricing, listDesigns } from "@/lib/catalog";
+import type { Design } from "@/lib/designs";
+import { plansFor, type Plan, type Pricing } from "@/lib/plans";
 import { formatPrice, site, whatsappLink } from "@/lib/site";
 
 /** Designs with their own layout; the homepage autoplay demos are scripted for the classic one. */
@@ -26,19 +27,21 @@ const faqs = [
 
 
 /** The real plans, each priced from the cheapest wedding design that offers it. */
-function pricingPlans() {
+function pricingPlans(designs: Design[], pricing: Pricing) {
   const best = new Map<string, Plan & { from: number }>();
   for (const d of designs.filter((d) => d.category === "wedding" && d.theme !== "qufl")) {
-    for (const p of plansFor(d)) {
+    for (const p of plansFor(d, pricing)) {
       const cur = best.get(p.id);
       if (!cur || p.price < cur.from) best.set(p.id, { ...p, from: p.price });
     }
   }
   return ["one", "invite", "guests"].map((id) => best.get(id)).filter((p): p is Plan & { from: number } => Boolean(p));
 }
-const pricing = pricingPlans();
 
-export default function Home() {
+export default async function Home() {
+  const [designs, prices] = await Promise.all([listDesigns(), getPricing()]);
+  const pricing = pricingPlans(designs, prices);
+  const saveTheDates = designs.filter((d) => d.theme === "qufl");
   const weddings = designs.filter((d) => d.category === "wedding");
   return (
     <>
@@ -111,8 +114,8 @@ export default function Home() {
             ))}
           </div>
           <p className="pricing-note" data-reveal>
-            Want us to fill it in? Add <b>Set it up for me</b> for {formatPrice(SETUP_HELP_PRICE)} at checkout. A save the date starts at{" "}
-            {formatPrice(Math.min(...designs.filter((d) => d.theme === "qufl").map((d) => d.price)))}.
+            Want us to fill it in? Add <b>Set it up for me</b> for {formatPrice(prices.setupPrice)} at checkout.
+            {saveTheDates.length > 0 && <> A save the date starts at {formatPrice(Math.min(...saveTheDates.map((d) => d.price)))}.</>}
           </p>
         </div>
       </section>

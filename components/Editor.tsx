@@ -48,7 +48,7 @@ export default function Editor({ design }: { design: Design }) {
           <h1>{design.name}</h1>
           <p className="muted">{design.summary}</p>
           <p className="price">
-            <strong>{formatPrice(design.price)}</strong> <s>{formatPrice(design.originalPrice)}</s>
+            <strong>{formatPrice(design.price)}</strong> {design.originalPrice > design.price && <s>{formatPrice(design.originalPrice)}</s>}
           </p>
 
           <h2 className="panel-title">Try it with your details</h2>
