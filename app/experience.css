@@ -525,15 +525,15 @@
 .pv-bar {
   position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60;
   display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px;
-  background: rgba(19, 32, 31, 0.86); backdrop-filter: blur(10px); box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.55);
+  background: rgba(31, 17, 19, 0.86); backdrop-filter: blur(10px); box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.55);
   font: 600 0.88rem var(--font-sans), sans-serif; white-space: nowrap; animation: pvIn 0.5s 0.6s both cubic-bezier(.2, .8, .2, 1);
 }
 .pv-tag { padding: 0 10px 0 12px; color: #d9c08f; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.7rem; }
 .pv-btn { padding: 9px 16px; border-radius: 999px; color: #f4ead9; text-decoration: none; border: 1px solid rgba(244, 234, 217, 0.25); }
-.pv-buy { background: #f4ead9; color: #13201f; border-color: transparent; }
+.pv-buy { background: #f4ead9; color: #1f1113; border-color: transparent; }
 @keyframes pvIn { from { opacity: 0; transform: translate(-50%, 20px); } }
 
 /* Watermark on free previews (design page, editor, /try/[slug]/preview). Paid cards never show it. */
-.wm { position: absolute; inset: 0; z-index: 55; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='260'%20height='170'%3E%3Cg%20transform='rotate(-28%20130%2085)'%20font-family='Arial,%20sans-serif'%20font-weight='700'%20font-size='17'%20letter-spacing='3'%20text-anchor='middle'%3E%3Ctext%20x='131'%20y='91'%20fill='rgba(255,255,255,0.32)'%3EPREVIEW%20%C2%B7%20DawatBhejo%3C/text%3E%3Ctext%20x='130'%20y='90'%20fill='rgba(20,30,28,0.16)'%3EPREVIEW%20%C2%B7%20DawatBhejo%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0 / 260px 170px repeat; }
+.wm { position: absolute; inset: 0; z-index: 55; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='260'%20height='170'%3E%3Cg%20transform='rotate(-28%20130%2085)'%20font-family='Arial,%20sans-serif'%20font-weight='700'%20font-size='17'%20letter-spacing='3'%20text-anchor='middle'%3E%3Ctext%20x='131'%20y='91'%20fill='rgba(255,255,255,0.32)'%3EPREVIEW%20%C2%B7%20DawatBhejo%3C/text%3E%3Ctext%20x='130'%20y='90'%20fill='rgba(29, 18, 20, 0.16)'%3EPREVIEW%20%C2%B7%20DawatBhejo%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0 / 260px 170px repeat; }
 .wm-fixed { position: fixed; }
 .phone-screen > .wm { background-size: 180px 118px; border-radius: inherit; }

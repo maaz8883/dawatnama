@@ -10,7 +10,7 @@ export default function AuthPage({ title, subtitle, children, foot }: { title: s
         <div className="aab-glow" />
         <div className="aab-inner">
           <span className="aab-logo">
-            <LogoMark size={48} /> <span>Dawat<em>Bhejo</em></span>
+            <LogoMark size={46} tone="light" /> <span>Dawat<em>Bhejo</em></span>
           </span>
           <div className="aab-copy">
             <span className="aab-kicker">Admin console</span>
@@ -27,7 +27,7 @@ export default function AuthPage({ title, subtitle, children, foot }: { title: s
       <main className="admin-auth-main">
         <div className="admin-auth-box">
           <span className="aab-logo mobile-only">
-            <LogoMark size={40} /> <span>Dawat<em>Bhejo</em></span>
+            <LogoMark size={38} /> <span>Dawat<em>Bhejo</em></span>
           </span>
           <h1 className="admin-auth-title">{title}</h1>
           {subtitle && <p className="admin-auth-sub">{subtitle}</p>}

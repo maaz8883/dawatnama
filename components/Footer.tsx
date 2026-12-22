@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Logo from "@/components/Logo";
+import { LogoFull } from "@/components/Logo";
 import { site, whatsappLink } from "@/lib/site";
 
 const phone = `+${site.whatsapp.slice(0, 2)} ${site.whatsapp.slice(2, 5)} ${site.whatsapp.slice(5)}`;
@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="container footer-grid">
         <div className="footer-brand">
           <Link href="/" className="logo" aria-label={`${site.name} home`}>
-            <Logo size={38} />
+            <LogoFull width={210} tone="light" />
           </Link>
           <p className="footer-urdu" lang="ur">دعوت بھیجو</p>
           <p className="muted">Thoughtfully made digital invitations for weddings and celebrations worth remembering.</p>
