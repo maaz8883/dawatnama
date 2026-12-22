@@ -19,13 +19,13 @@ export default function Header() {
   }, []);
   useEffect(() => setMenu(false), [pathname]);
 
-  const overHero = pathname === "/" && !scrolled && !menu;
+  const overHero = false; // the header always sits on cream so the logo keeps its own colours
 
   return (
     <header className={`site-header ${overHero ? "over-hero" : ""} ${menu ? "menu-open" : ""}`}>
       <div className="container header-inner">
         <Link href="/" className="logo" aria-label={`${site.name} home`}>
-          <Logo tone={overHero ? "light" : "dark"} />
+          <Logo />
         </Link>
         <nav className="nav">
           <Link href="/designs">Designs</Link>

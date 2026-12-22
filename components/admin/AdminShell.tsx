@@ -70,7 +70,7 @@ export default function AdminShell({ admin, pending, children }: { admin: { user
             {open ? <IconX size={22} /> : <IconMenu2 size={22} />}
           </button>
           <Link href="/admin" className="navbar-brand admin-brand">
-            <span className="admin-brand-mark"><LogoMark size={30} tone="light" /></span>
+            <span className="admin-brand-mark"><LogoMark size={26} /></span>
             <span className="admin-brand-text">
               Dawat<em>Bhejo</em>
               <span className="brand-sub">Admin console</span>

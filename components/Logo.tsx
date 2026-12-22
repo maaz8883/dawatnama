@@ -15,18 +15,11 @@ export function LogoMark({ size = 36, tone = "dark", className }: { size?: numbe
   );
 }
 
-/** Monogram and name side by side, for the header. `tone` is the colour of the logo itself. */
-export default function Logo({ size = 44, tone = "dark" }: { size?: number; tone?: "dark" | "light" }) {
+/** The logo exactly as designed (monogram, name and star rule), for the header. */
+export default function Logo({ size = 68 }: { size?: number }) {
   return (
     <span className="brand">
-      <img
-        src={tone === "light" ? "/brand/lockup-light.png" : "/brand/lockup.png"}
-        alt="DawatBhejo"
-        height={size}
-        width={Math.round(size * 4.78)}
-        className="brand-img"
-        style={{ height: size, width: "auto" }}
-      />
+      <img src="/brand/logo.png" alt="DawatBhejo" height={size} width={Math.round(size * 1.356)} className="brand-img" style={{ height: size, width: "auto" }} />
     </span>
   );
 }
