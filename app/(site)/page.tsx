@@ -63,14 +63,11 @@ export default async function Home() {
               View all designs →
             </Link>
           </div>
-          <div className="design-grid home-rail">
+          <div className="design-grid">
             {designs.map((d) => (
               <DesignCard key={d.slug} design={d} />
             ))}
           </div>
-          <p className="rail-hint" aria-hidden>
-            Swipe to see more →
-          </p>
         </div>
       </section>
 

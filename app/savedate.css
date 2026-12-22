@@ -96,3 +96,5 @@
 .inv-qufl .inv-card > *:not(.inv-names) { display: none; }
 .inv-qufl .inv-card { justify-content: flex-end; padding-bottom: 8%; }
 .inv-qufl .inv-names { margin-top: auto; font-size: 1.15em; text-shadow: 0 1px 6px #f6f0e7; }
+/* In the small phone grid the names would sit over the lock: show the lock alone. */
+@media (max-width: 640px) { .design-stage .inv-qufl .inv-names { display: none; } }

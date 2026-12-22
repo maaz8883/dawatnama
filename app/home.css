@@ -530,11 +530,20 @@
   .hs-scroll span { animation: none; }
 }
 
-/* Homepage designs: a swipeable row on phones instead of one long column */
-.rail-hint { display: none; }
+/* Designs on phones: a tidy two-column grid (homepage and the designs page) */
 @media (max-width: 640px) {
-  .home-rail { display: flex; gap: 14px; margin: 0 -20px; padding: 4px 20px 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .home-rail::-webkit-scrollbar { display: none; }
-  .home-rail > .design-card { flex: 0 0 78%; scroll-snap-align: start; }
-  .rail-hint { display: block; margin: 6px 0 0; color: var(--muted); font-size: 0.85rem; text-align: right; }
+  .design-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+  .design-stage { height: 220px; padding: 26px 16px 0; border-radius: 16px; }
+  .design-stage::after { height: 44px; }
+  .design-stage .tier { top: 8px; left: 8px; font-size: 0.58rem; padding: 2px 7px; }
+  .design-tilt { max-width: 128px; }
+  .design-card .design-meta { padding: 10px 2px 0; }
+  .design-card h3 { font-size: 1rem; line-height: 1.25; margin-bottom: 2px; }
+  .design-summary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 0; font-size: 0.78rem; line-height: 1.4; margin-bottom: 0; }
+  .design-card .price { margin: 6px 0 10px; line-height: 1.35; }
+  .design-card .price strong { display: block; font-size: 1rem; }
+  .design-card .price s { margin-left: 0; font-size: 0.78rem; }
+  .design-card .off { font-size: 0.72rem; }
+  .design-card .design-actions { flex-direction: column; gap: 6px; }
+  .design-card .design-actions .btn { width: 100%; padding: 0.5em 0.4em; font-size: 0.84rem; }
 }
