@@ -58,7 +58,7 @@ p { margin: 0 0 1em; }
 
 /* Header & footer */
 .site-header { position: sticky; top: 0; z-index: 20; background: rgba(248, 244, 236, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.header-inner { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 96px; }
 .site-header { background: rgba(253, 247, 231, 0.94); }
 .logo { font-family: var(--font-serif), serif; font-size: 1.5rem; font-weight: 700; color: var(--accent); }
 .nav { display: flex; align-items: center; gap: 1.6rem; font-weight: 500; }

@@ -10,7 +10,7 @@ export default function AuthPage({ title, subtitle, children, foot }: { title: s
         <div className="aab-glow" />
         <div className="aab-inner">
           <span className="aab-logo">
-            <span className="aab-plate"><LogoMark size={40} /></span> <span>Dawat<em>Bhejo</em></span>
+            <LogoMark size={44} tone="light" /> <span>Dawat<em>Bhejo</em></span>
           </span>
           <div className="aab-copy">
             <span className="aab-kicker">Admin console</span>

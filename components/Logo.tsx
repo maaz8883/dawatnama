@@ -16,10 +16,10 @@ export function LogoMark({ size = 36, tone = "dark", className }: { size?: numbe
 }
 
 /** The logo exactly as designed (monogram, name and star rule), for the header. */
-export default function Logo({ size = 68 }: { size?: number }) {
+export default function Logo({ size = 80, tone = "dark" }: { size?: number; tone?: "dark" | "light" }) {
   return (
     <span className="brand">
-      <img src="/brand/logo.png" alt="DawatBhejo" height={size} width={Math.round(size * 1.356)} className="brand-img" style={{ height: size, width: "auto" }} />
+      <img src={tone === "light" ? "/brand/logo-light.png" : "/brand/logo.png"} alt="DawatBhejo" height={size} width={Math.round(size * 1.356)} className="brand-img" style={{ height: size, width: "auto" }} />
     </span>
   );
 }

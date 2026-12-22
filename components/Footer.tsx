@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="container footer-grid">
         <div className="footer-brand">
           <Link href="/" className="logo" aria-label={`${site.name} home`}>
-            <span className="footer-logo-plate"><LogoFull width={190} /></span>
+            <LogoFull width={190} tone="light" />
           </Link>
           <p className="footer-urdu" lang="ur">دعوت بھیجو</p>
           <p className="muted">Thoughtfully made digital invitations for weddings and celebrations worth remembering.</p>
