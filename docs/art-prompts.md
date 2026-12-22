@@ -50,3 +50,25 @@ Make them with an AI tool, then send them; the cards will use them instead of th
 
 Put them in a Google Drive (or WhatsApp them), named exactly as above. They will be added to the site under
 `public/designs/...`, and the card will use them, keeping the drawn version only as a fallback while they load.
+
+---
+
+## Homepage (banner and design mockups)
+
+Make these in the same chat so they share one look. Send them in the chat; I will place them.
+
+**1. `hero-silk`: banner background (wide 16:9, about 2400 × 1350)**
+```
+Top-down photograph of softly draped ivory silk fabric with a few scattered blush-pink rose petals, white jasmine buds and a loose thin gold satin ribbon, soft warm window light with gentle leaf shadows, airy, bright, lots of empty calm space in the centre, no text, no people, wide 16:9
+```
+
+**2. `hand-phone`: a hand holding a phone with a blank screen (portrait 4:5)**
+```
+Photograph of a woman's hand with delicate bridal mehndi holding a modern black smartphone upright, the screen is plain solid bright green (for replacing later), soft blurred background of ivory silk and jasmine flowers, warm natural light, shallow depth of field, no text, portrait 4:5
+```
+The green screen lets me put each design inside the phone. One picture is enough; three or four with different backgrounds (rose petals, gold ribbon, marble) look even better.
+
+**3. `whatsapp-scene`: phone on a table (square)**
+```
+Photograph of a smartphone lying on a cream marble table next to a small brass diya, a few rose petals and a folded silk dupatta, screen plain solid bright green, soft morning light, no text, square
+```

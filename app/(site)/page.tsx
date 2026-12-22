@@ -1,8 +1,10 @@
 import Link from "next/link";
 import DesignCard from "@/components/DesignCard";
-import HeroSlider from "@/components/home/HeroSlider";
+import HeroRing from "@/components/home/HeroRing";
+import Marquee from "@/components/home/Marquee";
 import LiveBuilder from "@/components/home/LiveBuilder";
-import { Bento, Compare, FeatureStrip, Icon } from "@/components/home/Sections";
+import { Bento, Compare, Icon } from "@/components/home/Sections";
+import StickyOrderBar from "@/components/home/StickyOrderBar";
 import Story from "@/components/home/Story";
 import { getPricing, listDesigns } from "@/lib/catalog";
 import type { Design } from "@/lib/designs";
@@ -45,9 +47,9 @@ export default async function Home() {
   const weddings = designs.filter((d) => d.category === "wedding");
   return (
     <>
-      <HeroSlider designs={designs} />
+      <HeroRing designs={designs} />
 
-      <FeatureStrip />
+      <Marquee names={designs.map((d) => d.name.replace(/^Save the Date: /, ""))} />
 
       <section className="section section-tint" id="designs">
         <div className="container">
@@ -76,6 +78,31 @@ export default async function Home() {
       <Story design={designs.find((d) => !CUSTOM_LAYOUT.has(d.theme)) ?? designs[0]} />
 
       <LiveBuilder designs={[...weddings, ...designs.filter((d) => d.category === "birthday")]} />
+
+      <section className="section custom-wrap">
+        <div className="container">
+          <div className="custom-band" data-reveal>
+            <span className="custom-dots" aria-hidden>
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+            <div>
+              <h2>
+                Want it <em>fully yours?</em>
+              </h2>
+              <p>Your colours, your venue or haveli in the artwork, your photos and song, or a brand new design made only for you.</p>
+            </div>
+            <a className="pill-btn light" href={whatsappLink(`Assalam o Alaikum! I'd like a custom ${site.name} invitation.`)} target="_blank" rel="noreferrer">
+              Ask on WhatsApp
+              <span className="pill-ico" aria-hidden>
+                <Icon name="send" />
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
 
       <Compare />
 
@@ -135,28 +162,42 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section cta2">
+      <section className="section cta2" id="order">
         <div className="container" data-reveal>
-          <p className="kicker light">Still deciding?</p>
+          <p className="kicker light">Order</p>
           <h2 className="cta2-title">
-            Ask us anything. <em>We reply on WhatsApp.</em>
+            Let&apos;s make your <em>invitation.</em>
           </h2>
+          <ol className="cta2-steps">
+            <li>
+              <b>1</b> Pick a design and add your names, free
+            </li>
+            <li>
+              <b>2</b> Pay by bank, Easypaisa or JazzCash
+            </li>
+            <li>
+              <b>3</b> Get your links and send them on WhatsApp
+            </li>
+          </ol>
           <div className="hero-actions">
-            <a className="pill-btn light" href={whatsappLink(`Assalam o Alaikum! I need help choosing a ${site.name} invitation.`)} target="_blank" rel="noreferrer">
-              Chat on WhatsApp
-              <span className="pill-ico" aria-hidden>
-                <Icon name="send" />
-              </span>
-            </a>
-            <Link className="pill-btn ghost" href="/designs">
-              See the designs
+            <Link className="pill-btn light" href="/designs">
+              Start your order
               <span className="pill-ico" aria-hidden>
                 <Icon name="arrow" />
               </span>
             </Link>
+            <a className="pill-btn ghost" href={whatsappLink(`Assalam o Alaikum! I need help choosing a ${site.name} invitation.`)} target="_blank" rel="noreferrer">
+              Ask on WhatsApp
+              <span className="pill-ico" aria-hidden>
+                <Icon name="send" />
+              </span>
+            </a>
           </div>
+          <p className="cta2-note">Designs from {formatPrice(Math.min(...designs.map((d) => d.price)))} · ready within 24 hours</p>
         </div>
       </section>
+
+      <StickyOrderBar from={Math.min(...designs.map((d) => d.price))} />
     </>
   );
 }

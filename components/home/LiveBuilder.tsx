@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import InviteExperience from "@/components/experience/InviteExperience";
@@ -31,9 +30,10 @@ export default function LiveBuilder({ designs }: { designs: Design[] }) {
     };
   }, [design, isBirthday, nameA, nameB, age, date, venue]);
 
-  const go = () => {
+  // The names typed here go with the customer: the editor and checkout open with them filled in.
+  const go = (to: "buy" | "try") => {
     saveDraft(design.slug, data);
-    router.push(`/dashboard/new?design=${design.slug}`);
+    router.push(to === "buy" ? `/buy/${design.slug}` : `/try/${design.slug}`);
   };
 
   return (
@@ -90,12 +90,12 @@ export default function LiveBuilder({ designs }: { designs: Design[] }) {
               </label>
             </div>
             <div className="cta-row">
-              <button className="btn btn-large" onClick={go}>
-                Save &amp; continue
+              <button className="btn btn-large" onClick={() => go("buy")}>
+                Order with these names
               </button>
-              <Link className="btn btn-ghost btn-large" href={`/designs/${design.slug}`}>
-                All options
-              </Link>
+              <button className="btn btn-ghost btn-large" onClick={() => go("try")}>
+                Add more details, free
+              </button>
             </div>
           </div>
         </div>

@@ -22,10 +22,10 @@ export default function Header() {
   const overHero = pathname === "/" && !scrolled && !menu;
 
   return (
-    <header className={`site-header ${overHero ? "over-hero" : ""} ${menu ? "menu-open" : ""}`}>
+    <header className={`site-header ${overHero ? "over-hero on-light" : ""} ${menu ? "menu-open" : ""}`}>
       <div className="container header-inner">
         <Link href="/" className="logo" aria-label={`${site.name} home`}>
-          <Logo tone={overHero ? "light" : "dark"} />
+          <Logo tone="dark" />
         </Link>
         <nav className="nav">
           <Link href="/designs">Designs</Link>
