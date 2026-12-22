@@ -552,8 +552,10 @@
 .hr { position: relative; overflow: hidden; margin-top: -97px; padding: 128px 0 34px; isolation: isolate; color: var(--ink);
   background: radial-gradient(60% 50% at 18% 20%, rgba(244, 196, 196, 0.45), transparent 70%), radial-gradient(55% 45% at 85% 30%, rgba(240, 214, 170, 0.5), transparent 70%), linear-gradient(180deg, #fdf8ef 0%, #f8efe2 70%, #f3e8d8 100%); }
 /* Photo layer: /brand/hero-silk.webp when it exists, a soft hall until then */
-.hr-bg { position: absolute; inset: 0; z-index: -2; background: var(--hr-photo, url("/designs/qufl/hall.webp")) center 30% / cover no-repeat; opacity: var(--hr-photo-opacity, 0.16); filter: saturate(0.8) blur(var(--hr-photo-blur, 3px)); transform: scale(1.06);
-  -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 98%); mask-image: linear-gradient(180deg, #000 40%, transparent 98%); }
+.hr-bg { position: absolute; inset: 0; z-index: -2; background: url("/brand/photos/hero-silk.webp") center 45% / cover no-repeat; opacity: 0.95; animation: hrDrift 30s ease-in-out infinite alternate;
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
+@keyframes hrDrift { from { transform: scale(1.04); } to { transform: scale(1.12) translate(-1.5%, 1%); } }
+@media (prefers-reduced-motion: reduce) { .hr-bg { animation: none; } }
 .hr-petals { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .hr-petals i { position: absolute; top: -40px; left: calc(var(--i) * 7.3% + 2%); width: 14px; height: 11px; border-radius: 80% 0 80% 0; background: linear-gradient(135deg, #f6c9c4, #e79a9b); opacity: 0.55;
   animation: hrFall calc(14s + var(--i) * 0.9s) linear infinite; animation-delay: calc(var(--i) * -1.7s); }
@@ -653,3 +655,37 @@
   .sob-btn { flex: none; padding: 11px 16px; border-radius: 12px; background: #f0dcae; color: #2a0710; font-weight: 700; font-size: 0.88rem; text-decoration: none; }
   body.bar-on .dd-ask { bottom: 84px; }
 }
+
+/* Design cards: the design inside a real phone held in a mehndi hand */
+.design-stage.is-mock { padding: 0; overflow: hidden; background: #f3ede3 url("/brand/photos/hero-silk.webp") center / cover; }
+.design-stage.is-mock::before { display: none; }
+.design-stage.is-mock::after { display: none; }
+.design-stage.is-mock .design-tilt { max-width: none; height: 100%; display: flex; justify-content: center; }
+.mock-hand { position: relative; display: block; height: 100%; aspect-ratio: 540 / 864; }
+.mock-photo { position: relative; z-index: 1; display: block; width: 100%; height: 100%; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.mock-screen { position: absolute; z-index: 0; left: 23.6%; top: 11.9%; width: 51.7%; height: 70.9%; overflow: hidden; border-radius: 12% / 5.4%; background: #111; }
+.mock-screen .inv { aspect-ratio: auto; height: 100%; border-radius: 0; box-shadow: none; }
+.design-card:hover .mock-screen .inv { transform: none; }
+@media (max-width: 640px) { .design-stage.is-mock { height: 230px; padding: 0; } }
+
+/* Closing section: an invitation arriving on WhatsApp, on a real phone */
+.cta2-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; align-items: center; gap: 40px; }
+.tp { position: relative; margin: 0; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(240, 220, 174, 0.15); aspect-ratio: 1; }
+.tp-photo { position: relative; z-index: 1; display: block; width: 100%; height: 100%; pointer-events: none; }
+.tp-screen { position: absolute; z-index: 0; left: 24.2%; top: 21.6%; width: 30.6%; height: 60.3%; transform: rotate(-12.3deg); border-radius: 10% / 4.8%; overflow: hidden; background: #efe7de; container-type: inline-size; display: flex; flex-direction: column; font-family: var(--font-sans), sans-serif; }
+.tp-head { display: flex; align-items: center; gap: 4cqw; padding: 16cqw 5cqw 4cqw; background: #f0f2f5; color: #111; font-size: 5.2cqw; line-height: 1.2; }
+.tp-head small { display: block; color: #667781; font-size: 4cqw; }
+.tp-ava { display: grid; place-items: center; width: 12cqw; height: 12cqw; border-radius: 50%; background: #c9a36a; color: #fff; font-weight: 700; }
+.tp-chat { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 4cqw; padding: 5cqw; }
+.tp-msg { position: relative; max-width: 86%; padding: 2.5cqw 3cqw 5cqw; border-radius: 3cqw; font-size: 4.6cqw; line-height: 1.3; color: #111b21; box-shadow: 0 0.4cqw 0.6cqw rgba(0, 0, 0, 0.08); }
+.tp-msg i { position: absolute; right: 3cqw; bottom: 1.2cqw; font-style: normal; font-size: 3.2cqw; color: #667781; }
+.tp-msg.out { align-self: flex-end; background: #d9fdd3; }
+.tp-msg.out img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2cqw; margin-bottom: 2cqw; }
+.tp-msg.out b { display: block; font-size: 4.6cqw; }
+.tp-msg.out small { display: block; color: #667781; font-size: 3.6cqw; margin-bottom: 2cqw; }
+.tp-msg.in { align-self: flex-start; background: #fff; animation: tpIn 0.6s 1.2s both; }
+@keyframes tpIn { from { opacity: 0; transform: translateY(6cqw) scale(0.95); } }
+@media (max-width: 900px) { .cta2-grid { grid-template-columns: 1fr; } .tp { max-width: 460px; } }
+.hr-copy { position: relative; }
+.hr-copy::before { content: ""; position: absolute; inset: -40px -80px; z-index: -1; background: radial-gradient(closest-side, rgba(253, 248, 239, 0.8), rgba(253, 248, 239, 0) ); pointer-events: none; }

@@ -163,7 +163,8 @@ export default async function Home() {
       </section>
 
       <section className="section cta2" id="order">
-        <div className="container" data-reveal>
+        <div className="container cta2-grid">
+          <div data-reveal>
           <p className="kicker light">Order</p>
           <h2 className="cta2-title">
             Let&apos;s make your <em>invitation.</em>
@@ -194,6 +195,33 @@ export default async function Home() {
             </a>
           </div>
           <p className="cta2-note">Designs from {formatPrice(Math.min(...designs.map((d) => d.price)))} · ready within 24 hours</p>
+          </div>
+          <figure className="tp" data-reveal aria-label="An invitation arriving on WhatsApp">
+            <div className="tp-screen" aria-hidden>
+              <div className="tp-head">
+                <span className="tp-ava">K</span>
+                <span>
+                  <b>Khala Jaan</b>
+                  <small>online</small>
+                </span>
+              </div>
+              <div className="tp-chat">
+                <div className="tp-msg out">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- local picture */}
+                  <img src="/designs/gulzaar/doors.webp" alt="" loading="lazy" />
+                  <b>Zain &amp; Alizeh · Wedding</b>
+                  <small>dawatbhejo.com</small>
+                  <span>Assalam o Alaikum Khala, here is our invitation 💌</span>
+                  <i>9:41 ✓✓</i>
+                </div>
+                <div className="tp-msg in">
+                  MashaAllah, so beautiful! We are coming for the Mehndi and the Baraat 🤍<i>9:43</i>
+                </div>
+              </div>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element -- local photo */}
+            <img className="tp-photo" src="/brand/photos/table-phone.webp" alt="" loading="lazy" decoding="async" />
+          </figure>
         </div>
       </section>
 
