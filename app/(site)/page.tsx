@@ -24,7 +24,7 @@ export default function Home() {
   const weddings = designs.filter((d) => d.category === "wedding");
   return (
     <>
-      <HeroSlider />
+      <HeroSlider designs={designs} />
 
       <FeatureStrip />
 
