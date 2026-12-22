@@ -1,6 +1,6 @@
 import Link from "next/link";
 import DesignCard from "@/components/DesignCard";
-import HeroShowcase from "@/components/home/HeroShowcase";
+import HeroSlider from "@/components/home/HeroSlider";
 import LiveBuilder from "@/components/home/LiveBuilder";
 import { Bento, Compare, FeatureStrip, Icon } from "@/components/home/Sections";
 import Story from "@/components/home/Story";
@@ -19,61 +19,12 @@ const faqs = [
   ["How do I pay?", "Bank transfer, Easypaisa or JazzCash. Message us on WhatsApp and your card goes live as soon as payment is confirmed."],
 ];
 
-const words = ["Invitations", "your", "guests", "open,", "not", "just", "see."];
 
 export default function Home() {
   const weddings = designs.filter((d) => d.category === "wedding");
   return (
     <>
-      <section className="hero2 hero3">
-        <div className="hero3-bg" aria-hidden>
-          <img src="/designs/qufl/hall.webp" alt="" />
-        </div>
-        <div className="container hero3-grid">
-          <div className="hero2-copy">
-            <p className="eyebrow light">Digital invitations · Made in Pakistan</p>
-            <h1 className="hero2-title">
-              {words.map((w, i) => (
-                <span key={i} className={`word ${i === 3 ? "accent" : ""}`} style={{ ["--i" as string]: i }}>
-                  {w}
-                </span>
-              ))}
-            </h1>
-            <p className="hero2-lead">
-              Your card on its own link: every function, venue and map, and a personal invitation for each guest, sent on WhatsApp. Guests open the doors, and
-              the whole day unfolds as they scroll.
-            </p>
-            <div className="hero-actions">
-              <Link className="pill-btn light" href="/designs">
-                Choose your design
-                <span className="pill-ico" aria-hidden>
-                  <Icon name="arrow" />
-                </span>
-              </Link>
-              <Link className="text-link light" href="/#features">
-                See what&apos;s included
-              </Link>
-            </div>
-            <ul className="hero3-points">
-              <li>
-                <Icon name="spark" />
-                Try it with your names free
-              </li>
-              <li>
-                <Icon name="noapp" />
-                No app for guests
-              </li>
-              <li>
-                <Icon name="check" />
-                Ready in 24 hours
-              </li>
-            </ul>
-          </div>
-          <div className="hero2-stage">
-            <HeroShowcase />
-          </div>
-        </div>
-      </section>
+      <HeroSlider />
 
       <FeatureStrip />
 
