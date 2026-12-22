@@ -4,21 +4,39 @@ import HeroSlider from "@/components/home/HeroSlider";
 import LiveBuilder from "@/components/home/LiveBuilder";
 import { Bento, Compare, FeatureStrip, Icon } from "@/components/home/Sections";
 import Story from "@/components/home/Story";
-import { designs, tiers } from "@/lib/designs";
-import { site, whatsappLink } from "@/lib/site";
+import { designs } from "@/lib/designs";
+import { plansFor, SETUP_HELP_PRICE, type Plan } from "@/lib/plans";
+import { formatPrice, site, whatsappLink } from "@/lib/site";
 
 /** Designs with their own layout; the homepage autoplay demos are scripted for the classic one. */
 const CUSTOM_LAYOUT = new Set(["gulzaar", "qufl"]);
 
 const faqs = [
   ["Do guests need to install an app?", "No. Guests open your invitation link in any phone, tablet or computer browser."],
-  ["How do guests open the card?", "They press and hold the wax seal. A gold ring fills, the seal breaks and the envelope opens. Then they scroll through your events."],
-  ["Can I change the names, dates and venue?", "Yes. Edit everything from your dashboard, any time, even after sharing. The same link always shows the latest details."],
+  ["Can I try a design before I pay?", "Yes. Tap “Edit this design” on any design, add your names, dates and venues, and see the full card on your phone. You only pay when you like it."],
+  ["How do guests open the card?", "Each design opens in its own way: garden doors swing open, a golden key turns in a lock, or a seal breaks on an envelope. Then they scroll through your events."],
+  ["Which plan should I choose?", "Invitation gives you one link for the whole card and a link for each function. Invitation + Guest List adds a personal link for every guest, with their name on it, and counts their replies. One Function is a lower price for a single event."],
+  ["How do I pay?", "By bank transfer, Easypaisa or JazzCash. Send the amount shown at checkout, then upload a screenshot of the payment (or its transaction ID) on the same page. Your card goes live as soon as we confirm it."],
+  ["Can I change the names, dates and venue later?", "Yes. Edit everything from your dashboard, any time, even after sharing. The same link always shows the latest details."],
   ["Can I send a separate link for Mehndi or Walima?", "Yes. Every wedding card gets a link for all events and a link for each single event."],
-  ["Is Urdu wording available?", "Yes. Every wedding design can use Islamic wording with Bismillah, or general wording."],
-  ["How do I pay?", "Bank transfer, Easypaisa or JazzCash. Message us on WhatsApp and your card goes live as soon as payment is confirmed."],
+  ["Can you set it up for me?", "Yes. Add “Set it up for me” at checkout, send us your details on WhatsApp, and we fill in the card, guests and links for you."],
+  ["Is Urdu wording available?", "Yes. Wedding designs can use Islamic wording with Bismillah, with event names and duas in Urdu script."],
+  ["What if I change my mind?", "If you cancel before we start setting up your invitation, we refund your payment in full. The refund policy page has the details."],
 ];
 
+
+/** The real plans, each priced from the cheapest wedding design that offers it. */
+function pricingPlans() {
+  const best = new Map<string, Plan & { from: number }>();
+  for (const d of designs.filter((d) => d.category === "wedding" && d.theme !== "qufl")) {
+    for (const p of plansFor(d)) {
+      const cur = best.get(p.id);
+      if (!cur || p.price < cur.from) best.set(p.id, { ...p, from: p.price });
+    }
+  }
+  return ["one", "invite", "guests"].map((id) => best.get(id)).filter((p): p is Plan & { from: number } => Boolean(p));
+}
+const pricing = pricingPlans();
 
 export default function Home() {
   const weddings = designs.filter((d) => d.category === "wedding");
@@ -42,11 +60,14 @@ export default function Home() {
               View all designs →
             </Link>
           </div>
-          <div className="design-grid">
+          <div className="design-grid home-rail">
             {designs.map((d) => (
               <DesignCard key={d.slug} design={d} />
             ))}
           </div>
+          <p className="rail-hint" aria-hidden>
+            Swipe to see more →
+          </p>
         </div>
       </section>
 
@@ -65,25 +86,34 @@ export default function Home() {
             <h2 className="display">
               One payment. <em>No surprises.</em>
             </h2>
-            <p className="section-sub">Every design belongs to a package. The price on each design includes everything in its package.</p>
+            <p className="section-sub">
+              Each design has its own price. Pick the design you love, then choose how you want to send it. No monthly fees.
+            </p>
           </div>
           <div className="tier-grid">
-            {tiers.map((t, i) => (
-              <div key={t.name} className={`tier-card ${t.name === "Premium" ? "featured" : ""}`} data-reveal style={{ ["--d" as string]: `${i * 90}ms` }}>
-                {t.name === "Premium" && <span className="badge">Most popular</span>}
-                <h3>{t.name}</h3>
-                <p className="muted">{t.blurb}</p>
+            {pricing.map((p, i) => (
+              <div key={p.id} className={`tier-card ${p.id === "guests" ? "featured" : ""}`} data-reveal style={{ ["--d" as string]: `${i * 90}ms` }}>
+                {p.id === "guests" && <span className="badge">Most complete</span>}
+                <h3>{p.name}</h3>
+                <p className="tier-price">
+                  <small>from</small> {formatPrice(p.from)}
+                </p>
+                <p className="muted">{p.blurb}</p>
                 <ul>
-                  {t.features.map((f) => (
+                  {p.features.map((f) => (
                     <li key={f}>{f}</li>
                   ))}
                 </ul>
-                <Link className={`btn ${t.name === "Premium" ? "" : "btn-ghost"}`} href="/designs?category=wedding">
-                  See {t.name} designs
+                <Link className={`btn ${p.id === "guests" ? "" : "btn-ghost"}`} href="/designs">
+                  Choose a design
                 </Link>
               </div>
             ))}
           </div>
+          <p className="pricing-note" data-reveal>
+            Want us to fill it in? Add <b>Set it up for me</b> for {formatPrice(SETUP_HELP_PRICE)} at checkout. A save the date starts at{" "}
+            {formatPrice(Math.min(...designs.filter((d) => d.theme === "qufl").map((d) => d.price)))}.
+          </p>
         </div>
       </section>
 

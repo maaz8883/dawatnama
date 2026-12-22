@@ -157,9 +157,6 @@ export default function DesignDetail({ design, plans, onePrice, others }: Props)
         </section>
       )}
 
-      <a className="dd-ask" href={whatsappLink(`Assalam o alaikum, I'm looking at the ${design.name} design.`)} target="_blank" rel="noreferrer">
-        Ask us
-      </a>
 
       {live && (
         <div className="dd-modal" role="dialog" aria-modal="true" aria-label={`${design.name} live preview`} onClick={() => setLive(false)}>

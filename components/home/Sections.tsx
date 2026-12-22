@@ -83,8 +83,8 @@ export function FeatureStrip() {
   return (
     <div className="strip" aria-label="What every card includes">
       <ul className="container strip-row">
-        {STRIP.map(([icon, text]) => (
-          <li key={text}>
+        {[...STRIP, ...STRIP].map(([icon, text], i) => (
+          <li key={i} className={i >= STRIP.length ? "dup" : undefined} aria-hidden={i >= STRIP.length || undefined}>
             <Icon name={icon} />
             {text}
           </li>

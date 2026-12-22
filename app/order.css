@@ -60,7 +60,12 @@
 .dd-ask {
   position: fixed; right: 18px; bottom: 18px; z-index: 40; padding: 12px 20px 12px 44px; border-radius: 999px;
   background: #1f9d55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.1.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z'/%3E%3C/svg%3E") 16px 50% / 20px no-repeat;
-  color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
+  color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45); transition: transform 0.25s;
+}
+.dd-ask:hover { transform: translateY(-2px); }
+@media (max-width: 640px) {
+  .dd-ask { width: 52px; height: 52px; padding: 0; background-position: 50% 50%; background-size: 26px; }
+  .dd-ask span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
 
 .dd-modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: rgba(16, 7, 8, 0.78); backdrop-filter: blur(10px); animation: ddFade 0.25s ease; padding: 20px; }

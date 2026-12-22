@@ -21,12 +21,14 @@ export default function Footer() {
                 <path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 1c-1-.5-1.9-1.4-2.4-2.4l1-1-1-2z" />
               </svg>
             </a>
-            <a href={`mailto:${site.email}`} aria-label="Email">
-              <svg viewBox="0 0 24 24" aria-hidden>
-                <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
-                <path d="m4 7 8 6 8-6" />
-              </svg>
-            </a>
+            {site.email && (
+              <a href={`mailto:${site.email}`} aria-label="Email">
+                <svg viewBox="0 0 24 24" aria-hidden>
+                  <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+                  <path d="m4 7 8 6 8-6" />
+                </svg>
+              </a>
+            )}
           </div>
         </div>
         <div>
@@ -59,10 +61,16 @@ export default function Footer() {
           <a className="footer-strong" href={whatsappLink("Assalam o Alaikum!")} target="_blank" rel="noreferrer">
             {phone}
           </a>
-          <p className="footer-label">Email</p>
-          <a className="footer-strong" href={`mailto:${site.email}`}>
-            {site.email}
-          </a>
+          {site.email && (
+            <>
+              <p className="footer-label">Email</p>
+              <a className="footer-strong" href={`mailto:${site.email}`}>
+                {site.email}
+              </a>
+            </>
+          )}
+          <p className="footer-label">Replies</p>
+          <p className="footer-note">Usually within a few hours, every day</p>
         </div>
       </div>
       <div className="container footer-bottom">

@@ -235,6 +235,8 @@ const GulzaarExperience = forwardRef<ExperienceHandle, ExperienceProps>(function
     [open, scrollEl, scroller, state, stopMusic, previous],
   );
 
+  // Shown inside another page (a demo or preview), the names are a sub-heading, not the page title.
+  const Names = demo ? "h2" : "h1";
   const linkProps = demo ? { tabIndex: -1, onClick: (e: React.MouseEvent) => e.preventDefault() } : { target: "_blank", rel: "noreferrer" };
   const dear = guestName ? `Dear ${guestName},` : null;
 
@@ -280,11 +282,11 @@ const GulzaarExperience = forwardRef<ExperienceHandle, ExperienceProps>(function
         <section className="gz-hero moment" data-section="top" data-moment="top">
           <div className="gz-hero-inner" data-section="names">
             <p className="gz-hero-top rv">{data.hosts || "Together with their families"}</p>
-            <h1 className="gz-names rv">
+            <Names className="gz-names rv">
               <span>{data.nameA || "Name"}</span>
               <span className="gz-amp">&amp;</span>
               <span>{data.nameB || "Name"}</span>
-            </h1>
+            </Names>
             <p className="gz-hero-sub rv">are getting married</p>
             {first && <span className="gz-pill rv">{formatDate(first.date)}</span>}
           </div>

@@ -5,7 +5,8 @@ export const site = {
   tagline: "Animated digital invitations for weddings and birthdays",
   // WhatsApp number in international format, digits only (e.g. 923001234567).
   whatsapp: "923114868883",
-  email: "hello@example.com",
+  /** Business email. Leave empty until there is one: the footer and privacy page then show WhatsApp only. */
+  email: "",
   city: "Pakistan",
   currency: "Rs",
 };

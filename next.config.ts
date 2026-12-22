@@ -11,6 +11,15 @@ const nextConfig: NextConfig = {
     // The checkout sends a receipt screenshot or PDF (up to 3 MB) with the order.
     serverActions: { bodySizeLimit: "4mb" },
   },
+  // Short addresses people type or share: they go to the right part of the homepage.
+  async redirects() {
+    return [
+      { source: "/faq", destination: "/#faq", permanent: false },
+      { source: "/pricing", destination: "/#pricing", permanent: false },
+      { source: "/features", destination: "/#features", permanent: false },
+      { source: "/design", destination: "/designs", permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;

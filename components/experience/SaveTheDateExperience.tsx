@@ -132,6 +132,8 @@ const SaveTheDateExperience = forwardRef<ExperienceHandle, ExperienceProps>(func
     [open, state, stopMusic],
   );
 
+  // Shown inside another page (a demo or preview), the names are a sub-heading, not the page title.
+  const Names = demo ? "h2" : "h1";
   const linkProps = demo ? { tabIndex: -1, onClick: (e: React.MouseEvent) => e.preventDefault() } : { target: "_blank", rel: "noreferrer" };
 
   return (
@@ -152,11 +154,11 @@ const SaveTheDateExperience = forwardRef<ExperienceHandle, ExperienceProps>(func
         <div className="qf-text">
           <p className="qf-kicker">Save the date</p>
           <Flourish />
-          <h1 className="qf-names">
+          <Names className="qf-names">
             <span>{data.nameA || "Name"}</span>
             <span className="qf-amp">&amp;</span>
             <span>{data.nameB || "Name"}</span>
-          </h1>
+          </Names>
           {numeric && (
             <p className="qf-date" aria-label={long}>
               {numeric}

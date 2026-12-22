@@ -1,6 +1,7 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ScrollReveal from "@/components/ScrollReveal";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { fontVars } from "@/lib/fonts";
 import { siteMetadata } from "@/lib/site-metadata";
 import "../globals.css";
@@ -20,6 +21,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main>{children}</main>
         <Footer />
+        <WhatsAppFloat />
         <ScrollReveal />
       </body>
     </html>

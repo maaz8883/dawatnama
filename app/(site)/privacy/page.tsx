@@ -23,7 +23,7 @@ export default function Privacy() {
         within 30 days. You can ask us to delete them sooner at any time.
       </p>
       <h2>Contact</h2>
-      <p>For any privacy question, email {site.email} or message us on WhatsApp.</p>
+      <p>For any privacy question, {site.email ? `email ${site.email} or ` : ""}message us on WhatsApp.</p>
     </Prose>
   );
 }
