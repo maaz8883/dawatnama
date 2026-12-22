@@ -577,8 +577,8 @@
 .hr-ring { --w: 168px; --r: calc(var(--w) * var(--n) / 4.5); position: absolute; left: 50%; top: 40px; width: var(--w); margin-left: calc(var(--w) / -2); transform-style: preserve-3d;
   transform: translateZ(calc(var(--r) * -1)) rotateX(-4deg) rotateY(var(--rot, 0deg)); }
 .hr-card { --face: 1; position: absolute; inset: 0 auto auto 0; width: var(--w); padding: 0; border: 0; background: none; cursor: pointer; border-radius: 16px;
-  transform: rotateY(var(--a)) translateZ(var(--r)) scale(var(--s, 1)); filter: brightness(calc(0.7 + var(--face) * 0.3)) saturate(calc(0.65 + var(--face) * 0.35)); opacity: calc(0.18 + var(--face) * 0.82); transition: box-shadow 0.3s; }
-.hr-card .inv { box-shadow: 0 20px 40px -18px rgba(60, 10, 20, 0.45); pointer-events: none; }
+  transform: rotateY(var(--a)) translateZ(var(--r)); filter: brightness(calc(0.7 + var(--face) * 0.3)) saturate(calc(0.65 + var(--face) * 0.35)); opacity: calc(0.18 + var(--face) * 0.82); transition: box-shadow 0.3s; }
+.hr-card .inv { aspect-ratio: 3 / 4.6; height: auto; min-height: 0; overflow: hidden; box-shadow: 0 20px 40px -18px rgba(60, 10, 20, 0.45); pointer-events: none; }
 .hr-card.is-front .inv { box-shadow: 0 0 0 2px rgba(200, 160, 90, 0.7), 0 30px 60px -20px rgba(90, 11, 24, 0.55); }
 .hr-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .hr-floor { position: absolute; left: 50%; bottom: 6px; width: min(900px, 92%); height: 60px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(90, 11, 24, 0.2), transparent); filter: blur(6px); }

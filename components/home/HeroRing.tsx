@@ -59,7 +59,6 @@ export default function HeroRing({ designs }: { designs: Design[] }) {
         const facing = (Math.cos(rad) + 1) / 2; // 1 front, 0 back
         const f = Math.pow(facing, 1.6);
         el.style.setProperty("--face", f.toFixed(3));
-        el.style.setProperty("--s", (0.86 + 0.18 * Math.pow(facing, 6)).toFixed(3));
         el.style.zIndex = String(Math.round(facing * 100));
       }
       const idx = (((Math.round(-a / step) % n) + n) % n) as number;
