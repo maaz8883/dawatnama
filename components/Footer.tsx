@@ -21,6 +21,22 @@ export default function Footer() {
                 <path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 1c-1-.5-1.9-1.4-2.4-2.4l1-1-1-2z" />
               </svg>
             </a>
+            {site.instagram && (
+              <a href={site.instagram} target="_blank" rel="noreferrer" aria-label={`${site.name} on Instagram`}>
+                <svg viewBox="0 0 24 24" aria-hidden>
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.2" cy="6.8" r="0.6" />
+                </svg>
+              </a>
+            )}
+            {site.facebook && (
+              <a href={site.facebook} target="_blank" rel="noreferrer" aria-label={`${site.name} on Facebook`}>
+                <svg viewBox="0 0 24 24" aria-hidden>
+                  <path d="M14.5 8.5h2V5h-2.6C11.4 5 10 6.6 10 9v2H7.5v3.4H10V21h3.5v-6.6h2.6l.4-3.4h-3V9.3c0-.5.4-.8 1-.8z" />
+                </svg>
+              </a>
+            )}
             {site.email && (
               <a href={`mailto:${site.email}`} aria-label="Email">
                 <svg viewBox="0 0 24 24" aria-hidden>

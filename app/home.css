@@ -391,6 +391,8 @@
 .footer-brand .muted { max-width: 300px; line-height: 1.6; }
 .footer-social { display: flex; gap: 10px; margin-top: 18px; }
 .footer-social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(239, 231, 216, 0.25); margin: 0; }
+.footer-social a { transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+.footer-social a:hover { background: rgba(240, 220, 174, 0.12); border-color: rgba(240, 220, 174, 0.55); transform: translateY(-2px); }
 .footer-social svg { width: 18px; height: 18px; fill: none; stroke: #e7dcc6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .footer-note { margin: 0; color: #e8dccb; font-size: 0.95rem; }
 .footer-label { margin: 0 0 2px; font-size: 0.8rem; color: #a38e92; }

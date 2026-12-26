@@ -8,6 +8,9 @@ export const site = {
   /** Business email. Leave empty until there is one: the footer and privacy page then show WhatsApp only. */
   email: "",
   city: "Pakistan",
+  /** Social pages, shown in the footer. Leave a link empty to hide its icon. */
+  instagram: "https://www.instagram.com/dawatbhejo",
+  facebook: "https://www.facebook.com/share/1KeA6ukRXs/",
   currency: "Rs",
 };
 
