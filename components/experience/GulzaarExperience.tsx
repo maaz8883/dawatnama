@@ -259,6 +259,9 @@ const GulzaarExperience = forwardRef<ExperienceHandle, ExperienceProps>(function
             <span>You&apos;re invited</span>
             <small>{title}</small>
           </p>
+          <button type="button" className="gz-skip" onClick={pressOpen} tabIndex={-1}>
+            Skip intro
+          </button>
         </div>
       )}
 
@@ -347,12 +350,13 @@ const GulzaarExperience = forwardRef<ExperienceHandle, ExperienceProps>(function
         {first && (
           <section className="gz-reveal moment" data-section="reveal" data-moment="reveal">
             <Kicker small="Save the date" title="Scratch to Reveal" />
-            <ScratchHeart key={resetKey} date={first.date} onReveal={() => { sfx("sparkle"); sfx("chime", 200, 1.3); }} onScratch={() => sfx("paper", 0, 1.6)} />
+            <ScratchHeart key={resetKey} date={first.date} cal={calendarLink(first, title)} linkProps={linkProps} onReveal={() => { sfx("sparkle"); sfx("chime", 200, 1.3); }} onScratch={() => sfx("paper", 0, 1.6)} />
           </section>
         )}
 
         {/* 4. The celebrations along a path */}
         <section className="gz-events moment" data-section="events" data-moment="events">
+          <Butterflies />
           <Kicker small="Join us for" title={data.events.length > 1 ? "The Celebrations" : "The Celebration"} />
           <ol className="gz-timeline">
             {data.events.map((ev, i) => {
@@ -506,6 +510,7 @@ const GulzaarExperience = forwardRef<ExperienceHandle, ExperienceProps>(function
 
         {/* 7. Thank you, in the garden */}
         <section className="gz-closing moment" data-section="closing" data-moment="closing">
+          <Butterflies />
           <Kicker small="With love & gratitude" title="Thank You" />
           {muslim && (
             <>
@@ -601,7 +606,19 @@ function Countdown({ date, time }: { date: string; time: string }) {
 const HEART = "M100 178 C40 136 8 104 8 64 C8 34 30 12 58 12 C78 12 92 24 100 40 C108 24 122 12 142 12 C170 12 192 34 192 64 C192 104 160 136 100 178Z";
 
 /** A sage heart covered in "foil". Scratching it with a finger (or mouse) uncovers the date. */
-function ScratchHeart({ date, onReveal, onScratch }: { date: string; onReveal: () => void; onScratch: () => void }) {
+function ScratchHeart({
+  date,
+  cal,
+  linkProps,
+  onReveal,
+  onScratch,
+}: {
+  date: string;
+  cal: string | null;
+  linkProps: Record<string, unknown>;
+  onReveal: () => void;
+  onScratch: () => void;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [revealed, setRevealed] = useState(false);
   const [started, setStarted] = useState(false);
@@ -620,23 +637,31 @@ function ScratchHeart({ date, onReveal, onScratch }: { date: string; onReveal: (
     const ctx = c.getContext("2d");
     if (!ctx) return;
     ctx.scale(dpr, dpr);
-    const g = ctx.createLinearGradient(0, 0, width, height);
-    g.addColorStop(0, "#8fa382");
-    g.addColorStop(0.5, "#7d9270");
-    g.addColorStop(1, "#617657");
+    // Deep emerald foil: a soft light from the top left, darker at the edges
+    const g = ctx.createRadialGradient(width * 0.38, height * 0.3, width * 0.05, width * 0.5, height * 0.55, width * 0.75);
+    g.addColorStop(0, "#7f9873");
+    g.addColorStop(0.45, "#5d7752");
+    g.addColorStop(1, "#3d5435");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, width, height);
-    // shimmer specks, like foil
-    for (let i = 0; i < 140; i++) {
-      ctx.fillStyle = `rgba(255, 246, 220, ${0.15 + ((i * 37) % 50) / 100})`;
+    // fine glitter, plus a few four-point sparkles
+    for (let i = 0; i < 260; i++) {
+      ctx.fillStyle = `rgba(255, 244, 214, ${0.08 + ((i * 37) % 40) / 100})`;
       ctx.beginPath();
-      ctx.arc(((i * 73) % 1000) / 1000 * width, ((i * 151) % 1000) / 1000 * height, ((i % 3) + 1) * 0.6, 0, Math.PI * 2);
+      ctx.arc((((i * 73) % 1000) / 1000) * width, (((i * 151) % 1000) / 1000) * height, ((i % 3) + 1) * 0.45, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.fillStyle = "rgba(255, 248, 230, 0.9)";
-    ctx.font = `600 ${Math.round(width * 0.055)}px system-ui, sans-serif`;
-    ctx.textAlign = "center";
-    ctx.fillText("SCRATCH HERE", width / 2, height * 0.5);
+    const star = (x: number, y: number, r: number) => {
+      ctx.fillStyle = "rgba(255, 248, 228, 0.9)";
+      ctx.beginPath();
+      ctx.moveTo(x, y - r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.quadraticCurveTo(x, y, x, y + r);
+      ctx.quadraticCurveTo(x, y, x - r, y);
+      ctx.quadraticCurveTo(x, y, x, y - r);
+      ctx.fill();
+    };
+    [[0.3, 0.32, 0.03], [0.66, 0.26, 0.022], [0.55, 0.58, 0.028], [0.36, 0.62, 0.018], [0.74, 0.46, 0.016], [0.48, 0.38, 0.014]].forEach(([x, y, r]) => star(x * width, y * height, r * width));
   }, []);
 
   const scratch = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -713,7 +738,16 @@ function ScratchHeart({ date, onReveal, onScratch }: { date: string; onReveal: (
         </div>
       )}
       <p className="gz-heart-hint">
-        {revealed ? "Mark your calendar!" : started ? "Keep going…" : "Scratch the heart with your finger"}
+        {revealed ? "We can't wait to celebrate with you" : started ? "Keep going…" : "Scratch the heart to reveal our date"}
+        {revealed && cal && (
+          <a className="gz-save-date" href={cal} {...linkProps}>
+            <svg viewBox="0 0 24 24" aria-hidden>
+              <rect x="3.5" y="5" width="17" height="15" rx="2" />
+              <path d="M3.5 10h17M8 3v4M16 3v4" />
+            </svg>
+            Save the date
+          </a>
+        )}
         {!revealed && (
           <button type="button" className="gz-link" onClick={() => { setRevealed(true); onReveal(); }}>
             Show the date
@@ -721,6 +755,34 @@ function ScratchHeart({ date, onReveal, onScratch }: { date: string; onReveal: (
         )}
       </p>
     </div>
+    </div>
+  );
+}
+
+/** A few soft butterflies drifting across a section. */
+function Butterflies() {
+  const flies = [
+    { top: "18%", left: "-6%", x: "40cqw", t: "17s", d: "0s", c: "#e9b8b4" },
+    { top: "55%", left: "-8%", x: "48cqw", t: "21s", d: "-7s", c: "#e8cfa0" },
+    { top: "80%", left: "-4%", x: "36cqw", t: "19s", d: "-12s", c: "#d9a6b0" },
+  ];
+  return (
+    <div className="gz-flies" aria-hidden>
+      {flies.map((f, i) => (
+        <span key={i} className="gz-fly" style={{ top: f.top, left: f.left, ["--x" as string]: f.x, ["--t" as string]: f.t, ["--d" as string]: f.d }}>
+          <svg viewBox="0 0 40 32">
+            <g className="w" fill={f.c} opacity="0.9">
+              <path d="M20 16 C12 2 2 4 4 14 C5 19 12 19 20 16Z" />
+              <path d="M20 17 C13 20 8 28 13 29 C17 30 19 23 20 17Z" />
+            </g>
+            <g className="w2" fill={f.c} opacity="0.75">
+              <path d="M20 16 C28 2 38 4 36 14 C35 19 28 19 20 16Z" />
+              <path d="M20 17 C27 20 32 28 27 29 C23 30 21 23 20 17Z" />
+            </g>
+            <path d="M20 10 L20 24" stroke="#8a6a5a" strokeWidth="1.2" strokeLinecap="round" />
+          </svg>
+        </span>
+      ))}
     </div>
   );
 }

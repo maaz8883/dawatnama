@@ -104,6 +104,29 @@ export function EventIcon({ name }: { name: string }) {
 
 /** The cap of an arch-topped frame. Width stretches, the stroke keeps its weight. */
 export function ArchCap({ className = "" }: { className?: string }) {
+  // The big cap over the invitation is a tall Mughal (ogee) arch with a pearl finial; the small ones stay gentle.
+  if (className.includes("big"))
+    return (
+      <svg className={`gz-archcap mughal ${className}`} viewBox="0 0 200 92" preserveAspectRatio="none" aria-hidden>
+        <path
+          d="M0 92 V62 Q0 48 16 45 C40 40 56 32 70 20 C82 10 92 8 96 4 Q100 0 104 4 C108 8 118 10 130 20 C144 32 160 40 184 45 Q200 48 200 62 V92"
+          fill="var(--gz-card)"
+          stroke="var(--gz-line)"
+          strokeWidth="1.5"
+          vectorEffect="non-scaling-stroke"
+        />
+        <path
+          d="M9 92 V64 Q9 54 21 52 C44 47 60 39 74 27 C85 18 94 15 98 11 Q100 9 102 11 C106 15 115 18 126 27 C140 39 156 47 179 52 Q191 54 191 64 V92"
+          fill="none"
+          stroke="#e4c7a3"
+          strokeWidth="1"
+          strokeDasharray="0.1 5"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+          style={{ strokeWidth: 4 }}
+        />
+      </svg>
+    );
   return (
     <svg className={`gz-archcap ${className}`} viewBox="0 0 200 50" preserveAspectRatio="none" aria-hidden>
       <path
