@@ -139,3 +139,16 @@ ALTER TABLE payments ADD COLUMN IF NOT EXISTS setup_help TINYINT(1) NOT NULL DEF
 ALTER TABLE payments ADD COLUMN IF NOT EXISTS phone VARCHAR(20) NOT NULL DEFAULT '';
 ALTER TABLE payments ADD COLUMN IF NOT EXISTS receipt MEDIUMBLOB NULL;
 ALTER TABLE payments ADD COLUMN IF NOT EXISTS receipt_type VARCHAR(40) NULL;
+
+-- Blessings guests send from the end of the invitation.
+CREATE TABLE IF NOT EXISTS blessings (
+  id            CHAR(36)     NOT NULL PRIMARY KEY,
+  invitation_id CHAR(36)     NOT NULL,
+  guest_id      CHAR(36)     NULL,
+  name          VARCHAR(80)  NOT NULL,
+  message       VARCHAR(500) NOT NULL,
+  created_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX blessings_invitation (invitation_id, created_at),
+  CONSTRAINT blessings_invitation_fk FOREIGN KEY (invitation_id) REFERENCES invitations (id) ON DELETE CASCADE,
+  CONSTRAINT blessings_guest_fk FOREIGN KEY (guest_id) REFERENCES guests (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

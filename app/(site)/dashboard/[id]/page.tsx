@@ -5,7 +5,7 @@ import { getDesign } from "@/lib/designs";
 import { parseInviteData } from "@/lib/invite";
 import { getUser } from "@/lib/auth";
 import { query } from "@/lib/db";
-import { loadGuestsAndReplies } from "@/lib/guest-data";
+import { loadBlessings, loadGuestsAndReplies } from "@/lib/guest-data";
 import { isMissingPayments, payAccounts } from "@/lib/payments";
 import { isMissingColumn } from "@/lib/plans";
 
@@ -26,7 +26,7 @@ export default async function ManageInvitation({ params }: { params: Promise<{ i
   }
   const design = row && getDesign(row.design_slug);
   if (!row || !design) notFound();
-  const { guests, replies, ready } = await loadGuestsAndReplies(row.id);
+  const [{ guests, replies, ready }, blessings] = await Promise.all([loadGuestsAndReplies(row.id), loadBlessings(row.id)]);
   let payments: { method: string; amount: number; reference: string; status: string; note: string }[] | null = null;
   if (!row.paid) {
     try {
@@ -49,6 +49,7 @@ export default async function ManageInvitation({ params }: { params: Promise<{ i
       accounts={row.paid ? [] : await payAccounts()}
       payments={payments}
       replies={replies}
+      blessings={blessings}
     />
   );
 }

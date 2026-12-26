@@ -100,3 +100,11 @@ export async function removeReply(invitationId: string, replyId: string): Promis
   revalidatePath(`/dashboard/${inv.id}`);
   return { ok: true };
 }
+
+export async function removeBlessing(invitationId: string, blessingId: string): Promise<Result> {
+  const inv = await ownInvitation(invitationId);
+  if (!inv) return { ok: false, error: "Please log in again." };
+  await execute("DELETE FROM blessings WHERE id = ? AND invitation_id = ?", [String(blessingId), inv.id]);
+  revalidatePath(`/dashboard/${inv.id}`);
+  return { ok: true };
+}

@@ -40,6 +40,8 @@ type Props = {
   rsvp?: boolean;
   /** Saves a reply (guest page). */
   onRsvp?: (reply: RsvpInput) => Promise<{ ok: true } | { ok: false; error: string }>;
+  /** Saves a blessing (guest page, designs that offer one). */
+  onBlessing?: (b: { name: string; message: string }) => Promise<{ ok: true } | { ok: false; error: string }>;
   /** Keys of `data.events` (they stay the same when the list is filtered for a guest). */
   eventIds?: string[];
   /** This guest's earlier reply, if any. */

@@ -348,3 +348,42 @@
 .gz.is-open .gz-drape-r { transform: translateX(44%); }
 /* names wait behind the closed curtains */
 .gz:not(.is-open) .gz-hero .rv.seen { opacity: 0; transform: translateY(5cqw); transition-delay: 0s; }
+
+/* ===== Send a blessing ===== */
+.gz-bless { position: relative; margin: 2cqw auto 8cqw; max-width: 78cqw; padding: 6cqw 6cqw 7cqw; border-radius: 40cqw 40cqw 4cqw 4cqw; background: rgba(253, 246, 238, 0.85);
+  border: 1px solid #dcbb93; box-shadow: inset 0 0 0 1.6cqw rgba(253, 246, 238, 0.85), inset 0 0 0 1.85cqw #e8d0b0, 0 3cqw 6cqw -3cqw rgba(140, 90, 60, 0.3); display: grid; justify-items: center; gap: 2cqw; }
+.gz-bless-ask { margin: 2cqw 0 0; font-family: var(--font-script), cursive; font-size: 8.5cqw; line-height: 1.1; color: #8f4a52; }
+.gz-bless-note { margin: 0; font-style: italic; font-size: 3.4cqw; color: var(--gz-soft); }
+.gz-bless-btn { display: inline-flex; align-items: center; gap: 2cqw; border: 0; border-radius: 99px; padding: 2.6cqw 5.4cqw; cursor: pointer;
+  background: linear-gradient(135deg, #6f8762, #4f6447); color: #fff8ec; font: 600 2.8cqw var(--font-display), serif; letter-spacing: 0.22em; text-transform: uppercase; box-shadow: 0 2cqw 4cqw -1.5cqw rgba(79, 100, 71, 0.8); }
+.gz-bless-btn:disabled { opacity: 0.7; }
+.gz-fly-icon { width: 5cqw; height: 4cqw; color: #f4d9d2; overflow: visible; }
+.gz-fly-icon .w, .gz-fly-icon .w2 { transform-origin: 50% 60%; animation: gzFlap 0.4s ease-in-out infinite alternate; }
+.gz-fly-icon .w2 { animation-name: gzFlap2; }
+.gz-bless-form { position: relative; width: 100%; display: grid; gap: 2.4cqw; justify-items: center; }
+.gz-bless-form input, .gz-bless-form textarea { width: 100%; border: 1px solid #e6d2bd; border-radius: 2.4cqw; background: #fffdf9; padding: 2.6cqw 3cqw;
+  font: 400 max(16px, 3.6cqw) var(--font-display), serif; color: var(--gz-ink); resize: vertical; }
+.exp-self .gz-bless-form input, .exp-self .gz-bless-form textarea { font-size: 3.6cqw; }
+.gz-bless-form input:focus, .gz-bless-form textarea:focus { outline: none; border-color: var(--gz-sage); box-shadow: 0 0 0 0.8cqw rgba(125, 146, 112, 0.18); }
+.gz-bless-form.is-flying textarea, .gz-bless-form.is-flying input { animation: gzFold 0.6s ease forwards; }
+@keyframes gzFold { to { opacity: 0.25; transform: scale(0.96); } }
+/* the folded note and its butterfly rise out of the card */
+.gz-bless-fly { position: absolute; left: 50%; top: 40%; width: 14cqw; height: 12cqw; margin-left: -7cqw; z-index: 3; pointer-events: none; animation: gzCarry 2.3s cubic-bezier(0.45, 0, 0.3, 1) forwards; }
+.gz-bless-fly .gz-fly-icon { position: absolute; left: 2cqw; top: -3cqw; width: 10cqw; height: 8cqw; color: #e9b8b4; filter: drop-shadow(0 1cqw 1cqw rgba(120, 70, 60, 0.25)); }
+.gz-bless-fly .gz-fly-icon .w, .gz-bless-fly .gz-fly-icon .w2 { animation-duration: 0.18s; }
+.gz-bless-note-card { position: absolute; left: 3.5cqw; top: 4cqw; width: 7cqw; height: 5cqw; border-radius: 0.8cqw; background: linear-gradient(135deg, #fffaf1, #f3e3cc); border: 1px solid #d8b48a;
+  box-shadow: 0 1cqw 2cqw rgba(120, 80, 50, 0.25); }
+.gz-bless-note-card::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1.8cqw; height: 1.8cqw; margin: -0.9cqw 0 0 -0.9cqw; border-radius: 50%; background: #b7646b; }
+@keyframes gzCarry {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  12% { transform: translate(0, -4cqw) scale(1); opacity: 1; }
+  40% { transform: translate(14cqw, -40cqw) rotate(8deg); }
+  70% { transform: translate(-10cqw, -80cqw) rotate(-6deg); opacity: 1; }
+  100% { transform: translate(6cqw, -130cqw) scale(0.6) rotate(10deg); opacity: 0; }
+}
+.gz-bless-done { display: grid; justify-items: center; gap: 1.6cqw; font-size: 3.8cqw; animation: gzPop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.gz-bless-done p { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .gz-bless-fly { animation-duration: 0.3s; } .gz-fly-icon .w, .gz-fly-icon .w2 { animation: none; } }
+.gz-bless-fly { width: 22cqw; height: 18cqw; margin-left: -11cqw; }
+.gz-bless-fly .gz-fly-icon { left: 3cqw; top: -5cqw; width: 16cqw; height: 13cqw; }
+.gz-bless-note-card { left: 6cqw; top: 6cqw; width: 10cqw; height: 7cqw; }

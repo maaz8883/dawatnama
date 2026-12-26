@@ -66,3 +66,35 @@ async function save(code: string, guestCode: string | null, input: RsvpInput): P
   }
   return { ok: true };
 }
+
+const MAX_BLESSINGS = 1000;
+
+/** Saves a guest's blessing. Anyone with the link can call this, so everything is checked here. */
+export async function sendBlessing(code: string, guestCode: string | null, input: { name?: string; message?: string }): Promise<Res> {
+  try {
+    if (!CODE.test(String(code)) || (guestCode !== null && !CODE.test(String(guestCode)))) return { ok: false, error: "This link is not valid." };
+    const [inv] = await query<{ id: string }>(
+      `SELECT id FROM invitations WHERE code = ? AND status = 'published' AND (expires_at IS NULL OR expires_at > UTC_TIMESTAMP())`,
+      [code],
+    );
+    if (!inv) return { ok: false, error: "This invitation is no longer accepting blessings." };
+    let guest: { id: string; name: string } | null = null;
+    if (guestCode) {
+      const [g] = await query<{ id: string; name: string }>("SELECT id, name FROM guests WHERE code = ? AND invitation_id = ?", [guestCode, inv.id]);
+      if (!g) return { ok: false, error: "This link is not valid." };
+      guest = g;
+    }
+    const name = guest?.name ?? cleanName(input?.name);
+    if (!name) return { ok: false, error: "Please write your name." };
+    const message = typeof input?.message === "string" ? input.message.trim().slice(0, 500) : "";
+    if (message.length < 2) return { ok: false, error: "Please write a few words." };
+    const [{ n }] = await query<{ n: number }>("SELECT COUNT(*) AS n FROM blessings WHERE invitation_id = ?", [inv.id]);
+    if (Number(n) >= MAX_BLESSINGS) return { ok: false, error: "This invitation has received all the blessings it can hold." };
+    await execute("INSERT INTO blessings (id, invitation_id, guest_id, name, message) VALUES (?, ?, ?, ?, ?)", [randomUUID(), inv.id, guest?.id ?? null, name, message]);
+    return { ok: true };
+  } catch (err) {
+    if (!isMissingTable(err)) throw err;
+    console.error("[blessing] The blessings table is missing. Run db/migrations/008_blessings.sql on the database.");
+    return { ok: false, error: "Blessings aren't switched on for this invitation yet. Please try again later." };
+  }
+}

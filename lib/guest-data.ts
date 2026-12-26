@@ -47,3 +47,24 @@ async function load(invitationId: string) {
     })),
   };
 }
+
+export type BlessingRow = { id: string; name: string; message: string; at: string };
+
+/** Blessings guests sent, newest first. `null` when the table has not been created yet. */
+export async function loadBlessings(invitationId: string): Promise<BlessingRow[] | null> {
+  try {
+    const rows = await query<{ id: string; name: string; message: string; created_at: Date | string }>(
+      "SELECT id, name, message, created_at FROM blessings WHERE invitation_id = ? ORDER BY created_at DESC LIMIT 500",
+      [invitationId],
+    );
+    return rows.map((r) => ({
+      id: r.id,
+      name: r.name,
+      message: r.message,
+      at: new Date(typeof r.created_at === "string" ? r.created_at.replace(" ", "T") + "Z" : r.created_at).toISOString(),
+    }));
+  } catch (err) {
+    if (!isMissingTable(err)) throw err;
+    return null;
+  }
+}

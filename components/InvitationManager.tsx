@@ -9,8 +9,9 @@ import PhoneFrame from "@/components/experience/PhoneFrame";
 import GuestsPanel from "@/components/dashboard/GuestsPanel";
 import PaymentBox, { type Account, type CustomerPayment } from "@/components/dashboard/PaymentBox";
 import RepliesPanel from "@/components/dashboard/RepliesPanel";
+import BlessingsPanel from "@/components/dashboard/BlessingsPanel";
 import InviteForm from "@/components/InviteForm";
-import type { GuestRow, ReplyRow } from "@/lib/guest-data";
+import type { BlessingRow, GuestRow, ReplyRow } from "@/lib/guest-data";
 import type { Design, InviteData } from "@/lib/designs";
 import { coupleTitle, eventKeys } from "@/lib/invite";
 import { formatPrice, site, whatsappLink } from "@/lib/site";
@@ -27,11 +28,12 @@ type Props = {
   guests: GuestRow[];
   guestsReady: boolean;
   replies: ReplyRow[];
+  blessings: BlessingRow[] | null;
   accounts: Account[];
   payments: CustomerPayment[] | null;
 };
 
-export default function InvitationManager({ id, design, initial, paid, published, code, plan, guests, guestsReady, replies, accounts, payments }: Props) {
+export default function InvitationManager({ id, design, initial, paid, published, code, plan, guests, guestsReady, replies, blessings, accounts, payments }: Props) {
   const router = useRouter();
   const isBirthday = design.category === "birthday";
   const [data, setData] = useState(initial);
@@ -162,6 +164,7 @@ export default function InvitationManager({ id, design, initial, paid, published
           ) : guestsReady ? (
             <>
               {published && <RepliesPanel invitationId={id} data={saved} guests={guests} replies={replies} />}
+              {published && blessings && <BlessingsPanel invitationId={id} blessings={blessings} />}
               <GuestsPanel invitationId={id} code={code} data={saved} title={title} published={published} guests={guests} replies={replies} />
             </>
           ) : (

@@ -25,7 +25,7 @@ const MOMENT_SOUND: Partial<Record<string, [Sfx, number?, number?][]>> = {
  * a heart to scratch for the date, the events along a path, a countdown, RSVP and a thank-you.
  */
 const GulzaarExperience = forwardRef<ExperienceHandle, ExperienceProps>(function GulzaarExperience(
-  { data, scroller = "self", startOpen = false, demo = false, rsvp = false, onRsvp, eventIds, previous = null, guestName, onOpenChange },
+  { data, scroller = "self", startOpen = false, demo = false, rsvp = false, onRsvp, onBlessing, eventIds, previous = null, guestName, onOpenChange },
   ref,
 ) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -527,6 +527,7 @@ const GulzaarExperience = forwardRef<ExperienceHandle, ExperienceProps>(function
             </>
           )}
           <p className="gz-closing-text rv">Your presence and your duas will make our day complete.</p>
+          <Blessing guestName={guestName} onSend={onBlessing} demo={demo} muslim={muslim} onFly={() => sfx("rise")} />
           <p className="gz-closing-names rv">{title}</p>
           <p className="gz-closing-hosts rv">{data.hosts}</p>
           <GardenScene variant="footer" />
@@ -762,6 +763,99 @@ function ScratchHeart({
       </p>
     </div>
     </div>
+  );
+}
+
+/** "Leave us a blessing": the guest writes a dua and a butterfly carries it up to the couple. */
+function Blessing({
+  guestName,
+  onSend,
+  demo,
+  muslim,
+  onFly,
+}: {
+  muslim: boolean;
+  guestName?: string;
+  onSend?: (b: { name: string; message: string }) => Promise<{ ok: true } | { ok: false; error: string }>;
+  demo: boolean;
+  onFly: () => void;
+}) {
+  const [openForm, setOpenForm] = useState(false);
+  const [name, setName] = useState(guestName ?? "");
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const [sent, setSent] = useState(false);
+  const [flying, setFlying] = useState(false);
+
+  const send = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (busy) return;
+    if (!name.trim()) return setErr("Please write your name.");
+    if (msg.trim().length < 2) return setErr("Please write a few words.");
+    setErr("");
+    setBusy(true);
+    const res = onSend ? await onSend({ name: name.trim(), message: msg.trim() }) : ({ ok: true } as const);
+    setBusy(false);
+    if (!res.ok) return setErr(res.error);
+    setFlying(true);
+    onFly();
+    window.setTimeout(() => setSent(true), 2300);
+  };
+
+  return (
+    <div className="gz-bless rv">
+      {sent ? (
+        <div className="gz-bless-done">
+          <p className="gz-done-title small">{muslim ? "Jazak Allah khair" : "Thank you"}</p>
+          <p>A butterfly carried your blessing up to us.</p>
+          <button type="button" className="gz-link" onClick={() => { setSent(false); setFlying(false); setMsg(""); setOpenForm(true); }}>
+            Send another
+          </button>
+        </div>
+      ) : !openForm ? (
+        <>
+          <p className="gz-bless-ask">Leave us a blessing</p>
+          <button type="button" className="gz-bless-btn" onClick={() => setOpenForm(true)} tabIndex={demo ? -1 : undefined}>
+            <Fly />
+            Send a blessing
+          </button>
+          <p className="gz-bless-note">A butterfly will carry it up to us</p>
+        </>
+      ) : (
+        <form className={`gz-bless-form ${flying ? "is-flying" : ""}`} onSubmit={send}>
+          <p className="gz-bless-ask">Your blessing for us</p>
+          {!guestName && <input value={name} onChange={(e) => { setName(e.target.value); setErr(""); }} placeholder="Your name" maxLength={60} aria-label="Your name" />}
+          <textarea value={msg} onChange={(e) => { setMsg(e.target.value); setErr(""); }} placeholder="May Allah bless you both…" rows={3} maxLength={500} aria-label="Your blessing" />
+          {err && <p className="gz-error">{err}</p>}
+          <button type="submit" className="gz-bless-btn" disabled={busy || flying}>
+            <Fly />
+            {busy ? "Sending…" : "Send a blessing"}
+          </button>
+          {flying && (
+            <span className="gz-bless-fly" aria-hidden>
+              <span className="gz-bless-note-card" />
+              <Fly />
+            </span>
+          )}
+        </form>
+      )}
+    </div>
+  );
+}
+
+function Fly() {
+  return (
+    <svg className="gz-fly-icon" viewBox="0 0 40 32" aria-hidden>
+      <g className="w" fill="currentColor" opacity="0.9">
+        <path d="M20 16 C12 2 2 4 4 14 C5 19 12 19 20 16Z" />
+        <path d="M20 17 C13 20 8 28 13 29 C17 30 19 23 20 17Z" />
+      </g>
+      <g className="w2" fill="currentColor" opacity="0.7">
+        <path d="M20 16 C28 2 38 4 36 14 C35 19 28 19 20 16Z" />
+        <path d="M20 17 C27 20 32 28 27 29 C23 30 21 23 20 17Z" />
+      </g>
+    </svg>
   );
 }
 
