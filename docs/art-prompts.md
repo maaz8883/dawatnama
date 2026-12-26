@@ -72,3 +72,21 @@ The green screen lets me put each design inside the phone. One picture is enough
 ```
 Photograph of a smartphone lying on a cream marble table next to a small brass diya, a few rose petals and a folded silk dupatta, screen plain solid bright green, soft morning light, no text, square
 ```
+
+---
+
+## Gulzaar: curtains after the doors
+
+Three separate pictures with a transparent background, made in one chat so they match. After the doors open, the two side curtains slide apart and the valance stays on top, framing the names and the garden.
+
+**1. `curtain-left` (tall portrait 1:3, about 900 × 2700, transparent PNG)**
+```
+Photorealistic heavy ivory silk curtain hanging straight down in soft deep folds, gathered at the bottom-right with a cream tassel tie-back, warm soft light from the right, subtle sheen, pale ivory and champagne tones, isolated on a transparent background, full length, no rod, no text, PNG
+```
+
+**2. `curtain-right`**: the same picture flipped left to right (any photo app can flip it), or the same prompt with "gathered at the bottom-left ... light from the left".
+
+**3. `curtain-top` (wide 3:1, about 2400 × 800, transparent PNG)**
+```
+Photorealistic ivory silk swag valance with three soft draped scallops and small cream tassels hanging between them, champagne gold trim along the edge, soft warm light, isolated on a transparent background, no rod, no wall, no text, PNG
+```
