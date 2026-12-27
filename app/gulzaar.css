@@ -417,3 +417,25 @@
 .gz-sheet { will-change: clip-path; }
 .gz-scroll { opacity: 0; transition: opacity 0.8s ease; }
 .gz.is-open .gz-scroll { opacity: 1; transition-delay: 3.6s; }
+
+/* ===== Our Moments ===== */
+.gz-gallery { display: grid; justify-items: center; gap: 3cqw; }
+.gz-gal-frame { position: relative; width: 78cqw; padding: 2.6cqw; border-radius: 40cqw 40cqw 3cqw 3cqw; background: linear-gradient(180deg, #8ea07f, #6c8260);
+  box-shadow: inset 0 0 0 0.7cqw #b9c7a9, inset 0 0 0 1.4cqw #6c8260, inset 0 0 0 1.7cqw #d9c08f, 0 3cqw 6cqw -2cqw rgba(70, 90, 60, 0.45); }
+.gz-gal-frame::before { content: ""; position: absolute; inset: 1.1cqw; border-radius: 40cqw 40cqw 2.4cqw 2.4cqw; border: 0.7cqw dotted rgba(255, 246, 225, 0.75); pointer-events: none; z-index: 2; }
+.gz-gal-stage { position: relative; aspect-ratio: 4 / 5; border-radius: 37cqw 37cqw 1.6cqw 1.6cqw; overflow: hidden; background: #efe2d2; touch-action: pan-y; cursor: grab; }
+.gz-gal-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 0.8s ease, transform 1.4s ease; user-select: none; }
+.gz-gal-stage img.on { opacity: 1; transform: none; }
+.gz-gal-arrow { position: absolute; top: 55%; z-index: 3; width: 9cqw; height: 9cqw; margin-top: -4.5cqw; border-radius: 50%; border: 1px solid rgba(217, 192, 143, 0.9); background: rgba(253, 246, 238, 0.92);
+  display: grid; place-items: center; cursor: pointer; box-shadow: 0 1.5cqw 3cqw -1cqw rgba(60, 50, 30, 0.45); }
+.gz-gal-arrow svg { width: 4.4cqw; height: 4.4cqw; fill: none; stroke: #5e7353; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gz-gal-arrow.prev { left: -3cqw; } .gz-gal-arrow.next { right: -3cqw; }
+.gz-gal-caption { margin: 1cqw 0 0; min-height: 1.4em; font-style: italic; font-size: 4.2cqw; color: #6d5f55; text-align: center; }
+.gz-gal-dots { display: flex; gap: 2cqw; }
+.gz-gal-dots button { width: 2cqw; height: 2cqw; padding: 0; border-radius: 50%; border: 1px solid #b48a5a; background: transparent; cursor: pointer; transition: all 0.3s; }
+.gz-gal-dots button.on { width: 5cqw; border-radius: 99px; background: #b48a5a; }
+.gz-gal-thumbs { display: flex; gap: 2cqw; max-width: 86cqw; overflow-x: auto; padding: 1cqw; scrollbar-width: none; }
+.gz-gal-thumbs::-webkit-scrollbar { display: none; }
+.gz-gal-thumbs button { flex: none; width: 13cqw; height: 16cqw; padding: 0; border-radius: 6.5cqw 6.5cqw 1cqw 1cqw; overflow: hidden; border: 1px solid #dcbb93; background: #efe2d2; opacity: 0.6; cursor: pointer; transition: all 0.3s; }
+.gz-gal-thumbs button.on { opacity: 1; border-color: #6c8260; box-shadow: 0 0 0 0.6cqw rgba(108, 130, 96, 0.35); transform: translateY(-0.8cqw); }
+.gz-gal-thumbs img { width: 100%; height: 100%; object-fit: cover; }

@@ -442,3 +442,14 @@ p { margin: 0 0 1em; }
 .inv-gulzaar.inv-compact .inv-card > *:not(.inv-names) { display: none; }
 .inv-gulzaar.inv-compact .inv-card { position: absolute; inset: auto 0 6%; z-index: 2; padding: 0; text-align: center; }
 .inv-gulzaar.inv-compact .inv-names { font-size: 9cqw; margin: 0; }
+
+/* Dashboard photo gallery */
+.photos-empty { display: grid; gap: 4px; width: 100%; margin-top: 12px; padding: 26px 18px; border: 1.5px dashed #d9c3a5; border-radius: 14px; background: #fffaf2; color: inherit; text-align: center; cursor: pointer; font: inherit; }
+.photos-empty b { font-size: 1rem; color: var(--accent); }
+.photos-empty span { font-size: 0.86rem; color: #7a6a5e; }
+.photos-grid { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.photos-grid li { display: grid; gap: 6px; }
+.photos-grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; background: #f2e7d8; }
+.photos-grid input { width: 100%; padding: 7px 9px; border: 1px solid #e3d3bf; border-radius: 8px; font: inherit; font-size: 0.85rem; }
+.photos-tools { display: flex; gap: 10px; align-items: center; }
+.photos-tools .danger { margin-left: auto; }

@@ -422,6 +422,14 @@ const GulzaarExperience = forwardRef<ExperienceHandle, ExperienceProps>(function
           </section>
         )}
 
+        {/* Our Moments: the couple's photos */}
+        {data.photos && data.photos.length > 0 && (
+          <section className="gz-moments moment" data-section="moments" data-moment="moments">
+            <Kicker small="Our story" title="Our Moments" />
+            <Gallery photos={data.photos} onTurn={() => sfx("paper", 0, 1.3)} />
+          </section>
+        )}
+
         {/* 6. RSVP */}
         {rsvp && (
           <section className="gz-rsvp moment" data-section="rsvp" data-moment="rsvp">
@@ -764,6 +772,68 @@ function ScratchHeart({
         )}
       </p>
     </div>
+    </div>
+  );
+}
+
+/** Photos in an arched frame: swipe or use the arrows, dots and thumbnails. */
+function Gallery({ photos, onTurn }: { photos: { src: string; caption?: string }[]; onTurn: () => void }) {
+  const [i, setI] = useState(0);
+  const start = useRef<number | null>(null);
+  const n = photos.length;
+  const go = (to: number) => {
+    const next = (to + n) % n;
+    if (next !== i) onTurn();
+    setI(next);
+  };
+  return (
+    <div className="gz-gallery rv">
+      <div className="gz-gal-frame">
+        <div
+          className="gz-gal-stage"
+          onPointerDown={(e) => (start.current = e.clientX)}
+          onPointerUp={(e) => {
+            if (start.current === null) return;
+            const dx = e.clientX - start.current;
+            start.current = null;
+            if (Math.abs(dx) > 30) go(i + (dx < 0 ? 1 : -1));
+          }}
+          onPointerCancel={() => (start.current = null)}
+        >
+          {photos.map((p, k) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={p.src} src={p.src} alt={p.caption || `Photo ${k + 1}`} className={k === i ? "on" : ""} loading={k < 2 ? "eager" : "lazy"} draggable={false} />
+          ))}
+        </div>
+        {n > 1 && (
+          <>
+            <button type="button" className="gz-gal-arrow prev" onClick={() => go(i - 1)} aria-label="Previous photo">
+              <svg viewBox="0 0 24 24" aria-hidden><path d="M15 5l-7 7 7 7" /></svg>
+            </button>
+            <button type="button" className="gz-gal-arrow next" onClick={() => go(i + 1)} aria-label="Next photo">
+              <svg viewBox="0 0 24 24" aria-hidden><path d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </>
+        )}
+      </div>
+      <p className="gz-gal-caption" aria-live="polite">{photos[i]?.caption || "\u00a0"}</p>
+      {n > 1 && (
+        <>
+          <div className="gz-gal-dots">
+            {photos.map((p, k) => (
+              <button key={p.src} type="button" className={k === i ? "on" : ""} onClick={() => go(k)} aria-label={`Photo ${k + 1}`} />
+            ))}
+          </div>
+          <div className="gz-gal-thumbs">
+            {photos.map((p, k) => (
+              <button key={p.src} type="button" className={k === i ? "on" : ""} onClick={() => go(k)} aria-label={`Show photo ${k + 1}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.src} alt="" loading="lazy" draggable={false} />
+              </button>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }

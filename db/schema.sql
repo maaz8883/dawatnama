@@ -152,3 +152,16 @@ CREATE TABLE IF NOT EXISTS blessings (
   CONSTRAINT blessings_invitation_fk FOREIGN KEY (invitation_id) REFERENCES invitations (id) ON DELETE CASCADE,
   CONSTRAINT blessings_guest_fk FOREIGN KEY (guest_id) REFERENCES guests (id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Photo gallery pictures for an invitation.
+CREATE TABLE IF NOT EXISTS photos (
+  id            CHAR(36)     NOT NULL PRIMARY KEY,
+  invitation_id CHAR(36)     NOT NULL,
+  caption       VARCHAR(80)  NOT NULL DEFAULT '',
+  sort          INT          NOT NULL DEFAULT 0,
+  bytes         MEDIUMBLOB   NOT NULL,
+  type          VARCHAR(20)  NOT NULL,
+  created_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX photos_invitation (invitation_id, sort),
+  CONSTRAINT photos_invitation_fk FOREIGN KEY (invitation_id) REFERENCES invitations (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

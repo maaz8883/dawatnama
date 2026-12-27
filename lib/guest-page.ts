@@ -5,6 +5,7 @@ import { dbConfigured, query } from "@/lib/db";
 import { isMissingTable } from "@/lib/guest-data";
 import { eventsFor, parseKeys, type Reply } from "@/lib/guests";
 import { parseInviteData } from "@/lib/invite";
+import { listPhotos, photoSrc } from "@/lib/photos";
 
 const CODE = /^[0-9a-f]{6,32}$/;
 
@@ -43,9 +44,10 @@ export const loadGuestView = cache(async (code: string, guestCode?: string, even
   }
 
   const visible = eventsFor(invite.events, allowed);
+  const photos = (await listPhotos(row.id)) ?? [];
   return {
     design,
-    invite: { ...invite, events: visible.map((v) => v.event) },
+    invite: { ...invite, events: visible.map((v) => v.event), photos: photos.map((p) => ({ src: photoSrc(p.id), caption: p.caption })) },
     eventIds: visible.map((v) => v.key),
     guest,
     previous,

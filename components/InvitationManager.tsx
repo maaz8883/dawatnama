@@ -10,6 +10,7 @@ import GuestsPanel from "@/components/dashboard/GuestsPanel";
 import PaymentBox, { type Account, type CustomerPayment } from "@/components/dashboard/PaymentBox";
 import RepliesPanel from "@/components/dashboard/RepliesPanel";
 import BlessingsPanel from "@/components/dashboard/BlessingsPanel";
+import PhotosPanel from "@/components/dashboard/PhotosPanel";
 import InviteForm from "@/components/InviteForm";
 import type { BlessingRow, GuestRow, ReplyRow } from "@/lib/guest-data";
 import type { Design, InviteData } from "@/lib/designs";
@@ -29,11 +30,12 @@ type Props = {
   guestsReady: boolean;
   replies: ReplyRow[];
   blessings: BlessingRow[] | null;
+  photos: { id: string; caption: string }[] | null;
   accounts: Account[];
   payments: CustomerPayment[] | null;
 };
 
-export default function InvitationManager({ id, design, initial, paid, published, code, plan, guests, guestsReady, replies, blessings, accounts, payments }: Props) {
+export default function InvitationManager({ id, design, initial, paid, published, code, plan, guests, guestsReady, replies, blessings, photos, accounts, payments }: Props) {
   const router = useRouter();
   const isBirthday = design.category === "birthday";
   const [data, setData] = useState(initial);
@@ -98,7 +100,7 @@ export default function InvitationManager({ id, design, initial, paid, published
         <div className="editor-preview">
           <PhoneFrame>
             <div className="phone-app">
-              <InviteExperience theme={design.theme} data={data} startOpen demo />
+              <InviteExperience theme={design.theme} data={{ ...data, photos: (photos ?? []).map((p) => ({ src: `/photo/${p.id}`, caption: p.caption })) }} startOpen demo />
             </div>
           </PhoneFrame>
           <p className="muted small">Live preview · scroll inside the phone</p>
@@ -191,6 +193,8 @@ export default function InvitationManager({ id, design, initial, paid, published
             )}
           </div>
           </div>
+
+          {design.theme === "gulzaar" && <PhotosPanel invitationId={id} photos={photos} />}
 
           {!paid && (
             <button className="link danger delete" onClick={remove} disabled={pending}>

@@ -22,6 +22,8 @@ export type InviteData = {
   /** The letter guests open. Empty means a default message for the wording. */
   message?: string;
   events: InviteEvent[];
+  /** Gallery photos. Not saved with the text: added from the photos table when a card is shown. */
+  photos?: { src: string; caption?: string }[];
 };
 
 export type Design = {
@@ -90,6 +92,13 @@ export const designs: Design[] = [
         { name: "Mehndi", date: "2027-02-12", time: "8:00 PM", venue: "Gulberg Garden Lawn, Lahore" },
         { name: "Baraat", date: "2027-02-13", time: "7:30 PM", venue: "Pearl Continental, Lahore" },
         { name: "Walima", date: "2027-02-14", time: "8:00 PM", venue: "Royal Palm Golf Club, Lahore" },
+      ],
+      // Placeholders that show where the couple's own photos go.
+      photos: [
+        { src: "/designs/gulzaar/garden.webp", caption: "Your photo here" },
+        { src: "/brand/photos/hero-silk.webp", caption: "Add up to 12 of your own" },
+        { src: "/designs/gulzaar/doors.webp", caption: "With a caption under each" },
+        { src: "/brand/photos/table-phone.webp", caption: "Guests swipe through them" },
       ],
     },
   },
