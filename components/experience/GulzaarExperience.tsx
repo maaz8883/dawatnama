@@ -296,6 +296,8 @@ const GulzaarExperience = forwardRef<ExperienceHandle, ExperienceProps>(function
           <GardenScene variant="hero" />
           {/* Silk curtains that draw apart once the doors have opened, then stay as a frame */}
           <div className="gz-drapes" aria-hidden>
+            <span className="gz-sheet gz-sheet-l" />
+            <span className="gz-sheet gz-sheet-r" />
             <img className="gz-drape gz-drape-l" src="/designs/gulzaar/curtain-left.webp" alt="" draggable={false} />
             <img className="gz-drape gz-drape-r" src="/designs/gulzaar/curtain-right.webp" alt="" draggable={false} />
             <img className="gz-valance" src="/designs/gulzaar/curtain-top.webp" alt="" draggable={false} />

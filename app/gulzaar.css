@@ -387,3 +387,33 @@
 .gz-bless-fly { width: 22cqw; height: 18cqw; margin-left: -11cqw; }
 .gz-bless-fly .gz-fly-icon { left: 3cqw; top: -5cqw; width: 16cqw; height: 13cqw; }
 .gz-bless-note-card { left: 6cqw; top: 6cqw; width: 10cqw; height: 7cqw; }
+
+/* Curtains, take two: fully closed straight curtains that are drawn back into their tie-backs */
+.gz-sheet { position: absolute; top: 0; bottom: 0; width: 50.5%; background-size: 100% 100%; background-repeat: no-repeat;
+  filter: saturate(0.85); transition: clip-path 2.3s cubic-bezier(0.55, 0, 0.25, 1), opacity 0.8s ease 1.7s; }
+.gz-sheet-l { left: 0; background-image: linear-gradient(90deg, transparent 80%, rgba(120, 90, 60, 0.18)), url(/designs/gulzaar/curtain-full-l.webp);
+  clip-path: polygon(0 0, 100% 0, 100% 50%, 100% 100%, 0 100%); }
+.gz-sheet-r { right: 0; background-image: linear-gradient(270deg, transparent 80%, rgba(120, 90, 60, 0.18)), url(/designs/gulzaar/curtain-full-r.webp);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 50%); }
+.gz.is-open .gz-sheet-l { clip-path: polygon(0 0, 52% 0, 24% 50%, 44% 100%, 0 100%); opacity: 0; }
+.gz.is-open .gz-sheet-r { clip-path: polygon(48% 0, 100% 0, 100% 100%, 56% 100%, 76% 50%); opacity: 0; }
+/* the tied-back curtains are already in place and fade in as the straight ones finish gathering */
+.gz-drape { transition: opacity 0.9s ease 1.4s; opacity: 0; }
+.gz-drape-l, .gz.is-open .gz-drape-l { transform: translateX(-44%); }
+.gz-drape-r, .gz.is-open .gz-drape-r { transform: translateX(44%); }
+.gz.is-open .gz-drape { opacity: 1; }
+.gz.is-open .gz-hero .rv { transition-delay: 1.8s; }
+.gz.is-open .gz-hero .rv + .rv { transition-delay: 2s; }
+.gz.is-open .gz-hero .rv + .rv + .rv { transition-delay: 2.2s; }
+.gz.is-open .gz-hero .rv + .rv + .rv + .rv { transition-delay: 2.4s; }
+@media (prefers-reduced-motion: reduce) { .gz-sheet { transition: opacity 0.3s; } }
+/* hold the closed curtains on screen for a moment before they are drawn back */
+.gz.is-open .gz-sheet { transition: clip-path 2.4s cubic-bezier(0.55, 0, 0.25, 1) 0.9s, opacity 0.8s ease 2.7s; }
+.gz.is-open .gz-drape { transition: opacity 0.9s ease 2.4s; }
+.gz.is-open .gz-hero .rv { transition-delay: 2.8s; }
+.gz.is-open .gz-hero .rv + .rv { transition-delay: 3s; }
+.gz.is-open .gz-hero .rv + .rv + .rv { transition-delay: 3.2s; }
+.gz.is-open .gz-hero .rv + .rv + .rv + .rv { transition-delay: 3.4s; }
+.gz-sheet { will-change: clip-path; }
+.gz-scroll { opacity: 0; transition: opacity 0.8s ease; }
+.gz.is-open .gz-scroll { opacity: 1; transition-delay: 3.6s; }
