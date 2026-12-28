@@ -15,7 +15,7 @@ export default function HeroRing({ designs }: { designs: Design[] }) {
   // Enough cards to close the ring nicely, even with only a few designs.
   const cards = useMemo(() => {
     const out: Design[] = [];
-    while (out.length < 12) out.push(...designs);
+    while (designs.length > 0 && out.length < 12) out.push(...designs);
     return out.slice(0, Math.max(12, designs.length));
   }, [designs]);
   const n = cards.length;

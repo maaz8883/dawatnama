@@ -28,7 +28,7 @@ export function parseOverride(raw: string | undefined): DesignOverride {
     return {
       price: num(o.price, 0, 10_000_000),
       originalPrice: num(o.originalPrice, 0, 10_000_000),
-      hidden: o.hidden === true,
+      hidden: typeof o.hidden === "boolean" ? o.hidden : undefined,
     };
   } catch {
     return {};
@@ -53,7 +53,7 @@ export function applyOverride(d: Design, o: DesignOverride): Design {
   const price = o.price ?? d.price;
   // No crossed-out price, or one that is not higher, means "no discount": show the price alone.
   const originalPrice = o.originalPrice !== undefined ? Math.max(o.originalPrice, price) : Math.max(d.originalPrice, price);
-  return { ...d, price, originalPrice, hidden: o.hidden ?? false };
+  return { ...d, price, originalPrice, hidden: o.hidden ?? d.hiddenByDefault ?? false };
 }
 
 /** Loaded once per request. */

@@ -47,7 +47,7 @@ export default async function Home() {
   const weddings = designs.filter((d) => d.category === "wedding");
   return (
     <>
-      <HeroRing designs={designs} />
+      {designs.length > 0 ? <HeroRing designs={designs} /> : <ComingSoonHero />}
 
       <Marquee names={designs.map((d) => d.name.replace(/^Save the Date: /, ""))} />
 
@@ -65,19 +65,25 @@ export default async function Home() {
               View all designs →
             </Link>
           </div>
-          <div className="design-grid">
-            {designs.map((d) => (
-              <DesignCard key={d.slug} design={d} />
-            ))}
-          </div>
+          {designs.length > 0 ? (
+            <div className="design-grid">
+              {designs.map((d) => (
+                <DesignCard key={d.slug} design={d} />
+              ))}
+            </div>
+          ) : (
+            <ComingSoonNote />
+          )}
         </div>
       </section>
 
       <Bento />
 
-      <Story design={designs.find((d) => !CUSTOM_LAYOUT.has(d.theme)) ?? designs[0]} />
+      {designs.length > 0 && <Story design={designs.find((d) => !CUSTOM_LAYOUT.has(d.theme)) ?? designs[0]} />}
 
-      <LiveBuilder designs={[...weddings, ...designs.filter((d) => d.category === "birthday")]} />
+      {weddings.length + designs.filter((d) => d.category === "birthday").length > 0 && (
+        <LiveBuilder designs={[...weddings, ...designs.filter((d) => d.category === "birthday")]} />
+      )}
 
       <section className="section custom-wrap">
         <div className="container">
@@ -194,7 +200,9 @@ export default async function Home() {
               </span>
             </a>
           </div>
-          <p className="cta2-note">Designs from {formatPrice(Math.min(...designs.map((d) => d.price)))} · ready within 24 hours</p>
+          <p className="cta2-note">
+            {designs.length > 0 ? <>Designs from {formatPrice(Math.min(...designs.map((d) => d.price)))} · ready within 24 hours</> : <>New designs are on their way · ask us on WhatsApp</>}
+          </p>
           </div>
           <figure className="tp" data-reveal aria-label="An invitation arriving on WhatsApp">
             <div className="tp-screen" aria-hidden>
@@ -225,7 +233,40 @@ export default async function Home() {
         </div>
       </section>
 
-      <StickyOrderBar from={Math.min(...designs.map((d) => d.price))} />
+      {designs.length > 0 && <StickyOrderBar from={Math.min(...designs.map((d) => d.price))} />}
     </>
+  );
+}
+
+/** Banner while no design is on sale. */
+function ComingSoonHero() {
+  return (
+    <section className="hr hr-soon" aria-label="New designs coming soon">
+      <div className="hr-bg" aria-hidden />
+      <div className="container hr-copy">
+        <p className="hr-kicker">Digital invitations · Made in Pakistan</p>
+        <h1 className="hr-title">
+          New invitation designs, <em>coming soon.</em>
+        </h1>
+        <p className="hr-lead">We are making a fresh collection of animated cards. Message us on WhatsApp and we&apos;ll tell you the moment they&apos;re ready.</p>
+        <div className="hr-actions">
+          <a className="pill-btn dark" href={whatsappLink(`Assalam o Alaikum! Please tell me when the new ${site.name} designs are ready.`)} target="_blank" rel="noreferrer">
+            Message us on WhatsApp
+            <span className="pill-ico" aria-hidden>
+              <Icon name="send" />
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ComingSoonNote() {
+  return (
+    <div className="soon-note" data-reveal>
+      <b>New designs are on their way.</b>
+      <span>Our collection is being refreshed. Ask us on WhatsApp and we&apos;ll send you the first look.</span>
+    </div>
   );
 }

@@ -27,6 +27,8 @@ export type InviteData = {
 };
 
 export type Design = {
+  /** Not for sale unless Admin → Designs & prices switches it on. Existing cards keep working. */
+  hiddenByDefault?: boolean;
   slug: string;
   name: string;
   category: Category;
@@ -56,6 +58,7 @@ export const designs: Design[] = [
     category: "wedding",
     tier: "Essential",
     theme: "qufl",
+    hiddenByDefault: true,
     price: 1500,
     originalPrice: 3000,
     maxEvents: 1,
@@ -76,6 +79,7 @@ export const designs: Design[] = [
     category: "wedding",
     tier: "Signature",
     theme: "gulzaar",
+    hiddenByDefault: true,
     price: 7500,
     originalPrice: 14000,
     summary: "A rose garden in peach and sage: carved garden doors, a scratch-to-reveal heart, and every event under its own arch.",
@@ -108,6 +112,7 @@ export const designs: Design[] = [
     category: "wedding",
     tier: "Signature",
     theme: "mehrab",
+    hiddenByDefault: true,
     price: 6500,
     originalPrice: 12000,
     summary: "Deep maroon and antique gold under a Mughal arch, with lanterns that glow as the card opens.",
@@ -128,6 +133,7 @@ export const designs: Design[] = [
     category: "wedding",
     tier: "Premium",
     theme: "gulposh",
+    hiddenByDefault: true,
     price: 4500,
     originalPrice: 8000,
     summary: "Soft blush florals and sage leaves that bloom across the card. Made for Mehndi and daytime events.",
@@ -148,6 +154,7 @@ export const designs: Design[] = [
     category: "wedding",
     tier: "Premium",
     theme: "sitara",
+    hiddenByDefault: true,
     price: 4500,
     originalPrice: 8000,
     summary: "A midnight sky with drifting stars and clean modern type, for couples who like it understated.",
@@ -168,6 +175,7 @@ export const designs: Design[] = [
     category: "wedding",
     tier: "Essential",
     theme: "saada",
+    hiddenByDefault: true,
     price: 2000,
     originalPrice: 3500,
     summary: "Ivory paper, a fine gold border and nothing else. Simple, elegant and quick to share.",
@@ -188,6 +196,7 @@ export const designs: Design[] = [
     category: "birthday",
     tier: "Birthday",
     theme: "ghubbare",
+    hiddenByDefault: true,
     price: 1800,
     originalPrice: 3000,
     summary: "Bright balloons float up and confetti falls. A cheerful card for kids' birthdays.",

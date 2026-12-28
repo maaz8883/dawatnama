@@ -37,7 +37,7 @@ export default async function DesignsPage({ searchParams }: { searchParams: Prom
             <DesignCard key={d.slug} design={d} />
           ))}
         </div>
-        {list.length === 0 && <p className="muted">No designs in this category yet.</p>}
+        {list.length === 0 && <p className="muted">{designs.length === 0 ? "New designs are on their way. Ask us on WhatsApp to hear when they are ready." : "No designs in this category yet."}</p>}
       </div>
     </section>
   );
