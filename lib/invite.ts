@@ -18,6 +18,22 @@ export function sanitizeInvite(raw: unknown, design: Design): InviteData {
     };
   });
   const age = Number(r.age);
+  if (design.card?.layout === "person") {
+    // One person's card: their name and the line under it, their family, birth details for a baby, one day.
+    const b = (r.born && typeof r.born === "object" ? r.born : {}) as Record<string, unknown>;
+    return {
+      wording: "muslim",
+      nameA: str(r.nameA, 40),
+      nameB: "",
+      hosts: str(r.hosts, 60),
+      message: str(r.message, 160),
+      parents: str(r.parents, 60),
+      dada: str(r.dada, 60),
+      nana: str(r.nana, 60),
+      ...(design.card.born ? { born: { date: str(b.date, 20), time: str(b.time, 20), weight: str(b.weight, 20) } } : {}),
+      events: (events.length ? events : design.sample.events).slice(0, 1).map((e) => ({ ...e, name: design.sample.events[0]?.name ?? e.name })),
+    };
+  }
   if (design.card) {
     // Cards from the collection: one or two names, families with a couple, and no separate letter.
     const couple = design.card.couple;

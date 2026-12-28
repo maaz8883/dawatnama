@@ -11,10 +11,11 @@ type Props = {
   /** Most events allowed for this design. */
   maxEvents?: number;
   /** A card from the collection: one or two names, free function names, no wording or letter. */
-  card?: { couple: boolean };
+  card?: { couple: boolean; layout?: "events" | "person"; born?: boolean };
 };
 
 export default function InviteForm({ data, onChange, isBirthday, maxEvents = isBirthday ? 1 : 4, card }: Props) {
+  if (card?.layout === "person") return <PersonForm data={data} onChange={onChange} born={Boolean(card.born)} />;
   if (card) return <CardForm data={data} onChange={onChange} maxEvents={maxEvents} couple={card.couple} />;
   const set = <K extends keyof InviteData>(k: K, v: InviteData[K]) => onChange({ ...data, [k]: v });
   const setEvent = (i: number, patch: Partial<InviteEvent>) =>
@@ -208,6 +209,79 @@ function CardForm({ data, onChange, maxEvents, couple }: { data: InviteData; onC
         >
           + Add a function
         </button>
+      )}
+    </div>
+  );
+}
+
+/** A card about one person: the name and its line, the family, birth details for a baby, one day. */
+function PersonForm({ data, onChange, born }: { data: InviteData; onChange: (next: InviteData) => void; born: boolean }) {
+  const set = <K extends keyof InviteData>(k: K, v: InviteData[K]) => onChange({ ...data, [k]: v });
+  const ev = data.events[0];
+  const setEvent = (patch: Partial<InviteEvent>) => onChange({ ...data, events: [{ ...ev, ...patch }] });
+  const b = data.born ?? { date: "", time: "", weight: "" };
+  return (
+    <div className="form">
+      <label>
+        Name
+        <input value={data.nameA} onChange={(e) => set("nameA", e.target.value)} maxLength={40} />
+      </label>
+      <label>
+        Line under the name <span className="muted small">(optional)</span>
+        <textarea value={data.message ?? ""} onChange={(e) => set("message", e.target.value)} maxLength={160} rows={2} />
+      </label>
+      <label>
+        Parents
+        <input value={data.parents ?? ""} onChange={(e) => set("parents", e.target.value)} maxLength={60} />
+      </label>
+      <div className="row">
+        <label>
+          Dada & Dadi
+          <input value={data.dada ?? ""} onChange={(e) => set("dada", e.target.value)} maxLength={60} />
+        </label>
+        <label>
+          Nana & Nani
+          <input value={data.nana ?? ""} onChange={(e) => set("nana", e.target.value)} maxLength={60} />
+        </label>
+      </div>
+      <label>
+        Invited by
+        <input value={data.hosts} onChange={(e) => set("hosts", e.target.value)} maxLength={60} />
+      </label>
+      {born && (
+        <div className="row">
+          <label>
+            Born on
+            <input value={b.date} onChange={(e) => set("born", { ...b, date: e.target.value })} maxLength={20} />
+          </label>
+          <label>
+            At
+            <input value={b.time} onChange={(e) => set("born", { ...b, time: e.target.value })} maxLength={20} />
+          </label>
+          <label>
+            Weight
+            <input value={b.weight} onChange={(e) => set("born", { ...b, weight: e.target.value })} maxLength={20} />
+          </label>
+        </div>
+      )}
+      {ev && (
+        <fieldset className="event-fields">
+          <p className="panel-title small">{ev.name}</p>
+          <div className="row">
+            <label>
+              Date
+              <input type="date" value={ev.date} onChange={(e) => setEvent({ date: e.target.value })} />
+            </label>
+            <label>
+              Time
+              <input value={ev.time} onChange={(e) => setEvent({ time: e.target.value })} placeholder="1:00 PM" maxLength={12} />
+            </label>
+          </div>
+          <label>
+            Venue
+            <input value={ev.venue} onChange={(e) => setEvent({ venue: e.target.value })} placeholder="Place, city" maxLength={80} />
+          </label>
+        </fieldset>
       )}
     </div>
   );

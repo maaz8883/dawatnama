@@ -80,7 +80,64 @@
     };
   }
 
+  function wordSwap(C, pairs) {
+    pairs = pairs.filter(function (p) { return p[0] && p[0].length > 2 && p[1] && p[0].toLowerCase() !== p[1].toLowerCase(); });
+    if (!pairs.length) return;
+    var swap = function (o, key) {
+      if (typeof o[key] !== "string") return;
+      pairs.forEach(function (p) {
+        o[key] = o[key].replace(new RegExp("\\b" + p[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "gi"), p[1]);
+      });
+    };
+    var k;
+    if (C.text && C.text.en) for (k in C.text.en) swap(C.text.en, k);
+    (C.details || []).forEach(function (d) { if (d && Array.isArray(d.en)) for (var j = 0; j < d.en.length; j++) swap(d.en, j); });
+    (C.gallery || []).forEach(function (g) { if (g) swap(g, "en"); });
+  }
+  function setPlace(C, venue) {
+    var parts = venue.split(","), city = parts[parts.length - 1].trim();
+    if (!city || !C.text) return;
+    if (C.text.en && typeof C.text.en.posterPlace === "string") {
+      var pp = C.text.en.posterPlace, dot = pp.lastIndexOf(" · ");
+      C.text.en.posterPlace = dot > 0 ? pp.slice(0, dot + 3) + city : city;
+    }
+    if (C.text.ur && typeof C.text.ur.posterPlace === "string") C.text.ur.posterPlace = "";
+  }
+  function blank(o) { var r = {}, k; for (k in o) r[k] = ""; return r; }
+
+  /* A card about one person: Aqiqah, Bismillah, bride or groom to be, Dua-e-Khair. */
+  function person(C) {
+    var V = C.v, oldName = V.name, oldShort = V.nameShort || V.n1;
+    var name = s(D.nameA, 40) || V.name, w = name.split(/\s+/);
+    V.name = name; V.n1 = w[0]; V.n2 = w.slice(1).join(" "); V.nameShort = w[0];
+    V.nameAr = ""; V.nameUr = ""; V.meanUr = "";
+    if (typeof D.message === "string") V.mean = s(D.message, 160);
+    V.families = s(D.hosts, 60);
+    C.family = { parents: { en: s(D.parents, 60), ur: "" }, dada: { en: s(D.dada, 60), ur: "" }, nana: { en: s(D.nana, 60), ur: "" } };
+    if (D.born && C.born) C.born = { en: [s(D.born.date, 20), s(D.born.time, 20), s(D.born.weight, 20)], ur: ["", "", ""] };
+    var e = (Array.isArray(D.events) ? D.events : [])[0], t = e && when(e.date, e.time);
+    if (t) {
+      var venue = s(e.venue, 80), time = s(e.time, 12), cut = venue.indexOf(","), en = {}, k;
+      for (k in C.event.en) en[k] = C.event.en[k];
+      var p = t.long.split(", ");
+      en.w = t.long + (time ? " · " + time : "");
+      en.dow = p[0];
+      en.my = t.month + " " + t.year;
+      en.p = venue;
+      en.venue = cut > 0 ? venue.slice(0, cut).trim() : venue;
+      en.addr = cut > 0 ? venue.slice(cut + 1).trim() : "";
+      en.short = (V.fnEn ? V.fnEn + " · " : "") + t.short + (time ? ", " + time : "");
+      C.event.start = t.start; C.event.end = t.end; C.event.q = venue; C.event.addr = venue;
+      C.event.en = en; C.event.ur = blank(en);
+      V.posterDate = t.poster;
+      setPlace(C, venue);
+    }
+    wordSwap(C, [[oldName, name], [oldShort, w[0]]]);
+    C.program = []; C.wishes = [];
+  }
+
   window.__dw = function (C) {
+    if (C && C.v && typeof C.v.name === "string" && C.family && C.event && C.event.en) return person(C);
     if (!C || !C.v || typeof C.v.nameA !== "string" || !Array.isArray(C.events) || !C.events.length) return;
     var couple = !!C.v.nameB, tpl = C.events, k;
     var oldMain = ((tpl[C.mainEvent || 0] || tpl[0]).en || {}).n || "";
@@ -106,17 +163,8 @@
       C.v.posterDate = mw.poster; C.v.mainDay = String(mw.day); C.v.mainMonthYear = mw.month + " " + mw.year;
       // The city under the date on the cover: the last part of the main venue ("Pearl Continental, Karachi").
       // Wording that names the sample's main function ("The Nikah", "Until the Aqeeqah") names this one instead.
-      var newMain = C.events[C.mainEvent || 0].en.n;
-      if (oldMain.length > 2 && newMain && newMain.toLowerCase() !== oldMain.toLowerCase()) {
-        var re = new RegExp("\\b" + oldMain.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "gi");
-        var swap = function (o, key) { if (typeof o[key] === "string") o[key] = o[key].replace(re, newMain); };
-        if (C.text && C.text.en) for (k in C.text.en) swap(C.text.en, k);
-        (C.details || []).forEach(function (d) { if (d && Array.isArray(d.en)) for (var j = 0; j < d.en.length; j++) swap(d.en, j); });
-        (C.gallery || []).forEach(function (g) { if (g) swap(g, "en"); });
-      }
-      var mv = s(main.venue, 80), parts = mv.split(",");
-      if (C.text && C.text.en && typeof C.text.en.posterPlace === "string") C.text.en.posterPlace = parts[parts.length - 1].trim();
-      if (C.text && C.text.ur && typeof C.text.ur.posterPlace === "string") C.text.ur.posterPlace = "";
+      wordSwap(C, [[oldMain, C.events[C.mainEvent || 0].en.n]]);
+      setPlace(C, s(main.venue, 80));
     }
     var hosts = s(D.hosts, 60);
     C.v.nameA = s(D.nameA, 30) || C.v.nameA;
@@ -129,6 +177,47 @@
     C.story = []; C.program = []; C.wishes = [];
     C.rsvpEndpoint = D.live ? "dawat:rsvp" : "";
   };
+
+  /* Person cards answer with a WhatsApp button to a sample number. Customers' cards get a short reply form
+     instead; a live card's reply is saved, a preview just says thank you. */
+  function comeForm(guest) {
+    var btn = document.getElementById("comeBtn");
+    if (!btn) return;
+    var box = btn.parentElement, st = document.createElement("style");
+    st.textContent = "#dw-come{display:grid;gap:10px;width:100%;max-width:340px;margin:14px auto 0;text-align:left}" +
+      "#dw-come input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(0,0,0,.18);background:rgba(255,255,255,.75);font:inherit;font-size:16px;color:inherit}" +
+      "#dw-come .row{display:flex;gap:10px;align-items:center}#dw-come .row input{width:84px;text-align:center}" +
+      "#dw-come small{opacity:.75}#dw-come .comebtn{border:0;cursor:pointer;width:100%;text-align:center}" +
+      "#dw-come .no{background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer;opacity:.8;color:inherit;padding:4px}" +
+      "#dw-come .err{color:#b3261e;font-size:14px;margin:0}#dw-thanks{margin:14px auto 0;max-width:30ch;font-size:17px}";
+    document.head.appendChild(st);
+    var f = document.createElement("form");
+    f.id = "dw-come"; f.noValidate = true;
+    f.innerHTML = '<input id="dw-name" autocomplete="name" placeholder="Your name" maxlength="60">' +
+      '<div class="row"><input id="dw-party" type="number" min="1" max="20" value="1" inputmode="numeric" aria-label="How many of you"><small>of us will come</small></div>' +
+      '<p class="err" hidden></p>';
+    var yes = btn.cloneNode(true);
+    yes.removeAttribute("href"); yes.removeAttribute("target"); yes.removeAttribute("id");
+    var b2 = document.createElement("button"); b2.type = "submit"; b2.className = yes.className; b2.innerHTML = yes.innerHTML;
+    var no = document.createElement("button"); no.type = "button"; no.className = "no"; no.textContent = "Sorry, we can't come";
+    f.appendChild(b2); f.appendChild(no);
+    btn.replaceWith(f);
+    var nameIn = f.querySelector("#dw-name"), err = f.querySelector(".err");
+    if (guest) nameIn.value = guest;
+    function send(coming) {
+      var n = nameIn.value.trim();
+      if (!n) { err.textContent = "Please write your name."; err.hidden = false; nameIn.focus(); return; }
+      var party = Math.min(20, Math.max(1, parseInt(f.querySelector("#dw-party").value, 10) || 1));
+      if (D.live) post({ dawat: "rsvp", reply: { name: n, attending: coming, guests: coming ? party : 0, functions: "" } });
+      var th = document.createElement("p"); th.id = "dw-thanks";
+      th.textContent = coming ? "Shukriya, " + n + "! We can't wait to see you." : "Shukriya, " + n + ". You will be missed, and your duas are with us.";
+      f.replaceWith(th);
+      var p = document.getElementById("comeP"); if (p) p.hidden = true;
+    }
+    f.addEventListener("submit", function (e) { e.preventDefault(); send(true); });
+    no.addEventListener("click", function () { send(false); });
+    box.querySelectorAll("a[href*='wa.me']").forEach(function (a) { a.remove(); });
+  }
 
   var post = function (msg) { try { parent.postMessage(msg, "*"); } catch (e) {} };
   if (D.live) {
@@ -158,5 +247,6 @@
     document.querySelectorAll(".sec.compl").forEach(function (e) { e.style.display = "none"; });
     var g = s(D.guest, 60);
     if (g) ["r-name", "gb-name"].forEach(function (id) { var f = document.getElementById(id); if (f && !f.value) f.value = g; });
+    comeForm(g);
   });
 })();

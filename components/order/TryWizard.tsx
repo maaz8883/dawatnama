@@ -12,7 +12,7 @@ import { formatPrice } from "@/lib/site";
 
 const EVENT_OPTIONS = ["Mayun", "Dholki", "Mehndi", "Nikah", "Baraat", "Rukhsati", "Walima"];
 
-type Step = { id: "couple" | "child" | "details" | "family" | "events" | "message" | "preview"; title: string; hint: string };
+type Step = { id: "couple" | "child" | "details" | "person" | "kin" | "family" | "events" | "message" | "preview"; title: string; hint: string };
 
 export default function TryWizard({ design }: { design: Design }) {
   const router = useRouter();
@@ -26,7 +26,14 @@ export default function TryWizard({ design }: { design: Design }) {
   const card = design.card;
   const steps: Step[] = useMemo(
     () =>
-      card
+      card?.layout === "person"
+        ? [
+            { id: "person", title: "The name", hint: "The name the card is about, and the line under it." },
+            { id: "kin", title: "The family", hint: card.born ? "Parents, grandparents and the birth details." : "Parents and grandparents." },
+            { id: "events", title: "The day", hint: "When and where." },
+            { id: "preview", title: "Your card", hint: "Have a look. You can still change anything." },
+          ]
+        : card
         ? card.couple
           ? [
               { id: "couple", title: "The names", hint: "As you want guests to read them, in the order the card shows them." },
@@ -88,7 +95,7 @@ export default function TryWizard({ design }: { design: Design }) {
   const missing =
     step.id === "couple"
       ? !data.nameA.trim() || !(data.nameB ?? "").trim()
-      : step.id === "child" || step.id === "details"
+      : step.id === "child" || step.id === "details" || step.id === "person"
         ? !data.nameA.trim()
         : step.id === "events"
           ? data.events.some((e) => !e.date || !e.name.trim())
@@ -133,6 +140,58 @@ export default function TryWizard({ design }: { design: Design }) {
                   Second name
                   <input value={data.nameB ?? ""} onChange={(e) => set("nameB", e.target.value)} maxLength={30} placeholder={`e.g. ${design.sample.nameB}`} />
                 </label>
+              </div>
+            )}
+
+            {step.id === "person" && (
+              <div className="form">
+                <label>
+                  Name
+                  <input autoFocus value={data.nameA} onChange={(e) => set("nameA", e.target.value)} maxLength={40} placeholder={`e.g. ${design.sample.nameA}`} />
+                </label>
+                <label>
+                  Line under the name <span className="muted small">(optional)</span>
+                  <textarea value={data.message ?? ""} onChange={(e) => set("message", e.target.value)} maxLength={160} rows={2} placeholder={design.sample.message} />
+                </label>
+              </div>
+            )}
+
+            {step.id === "kin" && (
+              <div className="form">
+                <label>
+                  Parents
+                  <input value={data.parents ?? ""} onChange={(e) => set("parents", e.target.value)} maxLength={60} placeholder={`e.g. ${design.sample.parents ?? ""}`} />
+                </label>
+                <div className="row">
+                  <label>
+                    Dada & Dadi
+                    <input value={data.dada ?? ""} onChange={(e) => set("dada", e.target.value)} maxLength={60} placeholder="Mr. & Mrs. …" />
+                  </label>
+                  <label>
+                    Nana & Nani
+                    <input value={data.nana ?? ""} onChange={(e) => set("nana", e.target.value)} maxLength={60} placeholder="Mr. & Mrs. …" />
+                  </label>
+                </div>
+                <label>
+                  Invited by
+                  <input value={data.hosts} onChange={(e) => set("hosts", e.target.value)} maxLength={60} placeholder={`e.g. ${design.sample.hosts}`} />
+                </label>
+                {card?.born && (
+                  <div className="row">
+                    <label>
+                      Born on
+                      <input value={data.born?.date ?? ""} onChange={(e) => set("born", { date: e.target.value, time: data.born?.time ?? "", weight: data.born?.weight ?? "" })} maxLength={20} placeholder="e.g. 22 Dec" />
+                    </label>
+                    <label>
+                      At
+                      <input value={data.born?.time ?? ""} onChange={(e) => set("born", { date: data.born?.date ?? "", time: e.target.value, weight: data.born?.weight ?? "" })} maxLength={20} placeholder="e.g. 9:30 am" />
+                    </label>
+                    <label>
+                      Weight
+                      <input value={data.born?.weight ?? ""} onChange={(e) => set("born", { date: data.born?.date ?? "", time: data.born?.time ?? "", weight: e.target.value })} maxLength={20} placeholder="e.g. 3.2 kg" />
+                    </label>
+                  </div>
+                )}
               </div>
             )}
 
@@ -235,7 +294,9 @@ export default function TryWizard({ design }: { design: Design }) {
                     <div className="row">
                       <label>
                         {maxEvents === 1 && !isBirthday ? "Occasion" : "Function"}
-                        {card ? (
+                        {card?.layout === "person" ? (
+                          <input value={ev.name} readOnly aria-readonly />
+                        ) : card ? (
                           <input value={ev.name} onChange={(e) => setEvent(n, { name: e.target.value })} maxLength={30} list="tw-functions" placeholder="e.g. Nikah" />
                         ) : isBirthday || maxEvents === 1 ? (
                           <input value={ev.name} onChange={(e) => setEvent(n, { name: e.target.value })} maxLength={30} />

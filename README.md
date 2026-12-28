@@ -67,9 +67,12 @@ each design's page in a phone. Prices and visibility: Admin → Designs & prices
 
 ### Customer details in collection cards (Hissa 2)
 
-- 57 cards share one settings layout (names, families, functions). They are full designs: free editor at `/try/<slug>`,
-  checkout at `/buy/<slug>`, dashboard, guest and per-function links, RSVP and wishes. The other cards (a different
-  layout, or the `sitara` card, whose name our own hidden design already uses) are still ordered on WhatsApp.
+- 92 cards are full designs: free editor at `/try/<slug>`, checkout at `/buy/<slug>`, dashboard, guest links, RSVP
+  and wishes. 57 use the "events" layout (one or two names, families, several functions); 35 the "person" layout
+  (one name and the line under it, parents, dada, nana, birth details on a baby's card, one day). The other 9 (their
+  own layouts, and the `sitara` card, whose name our own hidden design already uses) are still ordered on WhatsApp.
+- Person cards' RSVP was a WhatsApp button to a sample number; on customers' cards dawat.js puts a short reply form
+  (name, how many, yes or no) in its place.
 - `lib/card-designs.ts` turns such a card into a `Design` with the look `card:<slug>`; `lib/catalog` and `lib/cards`
   give it the price set in Admin → Designs & prices.
 - `components/cards/CardExperience.tsx` runs the card (sandboxed) with the customer's details after `#dw=` in its

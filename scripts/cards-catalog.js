@@ -26,9 +26,22 @@ function time12(iso) {
   const [h, mi] = iso.slice(11, 16).split(':').map(Number);
   return `${((h + 11) % 12) + 1}:${String(mi).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
 }
+// Cards about one person (Aqiqah, Bismillah, bride or groom to be, Dua-e-Khair): one name, its line, the family, one day.
+function person(x) {
+  if (!x || !x.v || typeof x.v.name !== 'string' || !x.family || !x.event || !Array.isArray(x.order)) return null;
+  const f = (k) => (x.family[k] && x.family[k].en) || '';
+  const born = x.born && Array.isArray(x.born.en) && x.born.en[0] ? { date: x.born.en[0], time: x.born.en[1] || '', weight: x.born.en[2] || '' } : undefined;
+  return {
+    layout: 'person',
+    wording: 'muslim', nameA: x.v.name, nameB: '', hosts: x.v.families || '', familyA: '', familyB: '',
+    message: x.v.mean || '', parents: f('parents'), dada: f('dada'), nana: f('nana'), ...(born ? { born } : {}),
+    events: [{ name: x.v.fnEn || (x.text.en.mainFn || 'Invitation').replace(/^The /, ''), date: x.event.start.slice(0, 10), time: time12(x.event.start), venue: x.event.en.p }],
+  };
+}
 function personal(x) {
   if (!x || !x.v || typeof x.v.nameA !== 'string' || !Array.isArray(x.events) || !x.families || !Array.isArray(x.families.en)) return null;
   return {
+    layout: 'events',
     wording: 'muslim',
     nameA: x.v.nameA,
     nameB: x.v.nameB || '',
@@ -47,12 +60,17 @@ const rows = m.cards.map((c) => {
   const own = fs.existsSync(`${outDir}/../public/brand/card-posters/${c.slug}.webp`) ? `/brand/card-posters/${c.slug}.webp` : null;
   const row = { slug: c.slug, name: fixedNames[c.slug] || name(c.slug), occasion: o, group: group(o), poster: own || `/cards/${c.slug}/${img}` };
   // A card named like one of our own designs stays a WhatsApp order: old orders of that design keep its slug.
-  const sample = ownSlugs.includes(c.slug) ? null : personal(cfg[c.slug]);
+  const sample = ownSlugs.includes(c.slug) ? null : personal(cfg[c.slug]) || person(cfg[c.slug]);
   return sample ? { ...row, sample } : row;
 });
 const ts = `// Generated from the licensed card collection by scripts/buildcards.py and scripts/cards-catalog.js. Edit those, not this file.
 export type CardGroup = "wedding" | "to-be" | "aqiqah" | "bismillah" | "dua" | "gathering" | "birthday" | "anniversary";
-export type CardSample = { wording: "muslim"; nameA: string; nameB: string; hosts: string; familyA: string; familyB: string; message: string; events: { name: string; date: string; time: string; venue: string }[] };
+export type CardSample = {
+  layout: "events" | "person";
+  wording: "muslim"; nameA: string; nameB: string; hosts: string; familyA: string; familyB: string; message: string;
+  parents?: string; dada?: string; nana?: string; born?: { date: string; time: string; weight: string };
+  events: { name: string; date: string; time: string; venue: string }[];
+};
 /** \`sample\`: the card takes the customer's own names, families and functions; these are its starting values. */
 export type CardRow = { slug: string; name: string; occasion: string; group: CardGroup; poster: string; sample?: CardSample };
 export const CARD_ROWS: CardRow[] = ${JSON.stringify(rows, null, 1)};

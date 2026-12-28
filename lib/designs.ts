@@ -23,6 +23,12 @@ export type InviteData = {
   /** The letter guests open. Empty means a default message for the wording. */
   message?: string;
   events: InviteEvent[];
+  /** Cards about one person (Aqiqah, Bismillah, bride or groom to be): their parents and grandparents. */
+  parents?: string;
+  dada?: string;
+  nana?: string;
+  /** A baby's card: born on, at, weighing (free text, as the family writes it). */
+  born?: { date: string; time: string; weight: string };
   /** Gallery photos. Not saved with the text: added from the photos table when a card is shown. */
   photos?: { src: string; caption?: string }[];
 };
@@ -45,7 +51,17 @@ export type Design = {
   hidden?: boolean;
   sample: InviteData;
   /** Set for a card from the collection. `couple`: it shows two names (and two families), else one. */
-  card?: { poster: string; couple: boolean; occasion: string; group: string; groupLabel: string };
+  card?: {
+    poster: string;
+    couple: boolean;
+    occasion: string;
+    group: string;
+    groupLabel: string;
+    /** "events": names, families and functions. "person": one person, their family, one day. */
+    layout: "events" | "person";
+    /** Person cards for a baby: born on, at, weighing. */
+    born?: boolean;
+  };
 };
 
 export const cardSlugOf = (theme: Theme) => (theme.startsWith("card:") ? theme.slice(5) : null);

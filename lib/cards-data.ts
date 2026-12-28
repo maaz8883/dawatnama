@@ -1,6 +1,11 @@
 // Generated from the licensed card collection by scripts/buildcards.py and scripts/cards-catalog.js. Edit those, not this file.
 export type CardGroup = "wedding" | "to-be" | "aqiqah" | "bismillah" | "dua" | "gathering" | "birthday" | "anniversary";
-export type CardSample = { wording: "muslim"; nameA: string; nameB: string; hosts: string; familyA: string; familyB: string; message: string; events: { name: string; date: string; time: string; venue: string }[] };
+export type CardSample = {
+  layout: "events" | "person";
+  wording: "muslim"; nameA: string; nameB: string; hosts: string; familyA: string; familyB: string; message: string;
+  parents?: string; dada?: string; nana?: string; born?: { date: string; time: string; weight: string };
+  events: { name: string; date: string; time: string; venue: string }[];
+};
 /** `sample`: the card takes the customer's own names, families and functions; these are its starting values. */
 export type CardRow = { slug: string; name: string; occasion: string; group: CardGroup; poster: string; sample?: CardSample };
 export const CARD_ROWS: CardRow[] = [
@@ -9,7 +14,28 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Aaina",
   "occasion": "Bride to be",
   "group": "to-be",
-  "poster": "/cards/aaina/img/poster.webp"
+  "poster": "/cards/aaina/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Hira Javed",
+   "nameB": "",
+   "hosts": "The Javed Family",
+   "familyA": "",
+   "familyB": "",
+   "message": "Daughter of Mr & Mrs Javed Iqbal",
+   "parents": "Mr & Mrs Javed Iqbal",
+   "dada": "Mr & Mrs Iqbal Hussain",
+   "nana": "Mr & Mrs Tariq Cheema",
+   "events": [
+    {
+     "name": "Bride to Be",
+     "date": "2027-01-09",
+     "time": "6:00 PM",
+     "venue": "Iqbal House, Faisalabad"
+    }
+   ]
+  }
  },
  {
   "slug": "aarti",
@@ -18,6 +44,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/aarti/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Pooja",
    "nameB": "Rahul",
@@ -54,6 +81,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "gathering",
   "poster": "/cards/ameen/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Fatima Zahra",
    "nameB": "",
@@ -78,6 +106,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/angoothi/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Zara",
    "nameB": "Ahmed",
@@ -108,6 +137,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "aqiqah",
   "poster": "/cards/aqeeqah/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Muhammad Hadi",
    "nameB": "",
@@ -130,14 +160,66 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Badal",
   "occasion": "Aqiqah",
   "group": "aqiqah",
-  "poster": "/cards/badal/img/poster.webp"
+  "poster": "/cards/badal/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Hamza",
+   "nameB": "",
+   "hosts": "The Memon & Shah Families",
+   "familyA": "",
+   "familyB": "",
+   "message": "Named after Sayyiduna Hamza (RA), the brave uncle of the Prophet ﷺ.",
+   "parents": "Danish & Rabia",
+   "dada": "Mr & Mrs Yousuf Memon",
+   "nana": "Mr & Mrs Ghulam Shah",
+   "born": {
+    "date": "19 Dec",
+    "time": "5:20 pm",
+    "weight": "3.5 kg"
+   },
+   "events": [
+    {
+     "name": "Aqiqah",
+     "date": "2026-12-25",
+     "time": "1:00 PM",
+     "venue": "Memon House, Hyderabad"
+    }
+   ]
+  }
  },
  {
   "slug": "bagh",
   "name": "Bagh",
   "occasion": "Aqiqah",
   "group": "aqiqah",
-  "poster": "/cards/bagh/img/poster.webp"
+  "poster": "/cards/bagh/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Fatima",
+   "nameB": "",
+   "hosts": "The Qureshi & Gillani Families",
+   "familyA": "",
+   "familyB": "",
+   "message": "Named after Sayyida Fatima (RA), the beloved daughter of the Prophet ﷺ.",
+   "parents": "Asad & Iqra",
+   "dada": "Mr & Mrs Rashid Qureshi",
+   "nana": "Mr & Mrs Nadeem Gillani",
+   "born": {
+    "date": "22 Dec",
+    "time": "9:30 am",
+    "weight": "3.0 kg"
+   },
+   "events": [
+    {
+     "name": "Aqiqah",
+     "date": "2026-12-28",
+     "time": "12:30 PM",
+     "venue": "Qureshi Garden House, Multan"
+    }
+   ]
+  }
  },
  {
   "slug": "bangles",
@@ -151,7 +233,28 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Bhangra",
   "occasion": "Groom to be",
   "group": "to-be",
-  "poster": "/cards/bhangra/img/poster.webp"
+  "poster": "/cards/bhangra/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Umar Farooq",
+   "nameB": "",
+   "hosts": "The Farooq Family",
+   "familyA": "",
+   "familyB": "",
+   "message": "Son of Mr & Mrs Farooq Ahmed",
+   "parents": "Mr & Mrs Farooq Ahmed",
+   "dada": "Mr & Mrs Rasheed Ahmed",
+   "nana": "Mr & Mrs Akram Bajwa",
+   "events": [
+    {
+     "name": "Groom to Be",
+     "date": "2027-01-07",
+     "time": "9:00 PM",
+     "venue": "Farooq Farmhouse, Faisalabad"
+    }
+   ]
+  }
  },
  {
   "slug": "cake",
@@ -160,6 +263,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "birthday",
   "poster": "/cards/cake/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Ayaan turns 5",
    "nameB": "",
@@ -182,28 +286,122 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Chadar",
   "occasion": "Aqiqah",
   "group": "aqiqah",
-  "poster": "/cards/chadar/img/poster.webp"
+  "poster": "/cards/chadar/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Yusuf",
+   "nameB": "",
+   "hosts": "The Chaudhry & Bajwa Families",
+   "familyA": "",
+   "familyB": "",
+   "message": "Named after Prophet Yusuf (AS), known for his beauty and patience.",
+   "parents": "Haris & Ayesha",
+   "dada": "Mr & Mrs Shahid Chaudhry",
+   "nana": "Mr & Mrs Akram Bajwa",
+   "born": {
+    "date": "30 Nov",
+    "time": "7:50 pm",
+    "weight": "3.6 kg"
+   },
+   "events": [
+    {
+     "name": "Aqiqah",
+     "date": "2026-12-06",
+     "time": "1:00 PM",
+     "venue": "Chaudhry House, Faisalabad"
+    }
+   ]
+  }
  },
  {
   "slug": "chand-tara",
   "name": "Chand Tara",
   "occasion": "Aqiqah",
   "group": "aqiqah",
-  "poster": "/cards/chand-tara/img/poster.webp"
+  "poster": "/cards/chand-tara/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Muhammad Hadi",
+   "nameB": "",
+   "hosts": "The Malik & Butt Families",
+   "familyA": "",
+   "familyB": "",
+   "message": "Al Hadi, one who guides, a quality from the names of Allah.",
+   "parents": "Usman & Hira",
+   "dada": "Mr & Mrs Javed Malik",
+   "nana": "Mr & Mrs Arif Butt",
+   "born": {
+    "date": "3 Jan",
+    "time": "11:40 pm",
+    "weight": "3.4 kg"
+   },
+   "events": [
+    {
+     "name": "Aqiqah",
+     "date": "2027-01-09",
+     "time": "1:00 PM",
+     "venue": "Malik House, Lahore"
+    }
+   ]
+  }
  },
  {
   "slug": "chandni",
   "name": "Chandni",
   "occasion": "Mehfil-e-Bismillah",
   "group": "bismillah",
-  "poster": "/cards/chandni/img/poster.webp"
+  "poster": "/cards/chandni/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Usman Abbasi",
+   "nameB": "",
+   "hosts": "The Abbasi Family",
+   "familyA": "",
+   "familyB": "",
+   "message": "Son of Mr & Mrs Tahir Abbasi",
+   "parents": "Mr & Mrs Tahir Abbasi",
+   "dada": "Mr & Mrs Zafar Abbasi",
+   "nana": "Mr & Mrs Sajid Raja",
+   "events": [
+    {
+     "name": "Mehfil-e-Bismillah",
+     "date": "2027-01-09",
+     "time": "7:00 PM",
+     "venue": "Abbasi House, Islamabad"
+    }
+   ]
+  }
  },
  {
   "slug": "chunri",
   "name": "Chunri",
   "occasion": "Bride to be",
   "group": "to-be",
-  "poster": "/cards/chunri/img/poster.webp"
+  "poster": "/cards/chunri/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Laiba Rehman",
+   "nameB": "",
+   "hosts": "The Rehman Family",
+   "familyA": "",
+   "familyB": "",
+   "message": "Daughter of Mr & Mrs Abdul Rehman",
+   "parents": "Mr & Mrs Abdul Rehman",
+   "dada": "Mr & Mrs Habib Rehman",
+   "nana": "Mr & Mrs Nasir Achakzai",
+   "events": [
+    {
+     "name": "Bride to Be",
+     "date": "2027-01-16",
+     "time": "6:00 PM",
+     "venue": "Rehman House, Karachi"
+    }
+   ]
+  }
  },
  {
   "slug": "dastak",
@@ -212,6 +410,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/dastak/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Mahnoor",
    "nameB": "Arsalan",
@@ -242,6 +441,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/dawat/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Zoya",
    "nameB": "Hamza",
@@ -266,6 +466,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/doli/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Sapna",
    "nameB": "Kishore",
@@ -307,7 +508,28 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Dulha Raja",
   "occasion": "Groom to be",
   "group": "to-be",
-  "poster": "/cards/dulha-raja/img/poster.webp"
+  "poster": "/cards/dulha-raja/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Ali Haider",
+   "nameB": "",
+   "hosts": "The Haider Family",
+   "familyA": "",
+   "familyB": "",
+   "message": "Son of Mr & Mrs Zahid Haider",
+   "parents": "Mr & Mrs Zahid Haider",
+   "dada": "Mr & Mrs Sajjad Haider",
+   "nana": "Mr & Mrs Naeem Butt",
+   "events": [
+    {
+     "name": "Groom to Be",
+     "date": "2026-12-17",
+     "time": "8:00 PM",
+     "venue": "Haider Haveli, Lahore"
+    }
+   ]
+  }
  },
  {
   "slug": "emerald-seal",
@@ -316,6 +538,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/emerald-seal/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Mahnoor",
    "nameB": "Ali",
@@ -359,6 +582,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/fanoos/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Fatima",
    "nameB": "Abdullah",
@@ -387,7 +611,28 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Gajra",
   "occasion": "Bride to be",
   "group": "to-be",
-  "poster": "/cards/gajra/img/poster.webp"
+  "poster": "/cards/gajra/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Noor Fatima",
+   "nameB": "",
+   "hosts": "The Fatima Family",
+   "familyA": "",
+   "familyB": "",
+   "message": "Daughter of Mr & Mrs Imran Ali",
+   "parents": "Mr & Mrs Imran Ali",
+   "dada": "Mr & Mrs Liaqat Ali",
+   "nana": "Mr & Mrs Saeed Khan",
+   "events": [
+    {
+     "name": "Bride to Be",
+     "date": "2027-01-03",
+     "time": "5:30 PM",
+     "venue": "Ali Manzil, Rawalpindi"
+    }
+   ]
+  }
  },
  {
   "slug": "gathbandhan",
@@ -396,6 +641,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/gathbandhan/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Simran",
    "nameB": "Raj",
@@ -432,6 +678,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/ghanti/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Kavya",
    "nameB": "Arjun",
@@ -466,14 +713,56 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Ghilaf",
   "occasion": "Mehfil-e-Bismillah",
   "group": "bismillah",
-  "poster": "/cards/ghilaf/img/poster.webp"
+  "poster": "/cards/ghilaf/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Zainab Sheikh",
+   "nameB": "",
+   "hosts": "The Sheikh Family",
+   "familyA": "",
+   "familyB": "",
+   "message": "Daughter of Mr & Mrs Naveed Sheikh",
+   "parents": "Mr & Mrs Naveed Sheikh",
+   "dada": "Mr & Mrs Hameed Sheikh",
+   "nana": "Mr & Mrs Kamran Ali",
+   "events": [
+    {
+     "name": "Mehfil-e-Bismillah",
+     "date": "2026-12-26",
+     "time": "5:00 PM",
+     "venue": "Sheikh Residence, Karachi"
+    }
+   ]
+  }
  },
  {
   "slug": "ghodi",
   "name": "Ghodi",
   "occasion": "Groom to be",
   "group": "to-be",
-  "poster": "/cards/ghodi/img/poster.webp"
+  "poster": "/cards/ghodi/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Saad Malik",
+   "nameB": "",
+   "hosts": "The Malik Family",
+   "familyA": "",
+   "familyB": "",
+   "message": "Son of Mr & Mrs Tariq Malik",
+   "parents": "Mr & Mrs Tariq Malik",
+   "dada": "Mr & Mrs Yaqoob Malik",
+   "nana": "Mr & Mrs Riaz Abbasi",
+   "events": [
+    {
+     "name": "Groom to Be",
+     "date": "2027-01-14",
+     "time": "8:00 PM",
+     "venue": "Malik Farm, Multan"
+    }
+   ]
+  }
  },
  {
   "slug": "girja",
@@ -482,6 +771,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/girja/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Grace",
    "nameB": "Samuel",
@@ -512,6 +802,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "anniversary",
   "poster": "/cards/gramophone/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Rubina",
    "nameB": "Asif",
@@ -536,6 +827,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/griha/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Riya",
    "nameB": "Karan",
@@ -572,6 +864,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "birthday",
   "poster": "/cards/gubbare/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Hania turns 7",
    "nameB": "",
@@ -596,6 +889,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "anniversary",
   "poster": "/cards/gulab/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Sadia",
    "nameB": "Kashif",
@@ -618,14 +912,61 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Gulab ki Tokri",
   "occasion": "Aqiqah",
   "group": "aqiqah",
-  "poster": "/cards/gulab-ki-tokri/img/poster.webp"
+  "poster": "/cards/gulab-ki-tokri/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Ali",
+   "nameB": "",
+   "hosts": "The Hashmi & Abbasi Families",
+   "familyA": "",
+   "familyB": "",
+   "message": "Ali means high and exalted, after Sayyiduna Ali (RA).",
+   "parents": "Kashif & Areeba",
+   "dada": "Mr & Mrs Altaf Hashmi",
+   "nana": "Mr & Mrs Riaz Abbasi",
+   "born": {
+    "date": "24 Nov",
+    "time": "9:15 pm",
+    "weight": "3.5 kg"
+   },
+   "events": [
+    {
+     "name": "Aqiqah",
+     "date": "2026-11-30",
+     "time": "1:00 PM",
+     "venue": "Hashmi Manzil, Bahawalpur"
+    }
+   ]
+  }
  },
  {
   "slug": "gulab-thaal",
   "name": "Gulab Thaal",
   "occasion": "Dua-e-Khair",
   "group": "dua",
-  "poster": "/cards/gulab-thaal/img/poster.webp"
+  "poster": "/cards/gulab-thaal/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Mahnoor Raza",
+   "nameB": "",
+   "hosts": "The Raza Family",
+   "familyA": "",
+   "familyB": "",
+   "message": "Daughter of Mr & Mrs Altaf Raza",
+   "parents": "Mr & Mrs Altaf Raza",
+   "dada": "Mr & Mrs Ghulam Raza",
+   "nana": "Mr & Mrs Riaz Abbasi",
+   "events": [
+    {
+     "name": "Dua-e-Khair",
+     "date": "2026-12-20",
+     "time": "4:30 PM",
+     "venue": "Raza Manzil, Lahore"
+    }
+   ]
+  }
  },
  {
   "slug": "gulabi-parda",
@@ -634,6 +975,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/gulabi-parda/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Ayesha",
    "nameB": "Hamza",
@@ -670,6 +1012,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/haldi/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Neha",
    "nameB": "Amit",
@@ -713,6 +1056,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "gathering",
   "poster": "/cards/iftar/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Dawat-e-Iftar",
    "nameB": "",
@@ -735,7 +1079,28 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Itr",
   "occasion": "Mehfil-e-Bismillah",
   "group": "bismillah",
-  "poster": "/cards/itr/img/poster.webp"
+  "poster": "/cards/itr/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Hania Butt",
+   "nameB": "",
+   "hosts": "The Butt Family",
+   "familyA": "",
+   "familyB": "",
+   "message": "Daughter of Mr & Mrs Pervaiz Butt",
+   "parents": "Mr & Mrs Pervaiz Butt",
+   "dada": "Mr & Mrs Rafiq Butt",
+   "nana": "Mr & Mrs Tariq Cheema",
+   "events": [
+    {
+     "name": "Mehfil-e-Bismillah",
+     "date": "2027-01-16",
+     "time": "3:30 PM",
+     "venue": "Butt House, Faisalabad"
+    }
+   ]
+  }
  },
  {
   "slug": "jasmine-veil",
@@ -756,14 +1121,61 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Jharokha Subah",
   "occasion": "Aqiqah",
   "group": "aqiqah",
-  "poster": "/cards/jharokha-subah/img/poster.webp"
+  "poster": "/cards/jharokha-subah/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Muhammad Zayd",
+   "nameB": "",
+   "hosts": "The Ansari & Khan Families",
+   "familyA": "",
+   "familyB": "",
+   "message": "Named after Sayyiduna Zayd (RA), the only companion named in the Quran.",
+   "parents": "Talha & Maham",
+   "dada": "Mr & Mrs Kamal Ansari",
+   "nana": "Mr & Mrs Saeed Khan",
+   "born": {
+    "date": "6 Dec",
+    "time": "5:55 am",
+    "weight": "3.3 kg"
+   },
+   "events": [
+    {
+     "name": "Aqiqah",
+     "date": "2026-12-12",
+     "time": "1:00 PM",
+     "venue": "Ansari House, Karachi"
+    }
+   ]
+  }
  },
  {
   "slug": "jhoomar",
   "name": "Jhoomar",
   "occasion": "Dua-e-Khair",
   "group": "dua",
-  "poster": "/cards/jhoomar/img/poster.webp"
+  "poster": "/cards/jhoomar/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Faizan Ahmed",
+   "nameB": "",
+   "hosts": "The Ahmed Family",
+   "familyA": "",
+   "familyB": "",
+   "message": "Son of Mr & Mrs Imran Ahmed",
+   "parents": "Mr & Mrs Imran Ahmed",
+   "dada": "Mr & Mrs Saleem Ahmed",
+   "nana": "Mr & Mrs Faisal Hashmi",
+   "events": [
+    {
+     "name": "Dua-e-Khair",
+     "date": "2027-01-02",
+     "time": "8:00 PM",
+     "venue": "Ahmed Villa, Karachi"
+    }
+   ]
+  }
  },
  {
   "slug": "kabootar",
@@ -772,6 +1184,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/kabootar/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Sarah",
    "nameB": "Daniel",
@@ -800,7 +1213,28 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Kaleeray",
   "occasion": "Bride to be",
   "group": "to-be",
-  "poster": "/cards/kaleeray/img/poster.webp"
+  "poster": "/cards/kaleeray/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Mahira Aslam",
+   "nameB": "",
+   "hosts": "The Aslam Family",
+   "familyA": "",
+   "familyB": "",
+   "message": "Daughter of Mr & Mrs Aslam Pervaiz",
+   "parents": "Mr & Mrs Aslam Pervaiz",
+   "dada": "Mr & Mrs Pervaiz Akhtar",
+   "nana": "Mr & Mrs Kamran Ali",
+   "events": [
+    {
+     "name": "Bride to Be",
+     "date": "2026-12-26",
+     "time": "6:30 PM",
+     "venue": "Aslam House, Lahore"
+    }
+   ]
+  }
  },
  {
   "slug": "kashi",
@@ -809,6 +1243,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/kashi/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Ayesha",
    "nameB": "Hamza",
@@ -843,7 +1278,33 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Kashti",
   "occasion": "Aqiqah",
   "group": "aqiqah",
-  "poster": "/cards/kashti/img/poster.webp"
+  "poster": "/cards/kashti/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Musa",
+   "nameB": "",
+   "hosts": "The Baloch & Jamali Families",
+   "familyA": "",
+   "familyB": "",
+   "message": "Named after Prophet Musa (AS), who spoke with Allah.",
+   "parents": "Jahanzeb & Mehwish",
+   "dada": "Mr & Mrs Karim Baloch",
+   "nana": "Mr & Mrs Hassan Jamali",
+   "born": {
+    "date": "12 Dec",
+    "time": "6:30 am",
+    "weight": "3.4 kg"
+   },
+   "events": [
+    {
+     "name": "Aqiqah",
+     "date": "2026-12-18",
+     "time": "1:00 PM",
+     "venue": "Baloch House, Gwadar"
+    }
+   ]
+  }
  },
  {
   "slug": "khat",
@@ -852,6 +1313,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "anniversary",
   "poster": "/cards/khat/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Nadia",
    "nameB": "Imran",
@@ -874,7 +1336,28 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Kulla",
   "occasion": "Groom to be",
   "group": "to-be",
-  "poster": "/cards/kulla/img/poster.webp"
+  "poster": "/cards/kulla/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Danish Khan",
+   "nameB": "",
+   "hosts": "The Khan Family",
+   "familyA": "",
+   "familyB": "",
+   "message": "Son of Mr & Mrs Gul Zaman Khan",
+   "parents": "Mr & Mrs Gul Zaman Khan",
+   "dada": "Mr & Mrs Sher Zaman Khan",
+   "nana": "Mr & Mrs Fazal Rehman",
+   "events": [
+    {
+     "name": "Groom to Be",
+     "date": "2026-12-29",
+     "time": "7:30 PM",
+     "venue": "Khan House, Peshawar"
+    }
+   ]
+  }
  },
  {
   "slug": "labbaik",
@@ -883,6 +1366,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "gathering",
   "poster": "/cards/labbaik/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Haji Abdul Rasheed",
    "nameB": "",
@@ -905,7 +1389,33 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Lori",
   "occasion": "Aqiqah",
   "group": "aqiqah",
-  "poster": "/cards/lori/img/poster.webp"
+  "poster": "/cards/lori/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Aisha",
+   "nameB": "",
+   "hosts": "The Mirza & Iqbal Families",
+   "familyA": "",
+   "familyB": "",
+   "message": "Aisha means alive and full of life, after Sayyida Aisha (RA).",
+   "parents": "Omer & Fiza",
+   "dada": "Mr & Mrs Saleem Mirza",
+   "nana": "Mr & Mrs Zafar Iqbal",
+   "born": {
+    "date": "5 Dec",
+    "time": "3:40 am",
+    "weight": "3.1 kg"
+   },
+   "events": [
+    {
+     "name": "Aqiqah",
+     "date": "2026-12-11",
+     "time": "1:30 PM",
+     "venue": "Mirza Villa, Rawalpindi"
+    }
+   ]
+  }
  },
  {
   "slug": "mehndi-raat",
@@ -914,6 +1424,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/mehndi-raat/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Hania",
    "nameB": "Saad",
@@ -944,6 +1455,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "gathering",
   "poster": "/cards/milad/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Mehfil-e-Milad",
    "nameB": "",
@@ -968,6 +1480,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/moonlight/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Inaya",
    "nameB": "Zayan",
@@ -1004,6 +1517,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/moti/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Hareem",
    "nameB": "Saad",
@@ -1028,6 +1542,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "gathering",
   "poster": "/cards/musalla/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Ammi & Abbu",
    "nameB": "",
@@ -1052,6 +1567,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/naqsh/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Ayesha",
    "nameB": "Hamza",
@@ -1088,6 +1604,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/noor/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Aiza",
    "nameB": "Usman",
@@ -1112,6 +1629,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/palace/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Mehreen",
    "nameB": "Faris",
@@ -1153,21 +1671,94 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Payal",
   "occasion": "Aqiqah",
   "group": "aqiqah",
-  "poster": "/cards/payal/img/poster.webp"
+  "poster": "/cards/payal/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Noor",
+   "nameB": "",
+   "hosts": "The Siddiqui & Hashmi Families",
+   "familyA": "",
+   "familyB": "",
+   "message": "Noor means light, as in the verse of light in the Quran.",
+   "parents": "Ali & Zoya",
+   "dada": "Mr & Mrs Imran Siddiqui",
+   "nana": "Mr & Mrs Faisal Hashmi",
+   "born": {
+    "date": "27 Nov",
+    "time": "8:00 pm",
+    "weight": "3.1 kg"
+   },
+   "events": [
+    {
+     "name": "Aqiqah",
+     "date": "2026-12-03",
+     "time": "1:00 PM",
+     "venue": "Siddiqui House, Karachi"
+    }
+   ]
+  }
  },
  {
   "slug": "pehla-kapra",
   "name": "Pehla Kapra",
   "occasion": "Aqiqah",
   "group": "aqiqah",
-  "poster": "/cards/pehla-kapra/img/poster.webp"
+  "poster": "/cards/pehla-kapra/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Maryam",
+   "nameB": "",
+   "hosts": "The Shaikh & Ali Families",
+   "familyA": "",
+   "familyB": "",
+   "message": "Named after Sayyida Maryam (AS), honoured in the Quran.",
+   "parents": "Faraz & Sana",
+   "dada": "Mr & Mrs Naveed Shaikh",
+   "nana": "Mr & Mrs Kamran Ali",
+   "born": {
+    "date": "14 Dec",
+    "time": "6:05 am",
+    "weight": "2.9 kg"
+   },
+   "events": [
+    {
+     "name": "Aqiqah",
+     "date": "2026-12-20",
+     "time": "1:00 PM",
+     "venue": "Shaikh Residence, Karachi"
+    }
+   ]
+  }
  },
  {
   "slug": "phoolon-ki-chadar",
   "name": "Phoolon ki Chadar",
   "occasion": "Bride to be",
   "group": "to-be",
-  "poster": "/cards/phoolon-ki-chadar/img/poster.webp"
+  "poster": "/cards/phoolon-ki-chadar/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Areeba Shah",
+   "nameB": "",
+   "hosts": "The Shah Family",
+   "familyA": "",
+   "familyB": "",
+   "message": "Daughter of Mr & Mrs Ghulam Shah",
+   "parents": "Mr & Mrs Ghulam Shah",
+   "dada": "Mr & Mrs Hussain Shah",
+   "nana": "Mr & Mrs Anwar Chaudhry",
+   "events": [
+    {
+     "name": "Bride to Be",
+     "date": "2026-12-18",
+     "time": "7:00 PM",
+     "venue": "Shah Residence, Karachi"
+    }
+   ]
+  }
  },
  {
   "slug": "potli",
@@ -1176,6 +1767,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/potli/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Anaya",
    "nameB": "Rayyan",
@@ -1198,7 +1790,33 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Qandeel",
   "occasion": "Aqiqah",
   "group": "aqiqah",
-  "poster": "/cards/qandeel/img/poster.webp"
+  "poster": "/cards/qandeel/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Muhammad Ibrahim",
+   "nameB": "",
+   "hosts": "The Abbasi & Raja Families",
+   "familyA": "",
+   "familyB": "",
+   "message": "Named after Prophet Ibrahim (AS), the friend of Allah.",
+   "parents": "Bilal & Mahnoor",
+   "dada": "Mr & Mrs Tahir Abbasi",
+   "nana": "Mr & Mrs Sajid Raja",
+   "born": {
+    "date": "8 Dec",
+    "time": "2:15 pm",
+    "weight": "3.3 kg"
+   },
+   "events": [
+    {
+     "name": "Aqiqah",
+     "date": "2026-12-14",
+     "time": "7:30 PM",
+     "venue": "Abbasi House, Islamabad"
+    }
+   ]
+  }
  },
  {
   "slug": "qubool",
@@ -1207,6 +1825,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/qubool/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Mahrukh",
    "nameB": "Ali",
@@ -1231,6 +1850,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "gathering",
   "poster": "/cards/quran-khwani/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Quran Khwani",
    "nameB": "",
@@ -1255,6 +1875,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/rangoli/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Meera",
    "nameB": "Ravi",
@@ -1291,6 +1912,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/rasm/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Hania",
    "nameB": "Ahmed",
@@ -1313,14 +1935,56 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Rehal",
   "occasion": "Mehfil-e-Bismillah",
   "group": "bismillah",
-  "poster": "/cards/rehal/img/poster.webp"
+  "poster": "/cards/rehal/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Ayesha Malik",
+   "nameB": "",
+   "hosts": "The Malik Family",
+   "familyA": "",
+   "familyB": "",
+   "message": "Daughter of Mr & Mrs Javed Malik",
+   "parents": "Mr & Mrs Javed Malik",
+   "dada": "Mr & Mrs Akbar Malik",
+   "nana": "Mr & Mrs Arif Butt",
+   "events": [
+    {
+     "name": "Mehfil-e-Bismillah",
+     "date": "2026-12-12",
+     "time": "4:00 PM",
+     "venue": "Malik House, Lahore"
+    }
+   ]
+  }
  },
  {
   "slug": "resham",
   "name": "Resham",
   "occasion": "Dua-e-Khair",
   "group": "dua",
-  "poster": "/cards/resham/img/poster.webp"
+  "poster": "/cards/resham/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Iqra Siddiqui",
+   "nameB": "",
+   "hosts": "The Siddiqui Family",
+   "familyA": "",
+   "familyB": "",
+   "message": "Daughter of Mr & Mrs Yousuf Siddiqui",
+   "parents": "Mr & Mrs Yousuf Siddiqui",
+   "dada": "Mr & Mrs Ismail Siddiqui",
+   "nana": "Mr & Mrs Ghulam Shah",
+   "events": [
+    {
+     "name": "Dua-e-Khair",
+     "date": "2027-01-10",
+     "time": "3:00 PM",
+     "venue": "Siddiqui House, Hyderabad"
+    }
+   ]
+  }
  },
  {
   "slug": "rose-sleeve",
@@ -1329,6 +1993,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/rose-sleeve/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Hania",
    "nameB": "Daniyal",
@@ -1370,7 +2035,33 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Saat Dane",
   "occasion": "Aqiqah",
   "group": "aqiqah",
-  "poster": "/cards/saat-dane/img/poster.webp"
+  "poster": "/cards/saat-dane/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Zainab",
+   "nameB": "",
+   "hosts": "The Khan & Rehman Families",
+   "familyA": "",
+   "familyB": "",
+   "message": "Named after Sayyida Zainab (RA), known for her patience and strength.",
+   "parents": "Waqas & Laiba",
+   "dada": "Mr & Mrs Gul Khan",
+   "nana": "Mr & Mrs Fazal Rehman",
+   "born": {
+    "date": "10 Dec",
+    "time": "4:45 am",
+    "weight": "3.0 kg"
+   },
+   "events": [
+    {
+     "name": "Aqiqah",
+     "date": "2026-12-16",
+     "time": "1:00 PM",
+     "venue": "Khan Hujra, Peshawar"
+    }
+   ]
+  }
  },
  {
   "slug": "saat-phere",
@@ -1379,6 +2070,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/saat-phere/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Kajal",
    "nameB": "Deepak",
@@ -1415,6 +2107,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/sandooq/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Sana",
    "nameB": "Omer",
@@ -1451,6 +2144,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/sapphire/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Aiza",
    "nameB": "Rayyan",
@@ -1487,6 +2181,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/shafaq/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Ayesha",
    "nameB": "Hamza",
@@ -1523,6 +2218,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/shagun/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Iqra",
    "nameB": "Faizan",
@@ -1551,7 +2247,33 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Shahad",
   "occasion": "Aqiqah",
   "group": "aqiqah",
-  "poster": "/cards/shahad/img/poster.webp"
+  "poster": "/cards/shahad/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Amna",
+   "nameB": "",
+   "hosts": "The Kakar & Achakzai Families",
+   "familyA": "",
+   "familyB": "",
+   "message": "Amna means safe and protected, after Sayyida Amina, mother of the Prophet ﷺ.",
+   "parents": "Zubair & Hina",
+   "dada": "Mr & Mrs Abdul Kakar",
+   "nana": "Mr & Mrs Nasir Achakzai",
+   "born": {
+    "date": "16 Dec",
+    "time": "1:25 pm",
+    "weight": "2.8 kg"
+   },
+   "events": [
+    {
+     "name": "Aqiqah",
+     "date": "2026-12-22",
+     "time": "1:00 PM",
+     "venue": "Kakar House, Quetta"
+    }
+   ]
+  }
  },
  {
   "slug": "shahi-khat",
@@ -1560,6 +2282,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/shahi-khat/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Ayesha",
    "nameB": "Hamza",
@@ -1596,6 +2319,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/shalimar/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Ayesha",
    "nameB": "Hamza",
@@ -1632,6 +2356,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/shama/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Esther",
    "nameB": "Joshua",
@@ -1660,7 +2385,28 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Sharbat",
   "occasion": "Dua-e-Khair",
   "group": "dua",
-  "poster": "/cards/sharbat/img/poster.webp"
+  "poster": "/cards/sharbat/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Saad Khan",
+   "nameB": "",
+   "hosts": "The Khan Family",
+   "familyA": "",
+   "familyB": "",
+   "message": "Son of Mr & Mrs Gul Khan",
+   "parents": "Mr & Mrs Gul Khan",
+   "dada": "Mr & Mrs Sher Khan",
+   "nana": "Mr & Mrs Fazal Rehman",
+   "events": [
+    {
+     "name": "Dua-e-Khair",
+     "date": "2026-12-27",
+     "time": "5:30 PM",
+     "venue": "Khan Hujra, Peshawar"
+    }
+   ]
+  }
  },
  {
   "slug": "sheesh-mahal",
@@ -1669,6 +2415,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/sheesh-mahal/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Ayesha",
    "nameB": "Hamza",
@@ -1703,7 +2450,28 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Sherwani",
   "occasion": "Groom to be",
   "group": "to-be",
-  "poster": "/cards/sherwani/img/poster.webp"
+  "poster": "/cards/sherwani/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Hassan Mirza",
+   "nameB": "",
+   "hosts": "The Mirza Family",
+   "familyA": "",
+   "familyB": "",
+   "message": "Son of Mr & Mrs Saleem Mirza",
+   "parents": "Mr & Mrs Saleem Mirza",
+   "dada": "Mr & Mrs Aslam Mirza",
+   "nana": "Mr & Mrs Zafar Iqbal",
+   "events": [
+    {
+     "name": "Groom to Be",
+     "date": "2026-12-24",
+     "time": "8:30 PM",
+     "venue": "Mirza Villa, Islamabad"
+    }
+   ]
+  }
  },
  {
   "slug": "shubh-aarambh",
@@ -1712,6 +2480,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/shubh-aarambh/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Priya",
    "nameB": "Rohit",
@@ -1748,6 +2517,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/silsila/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Mehak",
    "nameB": "Danish",
@@ -1784,6 +2554,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/sindoor/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Anjali",
    "nameB": "Vikram",
@@ -1825,7 +2596,28 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Subh",
   "occasion": "Dua-e-Khair",
   "group": "dua",
-  "poster": "/cards/subh/img/poster.webp"
+  "poster": "/cards/subh/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Bilal Chaudhry",
+   "nameB": "",
+   "hosts": "The Chaudhry Family",
+   "familyA": "",
+   "familyB": "",
+   "message": "Son of Mr & Mrs Shahid Chaudhry",
+   "parents": "Mr & Mrs Shahid Chaudhry",
+   "dada": "Mr & Mrs Anwar Chaudhry",
+   "nana": "Mr & Mrs Akram Bajwa",
+   "events": [
+    {
+     "name": "Dua-e-Khair",
+     "date": "2026-12-13",
+     "time": "11:00 AM",
+     "venue": "Chaudhry House, Rawalpindi"
+    }
+   ]
+  }
  },
  {
   "slug": "surprise",
@@ -1834,6 +2626,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "birthday",
   "poster": "/cards/surprise/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Sana turns 30",
    "nameB": "",
@@ -1858,6 +2651,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/sweet-box/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Areeba",
    "nameB": "Shahzaib",
@@ -1892,7 +2686,28 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Tasbeeh",
   "occasion": "Mehfil-e-Bismillah",
   "group": "bismillah",
-  "poster": "/cards/tasbeeh/img/poster.webp"
+  "poster": "/cards/tasbeeh/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Hamza Qureshi",
+   "nameB": "",
+   "hosts": "The Qureshi Family",
+   "familyA": "",
+   "familyB": "",
+   "message": "Son of Mr & Mrs Rashid Qureshi",
+   "parents": "Mr & Mrs Rashid Qureshi",
+   "dada": "Mr & Mrs Bashir Qureshi",
+   "nana": "Mr & Mrs Nadeem Gillani",
+   "events": [
+    {
+     "name": "Mehfil-e-Bismillah",
+     "date": "2026-12-19",
+     "time": "7:30 PM",
+     "venue": "Qureshi House, Multan"
+    }
+   ]
+  }
  },
  {
   "slug": "the-arch",
@@ -1901,6 +2716,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/the-arch/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Ayesha",
    "nameB": "Hamza",
@@ -1937,6 +2753,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/the-scroll/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Zoya",
    "nameB": "Bilal",
@@ -1973,6 +2790,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "wedding",
   "poster": "/cards/the-swing/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Rida",
    "nameB": "Ammar",
@@ -2007,7 +2825,33 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Titli",
   "occasion": "Aqiqah",
   "group": "aqiqah",
-  "poster": "/cards/titli/img/poster.webp"
+  "poster": "/cards/titli/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Hafsa",
+   "nameB": "",
+   "hosts": "The Rana & Chaudhry Families",
+   "familyA": "",
+   "familyB": "",
+   "message": "Named after Sayyida Hafsa (RA), mother of the believers.",
+   "parents": "Hamid & Aleena",
+   "dada": "Mr & Mrs Shafqat Rana",
+   "nana": "Mr & Mrs Anwar Chaudhry",
+   "born": {
+    "date": "3 Dec",
+    "time": "12:10 pm",
+    "weight": "3.0 kg"
+   },
+   "events": [
+    {
+     "name": "Aqiqah",
+     "date": "2026-12-09",
+     "time": "1:00 PM",
+     "venue": "Rana House, Lahore"
+    }
+   ]
+  }
  },
  {
   "slug": "tohfa",
@@ -2016,6 +2860,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "birthday",
   "poster": "/cards/tohfa/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Zara turns 1",
    "nameB": "",
@@ -2038,7 +2883,33 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Tohfa-e-Rehmat",
   "occasion": "Aqiqah",
   "group": "aqiqah",
-  "poster": "/cards/tohfa-e-rehmat/img/poster.webp"
+  "poster": "/cards/tohfa-e-rehmat/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Ahmed",
+   "nameB": "",
+   "hosts": "The Butt & Cheema Families",
+   "familyA": "",
+   "familyB": "",
+   "message": "Ahmed means most praiseworthy, a name of the Prophet ﷺ.",
+   "parents": "Saad & Amna",
+   "dada": "Mr & Mrs Pervaiz Butt",
+   "nana": "Mr & Mrs Tariq Cheema",
+   "born": {
+    "date": "1 Dec",
+    "time": "10:10 am",
+    "weight": "3.2 kg"
+   },
+   "events": [
+    {
+     "name": "Aqiqah",
+     "date": "2026-12-07",
+     "time": "1:00 PM",
+     "venue": "Butt House, Sialkot"
+    }
+   ]
+  }
  },
  {
   "slug": "zamzam",
@@ -2047,6 +2918,7 @@ export const CARD_ROWS: CardRow[] = [
   "group": "gathering",
   "poster": "/cards/zamzam/img/poster.webp",
   "sample": {
+   "layout": "events",
    "wording": "muslim",
    "nameA": "Mr & Mrs Shahid Mehmood",
    "nameB": "",

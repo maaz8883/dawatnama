@@ -8,9 +8,9 @@ import { getDesign as getOwnDesign, type Design } from "@/lib/designs";
  * from public/cards; /cards/_lib/dawat.js puts the customer's details into it.
  */
 export function cardDesign(row: CardRow, prices?: { price: number; originalPrice: number; hidden?: boolean }): Design | undefined {
-  const sample = row.sample;
-  if (!sample) return undefined;
-  const couple = Boolean(sample.nameB);
+  if (!row.sample) return undefined;
+  const { layout, ...sample } = row.sample;
+  const couple = layout === "events" && Boolean(sample.nameB);
   const [price, originalPrice] = prices ? [prices.price, prices.originalPrice] : GROUP_PRICES[row.group];
   return {
     slug: row.slug,
@@ -22,10 +22,10 @@ export function cardDesign(row: CardRow, prices?: { price: number; originalPrice
     originalPrice,
     summary: `${row.occasion} invitation with your own names, dates and venues.`,
     swatch: ["#f6efe6", "#7a1f2b", "#2a1a1c"],
-    maxEvents: Math.min(6, Math.max(sample.events.length, couple ? 4 : 2)),
+    maxEvents: layout === "person" ? 1 : Math.min(6, Math.max(sample.events.length, couple ? 4 : 2)),
     hidden: prices?.hidden ?? false,
-    sample: { ...sample, events: sample.events.map((e) => ({ ...e })) },
-    card: { poster: row.poster, couple, occasion: row.occasion, group: row.group, groupLabel: groupLabel(row.group) },
+    sample: { ...sample, born: sample.born && { ...sample.born }, events: sample.events.map((e) => ({ ...e })) },
+    card: { poster: row.poster, couple, occasion: row.occasion, group: row.group, groupLabel: groupLabel(row.group), layout, born: Boolean(sample.born) },
   };
 }
 
