@@ -52,7 +52,7 @@ export default function Editor({ design }: { design: Design }) {
           </p>
 
           <h2 className="panel-title">Try it with your details</h2>
-          <InviteForm data={data} onChange={setData} isBirthday={design.category === "birthday"} maxEvents={design.maxEvents} />
+          <InviteForm data={data} onChange={setData} isBirthday={design.category === "birthday"} maxEvents={design.maxEvents} card={design.card} />
 
           <div className="editor-cta">
             <div className="cta-row">

@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { getDesign } from "@/lib/designs";
+import { getDesign } from "@/lib/card-designs";
 import { dbConfigured, query } from "@/lib/db";
 import { isMissingTable } from "@/lib/guest-data";
 import { eventsFor, parseKeys, type Reply } from "@/lib/guests";

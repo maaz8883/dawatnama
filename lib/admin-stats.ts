@@ -1,6 +1,6 @@
 import "server-only";
 import { query } from "@/lib/db";
-import { getDesign } from "@/lib/designs";
+import { getDesign } from "@/lib/card-designs";
 import { isMissingPayments } from "@/lib/payments";
 
 /** Pakistan time is UTC+5 all year (no daylight saving), so a day starts at 19:00 UTC. */

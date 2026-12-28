@@ -6,7 +6,8 @@ import SaveTheDateExperience from "@/components/experience/SaveTheDateExperience
 import GulzaarExperience from "@/components/experience/GulzaarExperience";
 import { Bird, Confetti, Diya, DoorPanel, FlipCountdown, Lantern, Sparks, StarDial } from "@/components/experience/scenes";
 import { calendarLink, mapLink } from "@/lib/calendar";
-import { formatDate, type InviteData, type Theme } from "@/lib/designs";
+import CardExperience from "@/components/cards/CardExperience";
+import { cardSlugOf, formatDate, type InviteData, type Theme } from "@/lib/designs";
 import type { Reply, RsvpInput } from "@/lib/guests";
 import { coupleTitle, eventKeys } from "@/lib/invite";
 import { site } from "@/lib/site";
@@ -684,6 +685,19 @@ const ClassicExperience = forwardRef<ExperienceHandle, Props>(function ClassicEx
 
 /** Picks the card engine for the design: Gulzaar has its own garden layout, the rest share the classic one. */
 const InviteExperience = forwardRef<ExperienceHandle, Props>(function InviteExperience(props, ref) {
+  const card = cardSlugOf(props.theme);
+  if (card)
+    return (
+      <CardExperience
+        slug={card}
+        data={props.data}
+        mode={props.scroller === "window" ? "fill" : "phone"}
+        eventIds={props.eventIds}
+        guestName={props.guestName}
+        onRsvp={props.onRsvp}
+        onBlessing={props.onBlessing}
+      />
+    );
   if (props.theme === "gulzaar") return <GulzaarExperience ref={ref} {...props} />;
   if (props.theme === "qufl") return <SaveTheDateExperience ref={ref} {...props} />;
   return <ClassicExperience ref={ref} {...props} />;

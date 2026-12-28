@@ -1,6 +1,7 @@
 export type Category = "wedding" | "birthday";
 export type Tier = "Essential" | "Premium" | "Signature" | "Birthday";
-export type Theme = "mehrab" | "gulposh" | "sitara" | "saada" | "ghubbare" | "gulzaar" | "qufl";
+/** Our own designs by name; `card:<slug>` is a card from the collection (public/cards). */
+export type Theme = "mehrab" | "gulposh" | "sitara" | "saada" | "ghubbare" | "gulzaar" | "qufl" | `card:${string}`;
 export type Wording = "muslim" | "general";
 
 export type InviteEvent = {
@@ -43,7 +44,11 @@ export type Design = {
   /** Hidden by the admin: not listed and not for sale; existing cards keep working. */
   hidden?: boolean;
   sample: InviteData;
+  /** Set for a card from the collection. `couple`: it shows two names (and two families), else one. */
+  card?: { poster: string; couple: boolean; occasion: string; group: string; groupLabel: string };
 };
+
+export const cardSlugOf = (theme: Theme) => (theme.startsWith("card:") ? theme.slice(5) : null);
 
 const weddingEvents: InviteEvent[] = [
   { name: "Mehndi", date: "2027-01-14", time: "7:00 PM", venue: "Gulberg Marquee, Lahore" },

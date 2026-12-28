@@ -3,6 +3,10 @@ import { cache } from "react";
 import { dbConfigured, query } from "@/lib/db";
 import { designs as baseDesigns, type Design } from "@/lib/designs";
 import { DEFAULT_PRICING, type Pricing } from "@/lib/plans";
+import { num, parseOverride, type DesignOverride } from "@/lib/override";
+import { findCardDesign } from "@/lib/cards";
+
+export { parseOverride, type DesignOverride };
 
 /**
  * The designs as customers see them: the built-in list with the admin's changes from
@@ -11,29 +15,9 @@ import { DEFAULT_PRICING, type Pricing } from "@/lib/plans";
  * If the database or table is not there, the built-in values are used, so the site never breaks.
  */
 
-export type DesignOverride = { price?: number; originalPrice?: number; hidden?: boolean };
 
 export const designKey = (slug: string) => `design:${slug}`;
 export const PRICING_KEY = "pricing";
-
-function num(v: unknown, min: number, max: number) {
-  const n = Number(v);
-  return Number.isFinite(n) && n >= min && n <= max ? Math.round(n) : undefined;
-}
-
-export function parseOverride(raw: string | undefined): DesignOverride {
-  if (!raw) return {};
-  try {
-    const o = JSON.parse(raw) as Record<string, unknown>;
-    return {
-      price: num(o.price, 0, 10_000_000),
-      originalPrice: num(o.originalPrice, 0, 10_000_000),
-      hidden: typeof o.hidden === "boolean" ? o.hidden : undefined,
-    };
-  } catch {
-    return {};
-  }
-}
 
 export function parsePricing(raw: string | undefined): Pricing {
   if (!raw) return DEFAULT_PRICING;
@@ -74,14 +58,15 @@ export const loadCatalog = cache(async (): Promise<{ all: Design[]; pricing: Pri
   return { all: baseDesigns.map((d) => applyOverride(d, saved[d.slug] ?? {})), pricing, saved };
 });
 
-/** Designs for sale, in their usual order. */
+/** Designs for sale, in their usual order (our own designs; the card collection is listed by lib/cards). */
 export async function listDesigns() {
   return (await loadCatalog()).all.filter((d) => !d.hidden);
 }
 
-/** Any design by slug, hidden or not (existing orders still need their design). */
+/** Any design by slug, hidden or not (existing orders still need their design). Cards from the collection
+ * that take the customer's details are designs too, with their price from Admin → Designs & prices. */
 export async function findDesign(slug: string) {
-  return (await loadCatalog()).all.find((d) => d.slug === slug);
+  return (await loadCatalog()).all.find((d) => d.slug === slug) ?? (await findCardDesign(slug));
 }
 
 /** A design that is for sale right now; undefined if it does not exist or is hidden. */

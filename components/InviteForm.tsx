@@ -10,9 +10,12 @@ type Props = {
   isBirthday: boolean;
   /** Most events allowed for this design. */
   maxEvents?: number;
+  /** A card from the collection: one or two names, free function names, no wording or letter. */
+  card?: { couple: boolean };
 };
 
-export default function InviteForm({ data, onChange, isBirthday, maxEvents = isBirthday ? 1 : 4 }: Props) {
+export default function InviteForm({ data, onChange, isBirthday, maxEvents = isBirthday ? 1 : 4, card }: Props) {
+  if (card) return <CardForm data={data} onChange={onChange} maxEvents={maxEvents} couple={card.couple} />;
   const set = <K extends keyof InviteData>(k: K, v: InviteData[K]) => onChange({ ...data, [k]: v });
   const setEvent = (i: number, patch: Partial<InviteEvent>) =>
     onChange({ ...data, events: data.events.map((e, j) => (j === i ? { ...e, ...patch } : e)) });
@@ -117,6 +120,93 @@ export default function InviteForm({ data, onChange, isBirthday, maxEvents = isB
       {!isBirthday && data.events.length < maxEvents && (
         <button type="button" className="btn btn-ghost" onClick={addEvent}>
           + Add an event
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** The details a card from the collection takes. */
+function CardForm({ data, onChange, maxEvents, couple }: { data: InviteData; onChange: (next: InviteData) => void; maxEvents: number; couple: boolean }) {
+  const set = <K extends keyof InviteData>(k: K, v: InviteData[K]) => onChange({ ...data, [k]: v });
+  const setEvent = (i: number, patch: Partial<InviteEvent>) =>
+    onChange({ ...data, events: data.events.map((e, j) => (j === i ? { ...e, ...patch } : e)) });
+  return (
+    <div className="form">
+      {couple ? (
+        <>
+          <div className="row">
+            <label>
+              First name
+              <input value={data.nameA} onChange={(e) => set("nameA", e.target.value)} maxLength={30} />
+            </label>
+            <label>
+              Second name
+              <input value={data.nameB ?? ""} onChange={(e) => set("nameB", e.target.value)} maxLength={30} />
+            </label>
+          </div>
+          <div className="row">
+            <label>
+              {data.nameA.trim() || "First name"}&apos;s family
+              <input value={data.familyA ?? ""} onChange={(e) => set("familyA", e.target.value)} maxLength={60} placeholder="Mr. & Mrs. …" />
+            </label>
+            <label>
+              {(data.nameB ?? "").trim() || "Second name"}&apos;s family
+              <input value={data.familyB ?? ""} onChange={(e) => set("familyB", e.target.value)} maxLength={60} placeholder="Mr. & Mrs. …" />
+            </label>
+          </div>
+        </>
+      ) : (
+        <label>
+          Name on the card
+          <input value={data.nameA} onChange={(e) => set("nameA", e.target.value)} maxLength={30} />
+        </label>
+      )}
+      <label>
+        Invited by
+        <input value={data.hosts} onChange={(e) => set("hosts", e.target.value)} maxLength={60} />
+      </label>
+
+      <p className="panel-title small">{data.events.length > 1 ? "Functions" : "The day"}</p>
+      {data.events.map((ev, i) => (
+        <fieldset key={i} className="event-fields">
+          <div className="row">
+            <label>
+              Function
+              <input value={ev.name} onChange={(e) => setEvent(i, { name: e.target.value })} maxLength={30} list="card-functions" />
+            </label>
+            <label>
+              Date
+              <input type="date" value={ev.date} onChange={(e) => setEvent(i, { date: e.target.value })} />
+            </label>
+            <label>
+              Time
+              <input value={ev.time} onChange={(e) => setEvent(i, { time: e.target.value })} placeholder="8:00 PM" maxLength={12} />
+            </label>
+          </div>
+          <label>
+            Venue
+            <input value={ev.venue} onChange={(e) => setEvent(i, { venue: e.target.value })} placeholder="Hall name, city" maxLength={80} />
+          </label>
+          {data.events.length > 1 && (
+            <button type="button" className="link danger" onClick={() => onChange({ ...data, events: data.events.filter((_, j) => j !== i) })}>
+              Remove this function
+            </button>
+          )}
+        </fieldset>
+      ))}
+      <datalist id="card-functions">
+        {eventOptions.map((o) => (
+          <option key={o} value={o} />
+        ))}
+      </datalist>
+      {data.events.length < maxEvents && (
+        <button
+          type="button"
+          className="btn btn-ghost"
+          onClick={() => onChange({ ...data, events: [...data.events, { name: "", date: data.events.at(-1)?.date ?? "", time: "8:00 PM", venue: "" }] })}
+        >
+          + Add a function
         </button>
       )}
     </div>

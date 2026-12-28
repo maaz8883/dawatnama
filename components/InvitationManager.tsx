@@ -88,7 +88,7 @@ export default function InvitationManager({ id, design, initial, paid, published
   const payMessage = `Assalam o Alaikum ${site.name}! I'd like to pay for my invitation.\n\n*Invitation ID:* ${code}\n*Design:* ${design.name} (${design.tier}), ${formatPrice(design.price)}\n*For:* ${title}\n\nPlease send me the payment details.`;
   const keys = eventKeys(saved.events);
   const links = [
-    { label: isBirthday ? "Invitation link" : "Full wedding (all events)", url: `${origin}/i/${code}` },
+    { label: isBirthday || design.card ? (saved.events.length > 1 ? "All functions" : "Invitation link") : "Full wedding (all events)", url: `${origin}/i/${code}` },
     ...(isBirthday || saved.events.length < 2
       ? []
       : saved.events.map((e, i) => ({ label: `${e.name} only`, url: `${origin}/i/${code}?e=${keys[i]}` }))),
@@ -181,7 +181,7 @@ export default function InvitationManager({ id, design, initial, paid, published
 
           <div className="edit-block">
           <h2 className="panel-title">Edit details</h2>
-          <InviteForm data={data} onChange={setData} isBirthday={isBirthday} maxEvents={paid && plan === "one" ? 1 : design.maxEvents} />
+          <InviteForm data={data} onChange={setData} isBirthday={isBirthday} maxEvents={paid && plan === "one" ? 1 : design.maxEvents} card={design.card} />
           <div className="save-bar">
             <button className="btn btn-large" onClick={save} disabled={pending || !dirty}>
               {pending ? "Saving…" : dirty ? "Save changes" : "All changes saved"}

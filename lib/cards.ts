@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
-import { parseOverride, type DesignOverride } from "@/lib/catalog";
+import { cardDesign } from "@/lib/card-designs";
+import { parseOverride, type DesignOverride } from "@/lib/override";
 import { CARD_ROWS } from "@/lib/cards-data";
 import { type Card, cardSrc, GROUP_PRICES, groupLabel } from "@/lib/card-types";
 import { dbConfigured, query } from "@/lib/db";
@@ -38,4 +39,10 @@ export async function listCards() {
 export async function findCard(slug: string) {
   const c = (await loadCards()).all.find((x) => x.slug === slug);
   return c && !c.hidden ? c : undefined;
+}
+
+/** A card that takes the customer's details, as a design to try, buy and manage (hidden ones too, for old orders). */
+export async function findCardDesign(slug: string) {
+  const c = (await loadCards()).all.find((x) => x.slug === slug);
+  return c ? cardDesign(c, c) : undefined;
 }

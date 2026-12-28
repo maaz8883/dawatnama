@@ -7,7 +7,7 @@ import { requireAdmin } from "@/lib/admin";
 import { orderTitle } from "@/lib/admin-data";
 import { likeTerm, orderState, STATE_BADGE, when } from "@/lib/admin-format";
 import { query } from "@/lib/db";
-import { getDesign } from "@/lib/designs";
+import { getDesign } from "@/lib/card-designs";
 import { isMissingPayments } from "@/lib/payments";
 import { formatPrice } from "@/lib/site";
 

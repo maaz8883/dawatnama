@@ -21,6 +21,8 @@ function oneFunctionPrice(design: Design, pricing: Pricing) {
 
 /** Designs that allow several events offer a cheaper One Function plan. */
 export function offersOneFunction(design: Design) {
+  // Cards: only the wedding ones (an Aqiqah or a birthday has one day anyway).
+  if (design.card && !["wedding", "to-be"].includes(design.card.group)) return false;
   return design.category === "wedding" && (design.maxEvents ?? 4) > 1;
 }
 

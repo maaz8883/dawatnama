@@ -1,6 +1,6 @@
 import "server-only";
 import { query } from "@/lib/db";
-import { getDesign } from "@/lib/designs";
+import { getDesign } from "@/lib/card-designs";
 import { coupleTitle, parseInviteData } from "@/lib/invite";
 import { isMissingPayments } from "@/lib/payments";
 import { isMissingColumn, PLAN_NAMES } from "@/lib/plans";

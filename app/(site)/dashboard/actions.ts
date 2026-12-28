@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { getUser } from "@/lib/auth";
 import { execute, query } from "@/lib/db";
 import { findSaleDesign } from "@/lib/catalog";
-import { getDesign } from "@/lib/designs";
+import { getDesign } from "@/lib/card-designs";
 import { parseInviteData, sanitizeInvite } from "@/lib/invite";
 import { isMissingColumn } from "@/lib/plans";
 

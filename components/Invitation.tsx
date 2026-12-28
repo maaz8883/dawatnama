@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { formatDate, type InviteData, type Theme } from "@/lib/designs";
+import { CARD_POSTERS } from "@/lib/card-posters";
+import { cardSlugOf, formatDate, type InviteData, type Theme } from "@/lib/designs";
 
 type Props = {
   theme: Theme;
@@ -15,6 +16,14 @@ type Props = {
 export default function Invitation({ theme, data, compact = false, startOpen = false }: Props) {
   const [open, setOpen] = useState(compact || startOpen);
   const isBirthday = theme === "ghubbare";
+  const card = cardSlugOf(theme);
+  if (card)
+    return (
+      <div className={`inv inv-poster ${compact ? "inv-compact" : ""}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- local picture, no optimiser on cPanel */}
+        <img src={CARD_POSTERS[card]} alt="" loading="lazy" />
+      </div>
+    );
 
   return (
     <div className={`inv inv-${theme} ${compact ? "inv-compact" : ""} ${open ? "is-open" : ""}`}>

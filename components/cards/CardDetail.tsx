@@ -8,6 +8,7 @@ import { formatPrice, whatsappLink } from "@/lib/site";
 /** The page of one card from the collection: the card running on a phone beside its price and how to order. */
 export default function CardDetail({ card, more }: { card: Card; more: Card[] }) {
   const off = card.originalPrice > card.price ? Math.round((1 - card.price / card.originalPrice) * 100) : 0;
+  const personal = Boolean(card.sample);
   const order = whatsappLink(
     `Assalam o alaikum, I'd like to order the "${card.name}" ${card.occasion} invitation (${formatPrice(card.price)}).\n` +
       `Names:\nDate(s):\nVenue(s):`,
@@ -38,17 +39,39 @@ export default function CardDetail({ card, more }: { card: Card; more: Card[] })
               <strong>{formatPrice(card.price)}</strong> {off > 0 && <s>{formatPrice(card.originalPrice)}</s>}
               {off > 0 && <span className="dd-off">{off}% off</span>}
             </p>
-            <p className="muted">Tap the card on the phone to open it, then scroll. It is shown with sample names; yours go in when you order.</p>
+            <p className="muted">
+              Tap the card on the phone to open it, then scroll. It is shown with sample names;{" "}
+              {personal ? "try it with yours for free before you pay." : "yours go in when you order."}
+            </p>
 
-            <div className="dd-ctas">
-              <a className="pill-btn dark dd-buy" href={order} target="_blank" rel="noreferrer">
-                Order on WhatsApp <span aria-hidden>↗</span>
-              </a>
-              <a className="pill-btn ghost dd-try" href={card.src} target="_blank" rel="noreferrer">
-                Open full screen
-              </a>
-            </div>
-            <p className="dd-note">Send us your names, dates and venues. We set up the card and send you the link.</p>
+            {personal ? (
+              <>
+                <div className="dd-ctas">
+                  <Link className="pill-btn dark dd-buy" href={`/try/${card.slug}`}>
+                    Try it with your names <span aria-hidden>→</span>
+                  </Link>
+                  <Link className="pill-btn ghost dd-try" href={`/buy/${card.slug}`}>
+                    Buy · {formatPrice(card.price)}
+                  </Link>
+                </div>
+                <p className="dd-note">
+                  Free to try: type your names, dates and venues and watch the card change. Pay only when you like it.{" "}
+                  <a href={order} target="_blank" rel="noreferrer">Rather order on WhatsApp?</a>
+                </p>
+              </>
+            ) : (
+              <>
+                <div className="dd-ctas">
+                  <a className="pill-btn dark dd-buy" href={order} target="_blank" rel="noreferrer">
+                    Order on WhatsApp <span aria-hidden>↗</span>
+                  </a>
+                  <a className="pill-btn ghost dd-try" href={card.src} target="_blank" rel="noreferrer">
+                    Open full screen
+                  </a>
+                </div>
+                <p className="dd-note">Send us your names, dates and venues. We set up the card and send you the link.</p>
+              </>
+            )}
 
             <ul className="dd-badges">
               <li><b>Ready in 24 hours</b><span>Once your details and payment are in</span></li>
@@ -59,11 +82,19 @@ export default function CardDetail({ card, more }: { card: Card; more: Card[] })
             <div className="dd-acc">
               <details open>
                 <summary>How ordering works</summary>
-                <ol className="card-steps">
-                  <li>Press &ldquo;Order on WhatsApp&rdquo; and send us your names, dates and venues.</li>
-                  <li>Pay by bank transfer, Easypaisa or JazzCash.</li>
-                  <li>We put your details in this design and send you your link to share.</li>
-                </ol>
+                {personal ? (
+                  <ol className="card-steps">
+                    <li>Press &ldquo;Try it with your names&rdquo; and fill in your names, families, dates and venues.</li>
+                    <li>Pay by bank transfer, Easypaisa or JazzCash and send the receipt.</li>
+                    <li>Once we see the payment, your card goes live: one link for everyone, guest links and replies in your dashboard.</li>
+                  </ol>
+                ) : (
+                  <ol className="card-steps">
+                    <li>Press &ldquo;Order on WhatsApp&rdquo; and send us your names, dates and venues.</li>
+                    <li>Pay by bank transfer, Easypaisa or JazzCash.</li>
+                    <li>We put your details in this design and send you your link to share.</li>
+                  </ol>
+                )}
               </details>
               <details>
                 <summary>Questions</summary>

@@ -22,7 +22,7 @@ import { loadPayments, orderTitle, planLabel } from "@/lib/admin-data";
 import { orderState, STATE_BADGE, when } from "@/lib/admin-format";
 import { loadActivity, loadDashboardStats, type Activity } from "@/lib/admin-stats";
 import { query } from "@/lib/db";
-import { getDesign } from "@/lib/designs";
+import { getDesign } from "@/lib/card-designs";
 import { METHODS } from "@/lib/payments";
 import ReceiptLinks from "@/components/admin/ReceiptLinks";
 import { formatPrice } from "@/lib/site";

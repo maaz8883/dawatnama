@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import InvitationManager from "@/components/InvitationManager";
-import { getDesign } from "@/lib/designs";
+import { getDesign } from "@/lib/card-designs";
 import { parseInviteData } from "@/lib/invite";
 import { getUser } from "@/lib/auth";
 import { query } from "@/lib/db";

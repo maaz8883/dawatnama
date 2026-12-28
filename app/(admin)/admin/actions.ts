@@ -15,7 +15,7 @@ import {
   safeNext,
 } from "@/lib/admin";
 import { db, execute, query } from "@/lib/db";
-import { getDesign } from "@/lib/designs";
+import { getDesign } from "@/lib/card-designs";
 import { isMissingSettings, PAY_FIELDS } from "@/lib/payments";
 import { isMissingColumn } from "@/lib/plans";
 import { designKey, parseOverride, PRICING_KEY } from "@/lib/catalog";

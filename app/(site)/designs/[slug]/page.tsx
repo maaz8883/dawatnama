@@ -9,7 +9,7 @@ import { offersOneFunction, plansFor } from "@/lib/plans";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const design = await findSaleDesign(slug);
-  if (design) return { title: `${design.name} invitation` };
+  if (design && !design.card) return { title: `${design.name} invitation` };
   const card = await findCard(slug);
   return { title: card ? `${card.name} · ${card.occasion} invitation` : "Design not found" };
 }
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function DesignPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const design = await findSaleDesign(slug);
-  if (design) {
+  if (design && !design.card) {
     const plans = plansFor(design, await getPricing());
     const one = offersOneFunction(design) ? plans.find((p) => p.id === "one") : undefined;
     const others = (await listDesigns()).filter((d) => d.slug !== design.slug).slice(0, 4);

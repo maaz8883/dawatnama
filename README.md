@@ -64,3 +64,17 @@ each design's page in a phone. Prices and visibility: Admin → Designs & prices
   `python3 -I scripts/buildcards.py <demos> public/cards <manifest.json>`, then
   `node scripts/cards-catalog.js <manifest.json> <cfgs.json> lib` (writes `lib/cards-data.ts` and `lib/card-assets.json`).
 - Missing in the source: some tap sounds of Chooriyan, Dholki Raat, Sehra and Kangan Box (the cards work without them).
+
+### Customer details in collection cards (Hissa 2)
+
+- 57 cards share one settings layout (names, families, functions). They are full designs: free editor at `/try/<slug>`,
+  checkout at `/buy/<slug>`, dashboard, guest and per-function links, RSVP and wishes. The other cards (a different
+  layout, or the `sitara` card, whose name our own hidden design already uses) are still ordered on WhatsApp.
+- `lib/card-designs.ts` turns such a card into a `Design` with the look `card:<slug>`; `lib/catalog` and `lib/cards`
+  give it the price set in Admin → Designs & prices.
+- `components/cards/CardExperience.tsx` runs the card (sandboxed) with the customer's details after `#dw=` in its
+  address. `scripts/buildcards.py` adds `window.__dw&&__dw(CFG);` after each card's settings, and
+  `public/cards/_lib/dawat.js` puts the details in: names, families, dates, venues, the city on the cover, and the
+  main function's name in the wording. The sample couple's story, programme, wishes and relatives list are hidden.
+- A live card's RSVP and wishes come up by `postMessage` (only from the card's own frame) and are saved with the
+  same `submitRsvp` and `sendBlessing` as our own designs.

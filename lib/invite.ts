@@ -18,6 +18,20 @@ export function sanitizeInvite(raw: unknown, design: Design): InviteData {
     };
   });
   const age = Number(r.age);
+  if (design.card) {
+    // Cards from the collection: one or two names, families with a couple, and no separate letter.
+    const couple = design.card.couple;
+    return {
+      wording: "muslim",
+      nameA: str(r.nameA, 30),
+      nameB: couple ? str(r.nameB, 30) : "",
+      hosts: str(r.hosts, 60),
+      familyA: couple ? str(r.familyA, 60) : "",
+      familyB: couple ? str(r.familyB, 60) : "",
+      message: "",
+      events: events.length ? events : design.sample.events,
+    };
+  }
   return {
     wording: r.wording === "general" ? "general" : "muslim",
     nameA: str(r.nameA, 30),
@@ -41,7 +55,8 @@ export function eventKeys(events: InviteEvent[]) {
 }
 
 export function coupleTitle(data: InviteData, isBirthday: boolean) {
-  return isBirthday ? `${data.nameA || "Birthday"}'s birthday` : `${data.nameA || "?"} & ${data.nameB || "?"}`;
+  if (isBirthday) return `${data.nameA || "Birthday"}'s birthday`;
+  return data.nameB ? `${data.nameA || "?"} & ${data.nameB}` : data.nameA || "Invitation";
 }
 
 /** Invitation data from MySQL: a JSON string (LONGTEXT) or an already-parsed object (JSON column). */

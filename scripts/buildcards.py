@@ -37,10 +37,38 @@ def clean_html(b, slug, report):
     b = b.replace(b'Bulawa Studio', b'DawatBhejo').replace(b'Bulawa', b'DawatBhejo')
     b = re.sub(rb'(?i)bulawa studio', b'DAWATBHEJO', b); b = re.sub(rb'(?i)bulawa', b'DAWATBHEJO', b)
     b = b.replace(WA_OLD, WA_NEW)
+    b = add_hook(b)
     tag = b'<script src="/cards/_lib/dawat.js"></script>'
     b = b.replace(b'</head>', tag + b'</head>', 1) if b'</head>' in b else tag + b
     assert b'cloudflareinsights' not in b and not re.search(rb'(?i)bulawa', b) and WA_OLD not in b, slug
     return b
+
+HOOK = b'window.__dw&&__dw(CFG);'
+
+def cfg_end(b):
+    """Index just past the card's `const CFG={...}` object literal, or -1."""
+    i = b.find(b'const CFG=')
+    if i < 0: return -1
+    j = b.find(b'{', i); depth = 0; q = None; esc = False
+    for k in range(j, len(b)):
+        c = b[k:k + 1]
+        if q:
+            if esc: esc = False
+            elif c == b'\\': esc = True
+            elif c == q: q = None
+            continue
+        if c in (b'"', b"'", b'`'): q = c
+        elif c == b'{': depth += 1
+        elif c == b'}':
+            depth -= 1
+            if depth == 0: return k + 1
+    return -1
+
+def add_hook(b):
+    """Lets /cards/_lib/dawat.js put the customer's details into the settings before the card draws itself."""
+    e = cfg_end(b)
+    if e < 0 or HOOK in b or b[e:e + 1] != b';': return b
+    return b[:e + 1] + HOOK + b[e + 1:]
 
 def title_of(b):
     m = re.search(rb'<title>([^<]*)', b)
