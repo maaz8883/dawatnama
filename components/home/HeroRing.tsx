@@ -1,20 +1,30 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
-import Invitation from "@/components/Invitation";
-import type { Design } from "@/lib/designs";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { formatPrice } from "@/lib/site";
+
+/** One card on the ring: a design of ours or a card from the collection. */
+export type RingItem = {
+  slug: string;
+  name: string;
+  label: string;
+  price: number;
+  originalPrice: number;
+  tryHref: string;
+  tryLabel: string;
+  thumb: ReactNode;
+};
 
 /**
  * The homepage banner: a bright stage with every design standing on a slowly turning 3D ring.
  * Drag or swipe to spin it, tap a card to bring it to the front, tap the front card to open it.
  * The ring turns through a CSS variable set from requestAnimationFrame, so React does not re-render per frame.
  */
-export default function HeroRing({ designs }: { designs: Design[] }) {
+export default function HeroRing({ designs }: { designs: RingItem[] }) {
   // Enough cards to close the ring nicely, even with only a few designs.
   const cards = useMemo(() => {
-    const out: Design[] = [];
+    const out: RingItem[] = [];
     while (designs.length > 0 && out.length < 12) out.push(...designs);
     return out.slice(0, Math.max(12, designs.length));
   }, [designs]);
@@ -149,7 +159,7 @@ export default function HeroRing({ designs }: { designs: Design[] }) {
                 else bringToFront(i);
               }}
             >
-              <Invitation theme={c.theme} data={c.sample} compact />
+              {c.thumb}
             </button>
           ))}
         </div>
@@ -158,7 +168,7 @@ export default function HeroRing({ designs }: { designs: Design[] }) {
 
       <div className="container hr-caption" aria-live="polite">
         <p className="hr-meta">
-          {d.tier} · {formatPrice(d.price)}
+          {d.label} · {formatPrice(d.price)}
           {off > 0 && (
             <>
               {" "}
@@ -168,8 +178,8 @@ export default function HeroRing({ designs }: { designs: Design[] }) {
         </p>
         <p className="hr-name">{d.name}</p>
         <div className="hr-actions">
-          <Link className="pill-btn dark" href={`/try/${d.slug}`}>
-            Try it with your names
+          <Link className="pill-btn dark" href={d.tryHref}>
+            {d.tryLabel}
             <span className="pill-ico" aria-hidden>
               ↗
             </span>

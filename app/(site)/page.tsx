@@ -1,6 +1,10 @@
 import Link from "next/link";
 import DesignCard from "@/components/DesignCard";
-import HeroRing from "@/components/home/HeroRing";
+import CardTile from "@/components/cards/CardTile";
+import HeroRing, { type RingItem } from "@/components/home/HeroRing";
+import Invitation from "@/components/Invitation";
+import type { Card } from "@/lib/card-types";
+import { listCards } from "@/lib/cards";
 import Marquee from "@/components/home/Marquee";
 import LiveBuilder from "@/components/home/LiveBuilder";
 import { Bento, Compare, Icon } from "@/components/home/Sections";
@@ -40,16 +44,53 @@ function pricingPlans(designs: Design[], pricing: Pricing) {
   return ["one", "invite", "guests"].map((id) => best.get(id)).filter((p): p is Plan & { from: number } => Boolean(p));
 }
 
+/** The cards the homepage shows first: a mix of occasions, weddings leading. */
+const FEATURED = ["kashi", "sheesh-mahal", "aqeeqah", "palace", "gajra", "noor", "chandni", "the-swing", "gubbare", "gulabi-parda", "milad", "gulab"];
+
+function featured(cards: Card[]) {
+  const pick = FEATURED.map((s) => cards.find((c) => c.slug === s)).filter((c): c is Card => Boolean(c));
+  return [...pick, ...cards.filter((c) => !pick.includes(c))];
+}
+
+function ringItems(designs: Design[], cards: Card[]): RingItem[] {
+  if (designs.length > 0)
+    return designs.map((d) => ({
+      slug: d.slug,
+      name: d.name,
+      label: d.tier,
+      price: d.price,
+      originalPrice: d.originalPrice,
+      tryHref: `/try/${d.slug}`,
+      tryLabel: "Try it with your names",
+      thumb: <Invitation theme={d.theme} data={d.sample} compact />,
+    }));
+  return featured(cards)
+    .slice(0, 12)
+    .map((c) => ({
+      slug: c.slug,
+      name: c.name,
+      label: c.occasion,
+      price: c.price,
+      originalPrice: c.originalPrice,
+      tryHref: `/designs/${c.slug}`,
+      tryLabel: "Open it on a phone",
+      // eslint-disable-next-line @next/next/no-img-element -- local picture, no optimiser on cPanel
+      thumb: <img className="hr-poster" src={c.poster} alt="" />,
+    }));
+}
+
 export default async function Home() {
-  const [designs, prices] = await Promise.all([listDesigns(), getPricing()]);
+  const [designs, prices, cards] = await Promise.all([listDesigns(), getPricing(), listCards()]);
+  const showcase = featured(cards).slice(0, 8);
+  const ring = ringItems(designs, cards);
   const pricing = pricingPlans(designs, prices);
   const saveTheDates = designs.filter((d) => d.theme === "qufl");
   const weddings = designs.filter((d) => d.category === "wedding");
   return (
     <>
-      {designs.length > 0 ? <HeroRing designs={designs} /> : <ComingSoonHero />}
+      {ring.length > 0 ? <HeroRing designs={ring} /> : <ComingSoonHero />}
 
-      <Marquee names={designs.map((d) => d.name.replace(/^Save the Date: /, ""))} />
+      <Marquee names={[...designs.map((d) => d.name.replace(/^Save the Date: /, "")), ...featured(cards).slice(0, 16).map((c) => c.name)]} />
 
       <section className="section section-tint" id="designs">
         <div className="container">
@@ -59,16 +100,19 @@ export default async function Home() {
               <h2 className="display">
                 Pick a style. <em>Try it live.</em>
               </h2>
-              <p className="section-sub">Tap “Try it live” on any design to open it on a phone, exactly as your guests will.</p>
+              <p className="section-sub">Tap “Preview” on any design to open it on a phone, exactly as your guests will.</p>
             </div>
             <Link href="/designs" className="link">
-              View all designs →
+              View all {designs.length + cards.length} designs →
             </Link>
           </div>
-          {designs.length > 0 ? (
+          {designs.length + showcase.length > 0 ? (
             <div className="design-grid">
               {designs.map((d) => (
                 <DesignCard key={d.slug} design={d} />
+              ))}
+              {showcase.map((c) => (
+                <CardTile key={c.slug} card={c} />
               ))}
             </div>
           ) : (

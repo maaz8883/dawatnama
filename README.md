@@ -47,3 +47,20 @@ See `DEPLOY-CPANEL.md`. `scripts/package-cpanel.sh` (also run by GitHub Actions 
 - Pages: Dashboard (stats, payments to check, latest orders), Orders (search, filters, paging), order detail (actions, payments, events, live card preview), Payments, Customers, Payment settings, Admins & password.
 - Customers see your bank / Easypaisa / JazzCash details, which you edit in **Payment settings**, pay, and submit the transaction ID. You approve (the invitation becomes paid at once) or reject with a reason the customer sees. You can also mark an order paid yourself, undo it before it goes live, publish for the customer, or take an invitation offline.
 - **Existing databases:** run `db/migrations/003_payments.sql`, `004_settings.sql` and `005_admins.sql` once.
+
+## Ready-made card collection (`public/cards`)
+
+101 licensed card designs, each a standalone page at `/cards/<slug>/index.html`, shown on the Designs page and on
+each design's page in a phone. Prices and visibility: Admin → Designs & prices → Card collection.
+
+- **English only for now.** The source files lost some bytes of their Urdu text. `scripts/arfix.py` restores
+  Bismillah, the verses, duas and short Urdu labels (only where every surviving byte matches), and
+  `public/cards/_lib/dawat.js` hides any text that is still damaged plus the Urdu switch.
+- **Sandboxed.** `next.config.ts` serves each card with `Content-Security-Policy: sandbox …`, so card scripts
+  cannot reach the site's cookies or pages.
+- **Stored once.** Repeated pictures and songs are kept once; `app/cards/[slug]/[...path]/route.ts` redirects
+  repeats to the kept copy using `lib/card-assets.json`.
+- **Rebuild** (from the unzipped collection, kept outside the repo):
+  `python3 -I scripts/buildcards.py <demos> public/cards <manifest.json>`, then
+  `node scripts/cards-catalog.js <manifest.json> <cfgs.json> lib` (writes `lib/cards-data.ts` and `lib/card-assets.json`).
+- Missing in the source: some tap sounds of Chooriyan, Dholki Raat, Sehra and Kangan Box (the cards work without them).

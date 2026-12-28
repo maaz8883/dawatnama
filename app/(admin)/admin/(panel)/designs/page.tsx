@@ -1,7 +1,10 @@
 import { IconTag } from "@tabler/icons-react";
 import type { Metadata } from "next";
 import AdminPage, { StatStrip } from "@/components/admin/AdminPage";
+import CardPriceManager from "@/components/admin/CardPriceManager";
 import DesignPriceManager from "@/components/admin/DesignPriceManager";
+import { CARD_GROUPS, GROUP_PRICES } from "@/lib/card-types";
+import { loadCards } from "@/lib/cards";
 import { requireAdmin } from "@/lib/admin";
 import { loadCatalog } from "@/lib/catalog";
 import { query } from "@/lib/db";
@@ -51,6 +54,17 @@ export default async function AdminDesigns() {
     };
   });
 
+  const { all: cards, saved: cardSaved } = await loadCards();
+  const cardItems = cards.map((c) => ({
+    slug: c.slug, name: c.name, occasion: c.occasion, group: c.group, groupLabel: c.groupLabel, poster: c.poster,
+    price: c.price, originalPrice: c.originalPrice, hidden: c.hidden, changed: Boolean(cardSaved[c.slug]),
+  }));
+  const cardGroups = CARD_GROUPS.map((g) => {
+    const mine = cards.filter((c) => c.group === g.id);
+    const first = mine[0];
+    return { id: g.id, label: g.label, count: mine.length, price: first?.price ?? GROUP_PRICES[g.id][0], original: first && first.originalPrice > first.price ? first.originalPrice : 0 };
+  }).filter((g) => g.count > 0);
+
   const live = items.filter((i) => !i.hidden);
   const onSale = live.filter((i) => i.originalPrice > i.price).length;
   const cheapest = live.length ? Math.min(...live.map((i) => i.price)) : 0;
@@ -65,12 +79,13 @@ export default async function AdminDesigns() {
     >
       <StatStrip
         items={[
-          { label: "On the website", value: `${live.length} of ${items.length}`, sub: items.length - live.length ? `${items.length - live.length} hidden` : "All shown", icon: <IconTag size={20} />, tone: "teal" },
+          { label: "Cards on the website", value: `${cards.filter((c) => !c.hidden).length} of ${cards.length}`, sub: `Own designs: ${live.length} of ${items.length}`, icon: <IconTag size={20} />, tone: "teal" },
           { label: "With a discount", value: onSale, sub: "Crossed-out price shown", icon: <IconTag size={20} />, tone: "gold" },
           { label: "Lowest price", value: cheapest ? formatPrice(cheapest) : "—", sub: "Of the designs shown", icon: <IconTag size={20} />, tone: "green" },
           { label: "Best seller", value: best && best.paid ? best.name : "—", sub: best && best.paid ? `${best.paid} paid` : ready ? "No paid orders yet" : "Orders not loaded", icon: <IconTag size={20} />, tone: "violet" },
         ]}
       />
+      <CardPriceManager items={cardItems} groups={cardGroups} />
       <DesignPriceManager items={items} pricing={pricing} />
     </AdminPage>
   );

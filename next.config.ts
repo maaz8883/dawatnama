@@ -11,6 +11,30 @@ const nextConfig: NextConfig = {
     // The checkout sends a receipt screenshot or PDF (up to 3 MB) with the order.
     serverActions: { bodySizeLimit: "4mb" },
   },
+  // The ready-made cards in public/cards run in their own sandbox: no access to the site's cookies, logins or
+  // pages, only to their own pictures and sounds (which therefore allow any origin).
+  async headers() {
+    return [
+      {
+        source: "/cards/:path*",
+        headers: [
+          { key: "Access-Control-Allow-Origin", value: "*" },
+          { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+        ],
+      },
+      {
+        source: "/cards/:slug/index.html",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value:
+              "sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms allow-top-navigation-by-user-activation; frame-ancestors 'self'",
+          },
+          { key: "Cache-Control", value: "public, max-age=300, stale-while-revalidate=86400" },
+        ],
+      },
+    ];
+  },
   // Short addresses people type or share: they go to the right part of the homepage.
   async redirects() {
     return [

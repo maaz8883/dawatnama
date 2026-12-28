@@ -18,7 +18,9 @@ import { db, execute, query } from "@/lib/db";
 import { getDesign } from "@/lib/designs";
 import { isMissingSettings, PAY_FIELDS } from "@/lib/payments";
 import { isMissingColumn } from "@/lib/plans";
-import { designKey, PRICING_KEY } from "@/lib/catalog";
+import { designKey, parseOverride, PRICING_KEY } from "@/lib/catalog";
+import { cardKey } from "@/lib/cards";
+import { CARD_ROWS } from "@/lib/cards-data";
 
 type Result = { ok: true } | { ok: false; error: string };
 export type FormState = { error?: string; ok?: string; values?: Record<string, string> } | null;
@@ -248,6 +250,64 @@ export async function resetDesignPrice(slug: string): Promise<Result> {
   if (!design) return { ok: false, error: "That design does not exist." };
   try {
     await execute("DELETE FROM settings WHERE k = ?", [designKey(design.slug)]);
+  } catch (err) {
+    if (isMissingSettings(err)) return { ok: false, error: "The settings table is missing. Run db/migrations/004_settings.sql on the database first." };
+    throw err;
+  }
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+/* ---------- Ready-made card collection ---------- */
+
+/** Price, crossed-out price and visibility of one card from the collection. */
+export async function saveCardPrice(slug: string, input: { price: unknown; originalPrice: unknown; hidden: unknown }): Promise<Result> {
+  const admin = await getAdmin();
+  if (!admin) return denied;
+  const row = CARD_ROWS.find((r) => r.slug === String(slug));
+  if (!row) return { ok: false, error: "That card does not exist." };
+  const price = money(input.price, "price");
+  if (typeof price === "string") return { ok: false, error: price };
+  const original = money(input.originalPrice, "original price", true);
+  if (typeof original === "string") return { ok: false, error: original };
+  if (original !== 0 && original <= price) return { ok: false, error: "The original price must be higher than the price, or empty for no discount." };
+  return saveSetting(cardKey(row.slug), JSON.stringify({ price, originalPrice: original, hidden: input.hidden === true }), admin.username);
+}
+
+/** One price (and crossed-out price) for every card of an occasion. Cards keep their shown or hidden state. */
+export async function saveCardGroupPrice(group: string, input: { price: unknown; originalPrice: unknown }): Promise<Result> {
+  const admin = await getAdmin();
+  if (!admin) return denied;
+  const rows = CARD_ROWS.filter((r) => r.group === group);
+  if (!rows.length) return { ok: false, error: "That occasion does not exist." };
+  const price = money(input.price, "price");
+  if (typeof price === "string") return { ok: false, error: price };
+  const original = money(input.originalPrice, "original price", true);
+  if (typeof original === "string") return { ok: false, error: original };
+  if (original !== 0 && original <= price) return { ok: false, error: "The original price must be higher than the price, or empty for no discount." };
+  try {
+    const keys = rows.map((r) => cardKey(r.slug));
+    const old = await query<{ k: string; v: string }>(`SELECT k, v FROM settings WHERE k IN (${keys.map(() => "?").join(",")})`, keys);
+    const hidden = new Map(old.map((o) => [o.k, parseOverride(o.v).hidden === true]));
+    for (const k of keys) {
+      const res = await saveSetting(k, JSON.stringify({ price, originalPrice: original, hidden: hidden.get(k) ?? false }), admin.username);
+      if (!res.ok) return res;
+    }
+  } catch (err) {
+    if (isMissingSettings(err)) return { ok: false, error: "The settings table is missing. Run db/migrations/004_settings.sql on the database first." };
+    throw err;
+  }
+  return { ok: true };
+}
+
+/** Back to the starting price of its occasion, and shown. */
+export async function resetCardPrice(slug: string): Promise<Result> {
+  const admin = await getAdmin();
+  if (!admin) return denied;
+  const row = CARD_ROWS.find((r) => r.slug === String(slug));
+  if (!row) return { ok: false, error: "That card does not exist." };
+  try {
+    await execute("DELETE FROM settings WHERE k = ?", [cardKey(row.slug)]);
   } catch (err) {
     if (isMissingSettings(err)) return { ok: false, error: "The settings table is missing. Run db/migrations/004_settings.sql on the database first." };
     throw err;
