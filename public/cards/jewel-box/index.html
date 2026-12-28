@@ -503,7 +503,7 @@ const EV=[
  {id:"walima",img:"walima.webp",c:"#b08d47",start:"2027-02-07T20:00:00+05:00",end:"2027-02-07T23:30:00+05:00",q:"Shahrah-e-Faisal Karachi",gems:["#2f6a55","#dfe9e2","#f4eee3"],
   en:{n:"Walima",w:"Sunday, 7 February Â· 8:00 pm",p:"Pearl Marquee, Shahrah-e-Faisal, Karachi",dm:"Emerald, mint and pearls"},
   ur:{n:"ÙˆÙ„ÛŒÙ…Û",w:"Ø§ØªÙ?Ø§Ø±Ø? 7 ÙØ±Ù?Ø±Û? Â· Ø±Ø§Øª Ø¢Ù¹Ú¾ Ø¨Ø¬Û?",p:"Ù¾Ø±Ù? Ù?Ø§Ø±Ú©Û?Ø? Ø´Ø§ÛØ±Ø§ÛÙ ÙÛ?ØµÙ?Ø? Ú©Ø±Ø§Ú?Û?",dm:"Ø²Ù?Ø±Ø¯Û?Ø? Ù¾Ù?Ø¯Û?Ù?Û Ø±Ù?Ú¯ Ø§Ù?Ø± Ù?Ù?ØªÛ?"}}
-];
+];window.__dwEV&&__dwEV(EV);
 const TL={en:[["7:30 pm","Baraat arrives","Dhol and a shower of rose petals"],["8:15 pm","Milni","Garlands and hugs between families"],["9:00 pm","Dinner","Served at the hall"],["10:15 pm","Joota chupai","The sisters name their price"],["11:00 pm","Rukhsati","With all our duas"]],
  ur:[["7:30 pm","Ø¨Ø§Ø±Ø§Øª Ú©Û? Ø¢Ù?Ø¯","Ú?Ú¾Ù?Ù? Ø§Ù?Ø± Ú¯Ù?Ø§Ø¨ Ú©Û? Ù¾ØªÛ?Ø§Úº"],["8:15 pm","Ù?Ù?Ù?Û?","ÛØ§Ø± Ø§Ù?Ø± Ú¯Ù?Û? Ù?Ù?Ù?Ø§"],["9:00 pm","Ú©Ú¾Ø§Ù?Ø§","ÛØ§Ù? Ù?Û?Úº"],["10:15 pm","Ø¬Ù?ØªØ§ Ú?Ú¾Ù¾Ø§Ø¦Û?","Ø¨ÛÙ?Û?Úº Ø§Ù¾Ù?Û? Ù?Û?Ù?Øª Ø¨ØªØ§ØªÛ? ÛÛ?Úº"],["11:00 pm","Ø±Ø®ØµØªÛ?","Ø¯Ø¹Ø§Ø¤Úº Ú©Û? Ø³Ø§ØªÚ¾"]]};
 const T={
@@ -535,7 +535,7 @@ const T={
   d10:"Ø¯Ø¹Ø§Ø¦Û?Úº",dwH:"Ø¯Ø¹Ø§ <em>Ù?Ú©Ú¾Û?Úº</em>",post:"Ø¨Ú¾Û?Ø¬Û?Úº",foot:"Ù?Ø­Ø¨Øª Ú©Û? Ø³Ø§ØªÚ¾Ø? Ù?Ø±Ø²Ø§ Ø§Ù?Ø± Ø­Ø³Û?Ù? Ø®Ø§Ù?Ø¯Ø§Ù?",map:"Ø±Ø§Ø³ØªÛ",cal:"Ú©Û?Ù?Ù?Ú?Ø±",
   errName:"Ø¨Ø±Ø§ÛÙ Ú©Ø±Ù? Ø§Ù¾Ù?Ø§ Ù?Ø§Ù? Ù?Ú©Ú¾Û?ÚºÛ?",errFn:"Ú©Ù? Ø§Ø² Ú©Ù? Ø§Û?Ú© ØªÙ?Ø±Û?Ø¨ Ù?Ù?ØªØ®Ø¨ Ú©Ø±Û?ÚºÛ?",
   tyYes:(n,g,f)=>`Ø´Ú©Ø±Û?Û ${n}! ${g} Ù?ÛÙ?Ø§Ù?Ø? ${f}Û?`,tyNo:n=>`Ø´Ú©Ø±Û?Û ${n}Ø? Ø¢Ù¾ Ú©Û? Ú©Ù?Û? Ø±ÛÛ? Ú¯Û?Û?`,thanks:"Ø´Ú©Ø±Û?Û",you:"Ø¢Ù¾ Â· Ø§Ø¨Ú¾Û?",gHint:"Ú?Ú¾Ú©Ù? Ø§Ù¹Ú¾Ø§Ø¦Û?Úº",gMore:"ØªÚ¾Ù?Ú?Ø§ Ø§Ù?Ø±"}
-};
+};window.__dwT&&__dwT(T);
 let lang="en";
 const gfmt=s=>new Date(s).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
 const calUrl=e=>"https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:e.en.n+" Â· Hiba & Usman",dates:gfmt(e.start)+"/"+gfmt(e.end),location:e.en.p});
@@ -619,7 +619,7 @@ dial.addEventListener("pointerup",kend);dial.addEventListener("pointercancel",ke
 dial.addEventListener("keydown",e=>{if(["Enter"," ","ArrowRight"].includes(e.key)){e.preventDefault();unlock()}});
 
 /* ---------- RING-BOX COUNTDOWN ---------- */
-const target=new Date("2027-02-04T18:00:00+05:00").getTime();let prev={};
+const target=new Date(EV[0].start).getTime();let prev={};
 function buildCd(){prev={};document.getElementById("cd").innerHTML=[["d","days"],["h","hrs"],["m","min"],["s","sec"]].map(([k,l])=>`<div class="slot"><div class="bx"><div><b id="v${k}">--</b></div></div><small class="${lang==="ur"?"t":""}" style="${lang==="ur"?"letter-spacing:0;font-size:12px":""}">${T[lang][l]}</small></div>`).join("")}
 function cdTick(force){const s=Math.max(0,Math.floor((target-Date.now())/1000));const v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
   for(const k in v){const b=document.getElementById("v"+k);if(!b)continue;const t=k==="d"?String(v[k]):String(v[k]).padStart(2,"0");if(prev[k]!==t){b.textContent=t;if(!force&&!reduce){b.classList.remove("tick");void b.offsetWidth;b.classList.add("tick")}prev[k]=t}}}

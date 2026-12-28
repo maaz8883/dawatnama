@@ -9,7 +9,7 @@ import { getDesign as getOwnDesign, type Design } from "@/lib/designs";
  */
 export function cardDesign(row: CardRow, prices?: { price: number; originalPrice: number; hidden?: boolean }): Design | undefined {
   if (!row.sample) return undefined;
-  const { layout, ...sample } = row.sample;
+  const { layout, minEvents, maxEvents, ...sample } = row.sample;
   const couple = layout === "events" && Boolean(sample.nameB);
   const [price, originalPrice] = prices ? [prices.price, prices.originalPrice] : GROUP_PRICES[row.group];
   return {
@@ -22,10 +22,11 @@ export function cardDesign(row: CardRow, prices?: { price: number; originalPrice
     originalPrice,
     summary: `${row.occasion} invitation with your own names, dates and venues.`,
     swatch: ["#f6efe6", "#7a1f2b", "#2a1a1c"],
-    maxEvents: layout === "person" ? 1 : Math.min(6, Math.max(sample.events.length, couple ? 4 : 2)),
+    maxEvents: layout === "person" ? 1 : maxEvents ?? Math.min(6, Math.max(sample.events.length, couple ? 4 : 2)),
+    minEvents,
     hidden: prices?.hidden ?? false,
     sample: { ...sample, born: sample.born && { ...sample.born }, events: sample.events.map((e) => ({ ...e })) },
-    card: { poster: row.poster, couple, occasion: row.occasion, group: row.group, groupLabel: groupLabel(row.group), layout, born: Boolean(sample.born) },
+    card: { poster: row.poster, couple, occasion: row.occasion, group: row.group, groupLabel: groupLabel(row.group), layout, born: Boolean(sample.born), minEvents: minEvents ?? 1 },
   };
 }
 

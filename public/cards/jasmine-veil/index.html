@@ -469,7 +469,7 @@ const EV=[
  {id:"walima",img:"walima.webp",start:"2027-01-18T13:00:00+05:00",end:"2027-01-18T16:00:00+05:00",q:"F-7/2 Islamabad",sw:["#dfe6d6","#f3e3e3","#efe4cc"],
   en:{n:"Walima",w:"Monday, 18 January Â· 1:00 pm lunch",p:"Gulmohar Lawn, F-7/2, Islamabad",dm:"Pastels: sage, blush and champagne."},
   ur:{n:"ÙˆÙ„ÛŒÙ…Û",w:"Ù¾Û?Ø±Ø? 18 Ø¬Ù?Ù?Ø±Û? Â· Ø¯Ù?Ù¾ÛØ± Ø§Û?Ú© Ø¨Ø¬Û?",p:"Ú¯Ù? Ù?ÛØ± Ù?Ø§Ù?Ø? Ø§Û?Ù Ø³Û?Ù?Ù? Ù¹Ù?Ø? Ø§Ø³Ù?Ø§Ù? Ø¢Ø¨Ø§Ø¯",dm:"ÛÙ?Ú©Û? Ø±Ù?Ú¯: Ø³Û?Ø¬Ø? Ú¯Ù?Ø§Ø¨Û? Ø§Ù?Ø± Ø´Û?Ù?Ù¾Û?Ù?Û?"}}
-];
+];window.__dwEV&&__dwEV(EV);
 const TL={en:[["7:30 pm","Baraat arrives","Dhol, rose petals and the sehra"],["8:00 pm","Milni","The two families meet and embrace"],["8:45 pm","Doodh pilai","And the joota chupai begins"],["9:30 pm","Dinner","Served in the marquee"],["11:00 pm","Rukhsati","Duas as the bride leaves home"]],
  ur:[["7:30 pm","Ø¨Ø§Ø±Ø§Øª Ú©Û? Ø¢Ù?Ø¯","Ú?Ú¾Ù?Ù?Ø? Ú¯Ù?Ø§Ø¨ Ú©Û? Ù¾ØªÛ?Ø§Úº Ø§Ù?Ø± Ø³ÛØ±Ø§"],["8:00 pm","Ù?Ù?Ù?Û?","Ø¯Ù?Ù?Ù?Úº Ø®Ø§Ù?Ø¯Ø§Ù? Ù?Ù?ØªÛ? ÛÛ?Úº"],["8:45 pm","Ø¯Ù?Ø¯Ú¾ Ù¾Ù?Ø§Ø¦Û?","Ø§Ù?Ø± Ø¬Ù?ØªØ§ Ú?Ú¾Ù¾Ø§Ø¦Û? Ø´Ø±Ù?Ø¹"],["9:30 pm","Ú©Ú¾Ø§Ù?Ø§","Ù?Ø§Ø±Ú©Û? Ù?Û?Úº"],["11:00 pm","Ø±Ø®ØµØªÛ?","Ø¯Ø¹Ø§Ø¤Úº Ú©Û? Ø³Ø§ØªÚ¾ Ø±Ø®ØµØªÛ?"]]};
 const T={
@@ -505,7 +505,7 @@ const T={
   errName:"Ø¨Ø±Ø§ÛÙ Ú©Ø±Ù? Ø§Ù¾Ù?Ø§ Ù?Ø§Ù? Ù?Ú©Ú¾Û?ÚºÛ?",errFn:"Ú©Ù? Ø§Ø² Ú©Ù? Ø§Û?Ú© ØªÙ?Ø±Û?Ø¨ Ù?Ù?ØªØ®Ø¨ Ú©Ø±Û?ÚºÛ?",
   tyYes:(n,g,f)=>`Ø´Ú©Ø±Û?Û ${n}! ${g} Ù?ÛÙ?Ø§Ù?Ø? ${f}Û?`,tyNo:n=>`Ø´Ú©Ø±Û?Û ${n}Ø? Ø¢Ù¾ Ú©Û? Ú©Ù?Û? Ø±ÛÛ? Ú¯Û?Û?`,thanks:"Ø¬Ø²Ø§Ú© Ø§Ù?Ù?Û",you:"Ø¢Ù¾ Â· Ø§Ø¨Ú¾Û?",
   gHint:"Ø³ÛØ±Ø§ ÛÙ¹Ø§Ù?Û? Ú©Û? Ù?Û?Û? Ø³Ù?Ø§Ø¦Ù¾ Ú©Ø±Û?Úº",gMore:"Ø¬Ø§Ø±Û? Ø±Ú©Ú¾Û?Úº"}
-};
+};window.__dwT&&__dwT(T);
 let lang="en";
 const gfmt=s=>new Date(s).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
 const calUrl=e=>"https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:e.en.n+" Â· Zainab & Ahmed",dates:gfmt(e.start)+"/"+gfmt(e.end),location:e.en.p});
@@ -612,7 +612,7 @@ th.addEventListener("pointerdown",e=>thTap(e.clientX,e.clientY));
 th.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();const r=th.getBoundingClientRect();thTap(r.left+r.width/2,r.top+r.height/2)}});
 
 /* ---------- NIKAH NAMA COUNTDOWN ---------- */
-const target=new Date("2027-01-15T15:00:00+05:00").getTime();let prev={};
+const target=new Date(EV[0].start).getTime();let prev={};
 function buildCd(){prev={};document.getElementById("ledger").innerHTML=`<div class="hd"><span class="t">${T[lang].led}</span><small class="t">${T[lang].ledS}</small></div>`+
   [["d","days"],["h","hrs"],["m","min"],["s","sec"]].map(([k,l])=>`<div class="ln"><span class="t">${T[lang][l]}</span><i></i><b id="v${k}">--</b></div>`).join("")+`<img class="seal" src="wreath.webp" alt="">`}
 function cdTick(force){const s=Math.max(0,Math.floor((target-Date.now())/1000));const v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};

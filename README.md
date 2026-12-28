@@ -67,10 +67,16 @@ each design's page in a phone. Prices and visibility: Admin → Designs & prices
 
 ### Customer details in collection cards (Hissa 2)
 
-- 92 cards are full designs: free editor at `/try/<slug>`, checkout at `/buy/<slug>`, dashboard, guest links, RSVP
-  and wishes. 57 use the "events" layout (one or two names, families, several functions); 35 the "person" layout
-  (one name and the line under it, parents, dada, nana, birth details on a baby's card, one day). The other 9 (their
-  own layouts, and the `sitara` card, whose name our own hidden design already uses) are still ordered on WhatsApp.
+- All 101 cards are full designs: free editor at `/try/<slug>`, checkout at `/buy/<slug>`, dashboard, guest links,
+  RSVP and wishes. "events" layout: one or two names, families, several functions (59 cards, Fajr included, which
+  uses its own field names). "person" layout: one name and the line under it, parents, dada, nana, birth details on
+  a baby's card, one day (36 cards, Palna included).
+- Six cards (Chooriyan, Dholki Raat, Mehndi Bel, Sehra, Kangan Box, Gulab Jharokha) keep their words in a `T`
+  dictionary and their functions in `EV`, written into the page. The build adds `__dwEV(EV)` and `__dwT(T)` hooks and
+  points their countdown at `EV[i].start`; dawat.js maps the functions, swaps the sample's names, dates and places,
+  and lays a per-card set of lines (`SPECIAL` in dawat.js) over the dictionary. Each has one function with its own
+  section, so the editor keeps at least that many (`minEvents`).
+- The Sitara card is served as `sitara-raat`: our own hidden Sitara design keeps the slug `sitara`.
 - Person cards' RSVP was a WhatsApp button to a sample number; on customers' cards dawat.js puts a short reply form
   (name, how many, yes or no) in its place.
 - `lib/card-designs.ts` turns such a card into a `Design` with the look `card:<slug>`; `lib/catalog` and `lib/cards`

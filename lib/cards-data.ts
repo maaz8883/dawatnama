@@ -4,6 +4,7 @@ export type CardSample = {
   layout: "events" | "person";
   wording: "muslim"; nameA: string; nameB: string; hosts: string; familyA: string; familyB: string; message: string;
   parents?: string; dada?: string; nana?: string; born?: { date: string; time: string; weight: string };
+  minEvents?: number; maxEvents?: number;
   events: { name: string; date: string; time: string; venue: string }[];
 };
 /** `sample`: the card takes the customer's own names, families and functions; these are its starting values. */
@@ -226,7 +227,39 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Chooriyan",
   "occasion": "Mayun · Dholki · Mehndi",
   "group": "wedding",
-  "poster": "/cards/bangles/poster.webp"
+  "poster": "/cards/bangles/poster.webp",
+  "sample": {
+   "layout": "events",
+   "wording": "muslim",
+   "nameA": "Mahira",
+   "nameB": "Saad",
+   "hosts": "The Qureshi and Malik families",
+   "familyA": "Mr & Mrs Kamran Qureshi",
+   "familyB": "Mr & Mrs Tariq Malik",
+   "message": "",
+   "minEvents": 3,
+   "maxEvents": 3,
+   "events": [
+    {
+     "name": "Mayun",
+     "date": "2026-12-04",
+     "time": "4:00 PM",
+     "venue": "Qureshi House, DHA Phase 5, Lahore"
+    },
+    {
+     "name": "Dholki",
+     "date": "2026-12-05",
+     "time": "8:00 PM",
+     "venue": "Qureshi House, DHA Phase 5, Lahore"
+    },
+    {
+     "name": "Mehndi",
+     "date": "2026-12-06",
+     "time": "8:00 PM",
+     "venue": "Rangeen Lawn, Main Boulevard, Gulberg III, Lahore"
+    }
+   ]
+  }
  },
  {
   "slug": "bhangra",
@@ -501,7 +534,39 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Dholki Raat",
   "occasion": "Dholki",
   "group": "wedding",
-  "poster": "/cards/drum-night/poster.webp"
+  "poster": "/cards/drum-night/poster.webp",
+  "sample": {
+   "layout": "events",
+   "wording": "muslim",
+   "nameA": "Sana",
+   "nameB": "Fahad",
+   "hosts": "The Siddiqui and Baig families",
+   "familyA": "Mr & Mrs Arif Siddiqui",
+   "familyB": "Mr & Mrs Naeem Baig",
+   "message": "",
+   "minEvents": 3,
+   "maxEvents": 3,
+   "events": [
+    {
+     "name": "Mayun",
+     "date": "2026-11-24",
+     "time": "5:00 PM",
+     "venue": "Siddiqui House, North Nazimabad, Karachi"
+    },
+    {
+     "name": "Dholki",
+     "date": "2026-11-25",
+     "time": "8:00 PM",
+     "venue": "Siddiqui House, North Nazimabad, Karachi"
+    },
+    {
+     "name": "Mehndi",
+     "date": "2026-11-26",
+     "time": "8:00 PM",
+     "venue": "Rang Mahal Lawn, Gulshan-e-Iqbal, Karachi"
+    }
+   ]
+  }
  },
  {
   "slug": "dulha-raja",
@@ -573,7 +638,37 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Fajr",
   "occasion": "Baraat",
   "group": "wedding",
-  "poster": "/cards/fajr/img/poster.webp"
+  "poster": "/cards/fajr/img/poster.webp",
+  "sample": {
+   "layout": "events",
+   "wording": "muslim",
+   "nameA": "Ayesha",
+   "nameB": "Hamza",
+   "hosts": "The Siddiqui & Qureshi families",
+   "familyA": "Mr & Mrs Tariq Siddiqui",
+   "familyB": "Mr & Mrs Naveed Qureshi",
+   "message": "",
+   "events": [
+    {
+     "name": "Nikah",
+     "date": "2026-12-11",
+     "time": "4:00 PM",
+     "venue": "Badshahi Mosque, Lahore"
+    },
+    {
+     "name": "Baraat",
+     "date": "2026-12-12",
+     "time": "7:30 PM",
+     "venue": "Royal Palm, Lahore"
+    },
+    {
+     "name": "Walima",
+     "date": "2026-12-13",
+     "time": "8:00 PM",
+     "venue": "Pearl Continental, Lahore"
+    }
+   ]
+  }
  },
  {
   "slug": "fanoos",
@@ -1047,7 +1142,39 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Mehndi Bel",
   "occasion": "Mehndi",
   "group": "wedding",
-  "poster": "/brand/card-posters/henna-vine.webp"
+  "poster": "/brand/card-posters/henna-vine.webp",
+  "sample": {
+   "layout": "events",
+   "wording": "muslim",
+   "nameA": "Areeba",
+   "nameB": "Danish",
+   "hosts": "The Qureshi and Ansari families",
+   "familyA": "Mr & Mrs Imran Qureshi",
+   "familyB": "Mr & Mrs Shahid Ansari",
+   "message": "",
+   "minEvents": 2,
+   "maxEvents": 3,
+   "events": [
+    {
+     "name": "Mehndi",
+     "date": "2026-12-03",
+     "time": "7:30 PM",
+     "venue": "Sabz Bagh Lawn, Gulistan-e-Jauhar, Karachi"
+    },
+    {
+     "name": "Baraat",
+     "date": "2026-12-05",
+     "time": "7:30 PM",
+     "venue": "Mughal Mahal Banquet, Shahrah-e-Faisal, Karachi"
+    },
+    {
+     "name": "Walima",
+     "date": "2026-12-06",
+     "time": "8:00 PM",
+     "venue": "The Ivory Room, DHA Phase 6, Karachi"
+    }
+   ]
+  }
  },
  {
   "slug": "iftar",
@@ -1107,14 +1234,78 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Sehra",
   "occasion": "Nikah · Baraat · Walima",
   "group": "wedding",
-  "poster": "/cards/jasmine-veil/poster.webp"
+  "poster": "/cards/jasmine-veil/poster.webp",
+  "sample": {
+   "layout": "events",
+   "wording": "muslim",
+   "nameA": "Zainab",
+   "nameB": "Ahmed",
+   "hosts": "The Sheikh and Chaudhry families",
+   "familyA": "Mr & Mrs Imran Sheikh",
+   "familyB": "Mr & Mrs Asad Chaudhry",
+   "message": "",
+   "minEvents": 1,
+   "maxEvents": 3,
+   "events": [
+    {
+     "name": "Nikah",
+     "date": "2027-01-15",
+     "time": "3:00 PM",
+     "venue": "Faisal Masjid, Islamabad"
+    },
+    {
+     "name": "Baraat",
+     "date": "2027-01-16",
+     "time": "7:30 PM",
+     "venue": "Noor Marquee, Jinnah Avenue, Blue Area, Islamabad"
+    },
+    {
+     "name": "Walima",
+     "date": "2027-01-18",
+     "time": "1:00 PM",
+     "venue": "Gulmohar Lawn, F-7/2, Islamabad"
+    }
+   ]
+  }
  },
  {
   "slug": "jewel-box",
   "name": "Kangan Box",
   "occasion": "Nikah · Baraat · Walima",
   "group": "wedding",
-  "poster": "/cards/jewel-box/poster.webp"
+  "poster": "/cards/jewel-box/poster.webp",
+  "sample": {
+   "layout": "events",
+   "wording": "muslim",
+   "nameA": "Hiba",
+   "nameB": "Usman",
+   "hosts": "The Mirza and Hussain families",
+   "familyA": "Mr & Mrs Faisal Mirza",
+   "familyB": "Mr & Mrs Kashif Hussain",
+   "message": "",
+   "minEvents": 1,
+   "maxEvents": 3,
+   "events": [
+    {
+     "name": "Nikah",
+     "date": "2027-02-04",
+     "time": "6:00 PM",
+     "venue": "Masjid-e-Tooba, DHA Phase 2, Karachi"
+    },
+    {
+     "name": "Baraat",
+     "date": "2027-02-05",
+     "time": "7:30 PM",
+     "venue": "Emerald Hall, Block 4, Clifton, Karachi"
+    },
+    {
+     "name": "Walima",
+     "date": "2027-02-07",
+     "time": "8:00 PM",
+     "venue": "Pearl Marquee, Shahrah-e-Faisal, Karachi"
+    }
+   ]
+  }
  },
  {
   "slug": "jharokha-subah",
@@ -1664,7 +1855,33 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Palna",
   "occasion": "Aqiqah",
   "group": "aqiqah",
-  "poster": "/cards/palna/img/poster.webp"
+  "poster": "/cards/palna/img/poster.webp",
+  "sample": {
+   "layout": "person",
+   "wording": "muslim",
+   "nameA": "Muhammad Rayyan",
+   "nameB": "",
+   "hosts": "The Siddiqui & Qureshi Families",
+   "familyA": "",
+   "familyB": "",
+   "message": "",
+   "parents": "Hamza & Areeba",
+   "dada": "Mr & Mrs Tariq Siddiqui",
+   "nana": "Mr & Mrs Javed Qureshi",
+   "born": {
+    "date": "6 Dec",
+    "time": "4:20 am",
+    "weight": "3.2 kg"
+   },
+   "events": [
+    {
+     "name": "Aqiqah",
+     "date": "2026-12-12",
+     "time": "1:00 PM",
+     "venue": "Siddiqui House, DHA Phase 6"
+    }
+   ]
+  }
  },
  {
   "slug": "payal",
@@ -2028,7 +2245,39 @@ export const CARD_ROWS: CardRow[] = [
   "name": "Gulab Jharokha",
   "occasion": "Nikah · Baraat · Walima",
   "group": "wedding",
-  "poster": "/brand/card-posters/rose-window.webp"
+  "poster": "/brand/card-posters/rose-window.webp",
+  "sample": {
+   "layout": "events",
+   "wording": "muslim",
+   "nameA": "Hania",
+   "nameB": "Arsalan",
+   "hosts": "The Siddiqui and Sheikh families",
+   "familyA": "Mr & Mrs Faisal Siddiqui",
+   "familyB": "Mr & Mrs Kamran Sheikh",
+   "message": "",
+   "minEvents": 2,
+   "maxEvents": 3,
+   "events": [
+    {
+     "name": "Mehndi",
+     "date": "2027-02-11",
+     "time": "7:30 PM",
+     "venue": "Rang Mahal Lawn, Bahadurabad, Karachi"
+    },
+    {
+     "name": "Baraat",
+     "date": "2027-02-13",
+     "time": "7:30 PM",
+     "venue": "Noor Jahan Banquet, Clifton, Karachi"
+    },
+    {
+     "name": "Walima",
+     "date": "2027-02-14",
+     "time": "8:00 PM",
+     "venue": "Pearl Garden Marquee, DHA Phase 8, Karachi"
+    }
+   ]
+  }
  },
  {
   "slug": "saat-dane",
@@ -2585,11 +2834,35 @@ export const CARD_ROWS: CardRow[] = [
   }
  },
  {
-  "slug": "sitara",
+  "slug": "sitara-raat",
   "name": "Sitara",
   "occasion": "Nikah",
   "group": "wedding",
-  "poster": "/cards/sitara/img/poster.webp"
+  "poster": "/cards/sitara-raat/img/poster.webp",
+  "sample": {
+   "layout": "events",
+   "wording": "muslim",
+   "nameA": "Maryam",
+   "nameB": "Yusuf",
+   "hosts": "The Hashmi & Zaidi Families",
+   "familyA": "Mr & Mrs Tariq Hashmi",
+   "familyB": "Mr & Mrs Junaid Zaidi",
+   "message": "",
+   "events": [
+    {
+     "name": "Nikah",
+     "date": "2026-12-11",
+     "time": "2:30 PM",
+     "venue": "Masjid-e-Tooba, Karachi"
+    },
+    {
+     "name": "Walima",
+     "date": "2026-12-13",
+     "time": "8:00 PM",
+     "venue": "Marriott Hotel, Karachi"
+    }
+   ]
+  }
  },
  {
   "slug": "subh",

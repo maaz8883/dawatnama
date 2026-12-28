@@ -11,12 +11,12 @@ type Props = {
   /** Most events allowed for this design. */
   maxEvents?: number;
   /** A card from the collection: one or two names, free function names, no wording or letter. */
-  card?: { couple: boolean; layout?: "events" | "person"; born?: boolean };
+  card?: { couple: boolean; layout?: "events" | "person"; born?: boolean; minEvents?: number };
 };
 
 export default function InviteForm({ data, onChange, isBirthday, maxEvents = isBirthday ? 1 : 4, card }: Props) {
   if (card?.layout === "person") return <PersonForm data={data} onChange={onChange} born={Boolean(card.born)} />;
-  if (card) return <CardForm data={data} onChange={onChange} maxEvents={maxEvents} couple={card.couple} />;
+  if (card) return <CardForm data={data} onChange={onChange} maxEvents={maxEvents} minEvents={card.minEvents ?? 1} couple={card.couple} />;
   const set = <K extends keyof InviteData>(k: K, v: InviteData[K]) => onChange({ ...data, [k]: v });
   const setEvent = (i: number, patch: Partial<InviteEvent>) =>
     onChange({ ...data, events: data.events.map((e, j) => (j === i ? { ...e, ...patch } : e)) });
@@ -128,7 +128,7 @@ export default function InviteForm({ data, onChange, isBirthday, maxEvents = isB
 }
 
 /** The details a card from the collection takes. */
-function CardForm({ data, onChange, maxEvents, couple }: { data: InviteData; onChange: (next: InviteData) => void; maxEvents: number; couple: boolean }) {
+function CardForm({ data, onChange, maxEvents, minEvents, couple }: { data: InviteData; onChange: (next: InviteData) => void; maxEvents: number; minEvents: number; couple: boolean }) {
   const set = <K extends keyof InviteData>(k: K, v: InviteData[K]) => onChange({ ...data, [k]: v });
   const setEvent = (i: number, patch: Partial<InviteEvent>) =>
     onChange({ ...data, events: data.events.map((e, j) => (j === i ? { ...e, ...patch } : e)) });
@@ -189,7 +189,7 @@ function CardForm({ data, onChange, maxEvents, couple }: { data: InviteData; onC
             Venue
             <input value={ev.venue} onChange={(e) => setEvent(i, { venue: e.target.value })} placeholder="Hall name, city" maxLength={80} />
           </label>
-          {data.events.length > 1 && (
+          {data.events.length > minEvents && (
             <button type="button" className="link danger" onClick={() => onChange({ ...data, events: data.events.filter((_, j) => j !== i) })}>
               Remove this function
             </button>

@@ -45,7 +45,8 @@ export function sanitizeInvite(raw: unknown, design: Design): InviteData {
       familyA: couple ? str(r.familyA, 60) : "",
       familyB: couple ? str(r.familyB, 60) : "",
       message: "",
-      events: events.length ? events : design.sample.events,
+      // A card with a section for its later functions needs at least that many: the rest come from its sample.
+      events: [...(events.length ? events : []), ...design.sample.events.slice(events.length, Math.max(events.length ? 0 : design.sample.events.length, design.minEvents ?? 1))],
     };
   }
   return {

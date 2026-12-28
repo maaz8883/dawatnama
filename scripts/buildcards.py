@@ -37,7 +37,7 @@ def clean_html(b, slug, report):
     b = b.replace(b'Bulawa Studio', b'DawatBhejo').replace(b'Bulawa', b'DawatBhejo')
     b = re.sub(rb'(?i)bulawa studio', b'DAWATBHEJO', b); b = re.sub(rb'(?i)bulawa', b'DAWATBHEJO', b)
     b = b.replace(WA_OLD, WA_NEW)
-    b = add_hook(b)
+    b = add_list_hooks(add_hook(b))
     tag = b'<script src="/cards/_lib/dawat.js"></script>'
     b = b.replace(b'</head>', tag + b'</head>', 1) if b'</head>' in b else tag + b
     assert b'cloudflareinsights' not in b and not re.search(rb'(?i)bulawa', b) and WA_OLD not in b, slug
@@ -69,6 +69,43 @@ def add_hook(b):
     e = cfg_end(b)
     if e < 0 or HOOK in b or b[e:e + 1] != b';': return b
     return b[:e + 1] + HOOK + b[e + 1:]
+
+def literal_end(b, key):
+    """End of the [...] or {...} literal that follows key, or -1."""
+    i = b.find(key)
+    if i < 0: return -1
+    j = i + len(key)
+    while j < len(b) and b[j:j + 1] not in (b'[', b'{'): j += 1
+    d, q, esc = 0, None, False
+    for k in range(j, len(b)):
+        c = b[k:k + 1]
+        if q:
+            if esc: esc = False
+            elif c == b'\\': esc = True
+            elif c == q: q = None
+            continue
+        if c in (b'"', b"'", b'`'): q = c
+        elif c in (b'[', b'{'): d += 1
+        elif c in (b']', b'}'):
+            d -= 1
+            if d == 0: return k + 1
+    return -1
+
+LIST_HOOKS = [(b'const EV=', b'window.__dwEV&&__dwEV(EV);'), (b'const T=', b'window.__dwT&&__dwT(T);')]
+
+def add_list_hooks(b):
+    """Six cards keep their functions in EV and their words in T, not in CFG: dawat.js rewrites both."""
+    if b'const EV=' not in b or b'const CFG=' in b: return b
+    for key, hook in LIST_HOOKS:
+        e = literal_end(b, key)
+        if e < 0 or hook in b or b[e:e + 1] != b';': continue
+        b = b[:e + 1] + hook + b[e + 1:]
+    # The countdown counts to a date written into the script: point it at the function it counts to instead.
+    e = literal_end(b, b'const EV=')
+    starts = re.findall(rb'start:"([0-9T:+-]+)"', b[b.find(b'const EV='):e])
+    for i, iso in enumerate(starts):
+        b = b.replace(b'new Date("' + iso + b'")', b'new Date(EV[%d].start)' % i)
+    return b
 
 def title_of(b):
     m = re.search(rb'<title>([^<]*)', b)

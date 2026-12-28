@@ -47,6 +47,8 @@ export type Design = {
   swatch: [string, string, string]; // background, accent, text
   /** Most events the customer can add (default: 1 for birthdays, 4 for weddings). */
   maxEvents?: number;
+  /** Fewest functions the card can show (a collection card with a section for its third function needs three). */
+  minEvents?: number;
   /** Hidden by the admin: not listed and not for sale; existing cards keep working. */
   hidden?: boolean;
   sample: InviteData;
@@ -61,6 +63,8 @@ export type Design = {
     layout: "events" | "person";
     /** Person cards for a baby: born on, at, weighing. */
     born?: boolean;
+    /** Fewest functions this card can show. */
+    minEvents?: number;
   };
 };
 

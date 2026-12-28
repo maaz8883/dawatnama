@@ -38,7 +38,13 @@ export default function TryWizard({ design }: { design: Design }) {
           ? [
               { id: "couple", title: "The names", hint: "As you want guests to read them, in the order the card shows them." },
               { id: "family", title: "The families", hint: "The parents' names, and who is inviting." },
-              { id: "events", title: maxEvents === 1 ? "The date" : "The functions", hint: `Up to ${maxEvents} functions, each with its own date, time and venue.` },
+              { id: "events", title: maxEvents === 1 ? "The date" : "The functions", hint:
+                  (design.minEvents ?? 1) > 1
+                    ? design.minEvents === maxEvents
+                      ? `This card has a section for each of its ${maxEvents} functions. Rename them and set the date, time and venue.`
+                      : `At least ${design.minEvents} and up to ${maxEvents} functions, each with its own date, time and venue.`
+                    : `Up to ${maxEvents} functions, each with its own date, time and venue.`,
+              },
               { id: "preview", title: "Your card", hint: "Have a look. You can still change anything." },
             ]
           : [
@@ -323,7 +329,7 @@ export default function TryWizard({ design }: { design: Design }) {
                         <input value={ev.venue} onChange={(e) => setEvent(n, { venue: e.target.value })} placeholder="Hall name, city" maxLength={80} />
                       </label>
                     </div>
-                    {data.events.length > 1 && (
+                    {data.events.length > (design.minEvents ?? 1) && (
                       <button type="button" className="link danger" onClick={() => setData((d) => ({ ...d, events: d.events.filter((_, j) => j !== n) }))}>
                         Remove {ev.name}
                       </button>
