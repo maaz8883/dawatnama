@@ -76,6 +76,9 @@ each design's page in a phone. Prices and visibility: Admin → Designs & prices
   points their countdown at `EV[i].start`; dawat.js maps the functions, swaps the sample's names, dates and places,
   and lays a per-card set of lines (`SPECIAL` in dawat.js) over the dictionary. Each has one function with its own
   section, so the editor keeps at least that many (`minEvents`).
+- Design lists show small covers from `public/brand/card-thumbs/` (420 px). After regenerating the catalog, run
+  `python3 scripts/card-thumbs.py`, then the catalog script again so `lib/cards-data.ts` points at them.
+- Prices and payment settings are cached for five minutes (`lib/settings-cache.ts`); every admin save clears it.
 - The Sitara card is served as `sitara-raat`: our own hidden Sitara design keeps the slug `sitara`.
 - Person cards' RSVP was a WhatsApp button to a sample number; on customers' cards dawat.js puts a short reply form
   (name, how many, yes or no) in its place.

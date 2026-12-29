@@ -1,5 +1,6 @@
 import "server-only";
 import { query } from "@/lib/db";
+import { settingRows } from "@/lib/settings-cache";
 
 export type PayAccount = { method: "bank" | "easypaisa" | "jazzcash"; label: string; lines: [string, string][] };
 
@@ -29,10 +30,8 @@ export async function loadPaySettings(): Promise<{ values: PaySettings; ready: b
   const saved = new Map<string, string>();
   let ready = true;
   try {
-    const rows = await query<{ k: string; v: string }>(
-      `SELECT k, v FROM settings WHERE k IN (${PAY_FIELDS.map(() => "?").join(",")})`,
-      PAY_FIELDS.map((f) => f.key),
-    );
+    const keys = new Set<string>(PAY_FIELDS.map((f) => f.key));
+    const rows = (await settingRows()).filter((r) => keys.has(r.k));
     for (const r of rows) saved.set(r.k, r.v);
   } catch (err) {
     if (!isMissingSettings(err)) throw err;

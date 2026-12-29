@@ -5,6 +5,7 @@ import { designs as baseDesigns, type Design } from "@/lib/designs";
 import { DEFAULT_PRICING, type Pricing } from "@/lib/plans";
 import { num, parseOverride, type DesignOverride } from "@/lib/override";
 import { findCardDesign } from "@/lib/cards";
+import { settingRows } from "@/lib/settings-cache";
 
 export { parseOverride, type DesignOverride };
 
@@ -46,7 +47,7 @@ export const loadCatalog = cache(async (): Promise<{ all: Design[]; pricing: Pri
   let pricing = DEFAULT_PRICING;
   if (dbConfigured) {
     try {
-      const rows = await query<{ k: string; v: string }>("SELECT k, v FROM settings WHERE k = ? OR k LIKE 'design:%'", [PRICING_KEY]);
+      const rows = (await settingRows()).filter((r) => r.k === PRICING_KEY || r.k.startsWith("design:"));
       for (const r of rows) {
         if (r.k === PRICING_KEY) pricing = parsePricing(r.v);
         else saved[r.k.slice("design:".length)] = parseOverride(r.v);

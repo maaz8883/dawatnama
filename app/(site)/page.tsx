@@ -75,7 +75,7 @@ function ringItems(designs: Design[], cards: Card[]): RingItem[] {
       tryHref: `/designs/${c.slug}`,
       tryLabel: "Open it on a phone",
       // eslint-disable-next-line @next/next/no-img-element -- local picture, no optimiser on cPanel
-      thumb: <img className="hr-poster" src={c.poster} alt="" />,
+      thumb: <img className="hr-poster" src={c.thumb ?? c.poster} alt="" decoding="async" />,
     }));
 }
 

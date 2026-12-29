@@ -1,7 +1,8 @@
 "use server";
 
 import { randomUUID } from "node:crypto";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { SETTINGS_TAG } from "@/lib/settings-cache";
 import { redirect } from "next/navigation";
 import {
   adminLogin,
@@ -197,6 +198,7 @@ export async function savePaySettings(input: Record<string, unknown>): Promise<R
     if (isMissingSettings(err)) return { ok: false, error: "The settings table is missing. Run db/migrations/004_settings.sql on the database first." };
     throw err;
   }
+  updateTag(SETTINGS_TAG);
   revalidatePath("/admin/settings");
   revalidatePath("/dashboard", "layout");
   return { ok: true };
@@ -224,6 +226,7 @@ async function saveSetting(k: string, v: string, by: string): Promise<Result> {
     throw err;
   }
   // Every public page that shows a price or the design list.
+  updateTag(SETTINGS_TAG);
   revalidatePath("/", "layout");
   return { ok: true };
 }
@@ -254,6 +257,7 @@ export async function resetDesignPrice(slug: string): Promise<Result> {
     if (isMissingSettings(err)) return { ok: false, error: "The settings table is missing. Run db/migrations/004_settings.sql on the database first." };
     throw err;
   }
+  updateTag(SETTINGS_TAG);
   revalidatePath("/", "layout");
   return { ok: true };
 }
@@ -312,6 +316,7 @@ export async function resetCardPrice(slug: string): Promise<Result> {
     if (isMissingSettings(err)) return { ok: false, error: "The settings table is missing. Run db/migrations/004_settings.sql on the database first." };
     throw err;
   }
+  updateTag(SETTINGS_TAG);
   revalidatePath("/", "layout");
   return { ok: true };
 }

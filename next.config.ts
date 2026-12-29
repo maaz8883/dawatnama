@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import cardAssets from "./lib/card-assets.json";
 
 const nextConfig: NextConfig = {
   // Builds a self-contained server (.next/standalone/server.js) that cPanel's "Setup Node.js App" can run.
@@ -34,6 +35,11 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
+  },
+  // Many cards share one picture or song, stored once. A repeat is served straight from the kept copy, by the
+  // host's router, with no redirect and no server function (app/cards/[slug]/[...path] remains as a fallback).
+  async rewrites() {
+    return Object.entries(cardAssets as Record<string, string>).map(([from, to]) => ({ source: `/cards/${from}`, destination: `/cards/${to}` }));
   },
   // Short addresses people type or share: they go to the right part of the homepage.
   async redirects() {

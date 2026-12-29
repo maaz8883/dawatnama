@@ -4,7 +4,8 @@ import { cardDesign } from "@/lib/card-designs";
 import { parseOverride, type DesignOverride } from "@/lib/override";
 import { CARD_ROWS } from "@/lib/cards-data";
 import { type Card, cardSrc, GROUP_PRICES, groupLabel } from "@/lib/card-types";
-import { dbConfigured, query } from "@/lib/db";
+import { dbConfigured } from "@/lib/db";
+import { settingRows } from "@/lib/settings-cache";
 
 /**
  * The ready-made card collection (public/cards). Each card's price, crossed-out price and visibility can be
@@ -16,7 +17,7 @@ export const loadCards = cache(async (): Promise<{ all: Card[]; saved: Record<st
   const saved: Record<string, DesignOverride> = {};
   if (dbConfigured) {
     try {
-      const rows = await query<{ k: string; v: string }>("SELECT k, v FROM settings WHERE k LIKE 'card:%'");
+      const rows = (await settingRows()).filter((r) => r.k.startsWith("card:"));
       for (const r of rows) saved[r.k.slice("card:".length)] = parseOverride(r.v);
     } catch (err) {
       console.error("[cards] Using starting prices:", (err as Error)?.message ?? err);

@@ -14,7 +14,7 @@ export default function CardTile({ card }: { card: Card }) {
         <Tilt className="design-tilt">
           <Link href={`/designs/${card.slug}`} className="design-thumb-link mock-hand" aria-label={`Open ${card.name}`}>
             <span className="mock-screen">
-              <img className="mock-poster" src={card.poster} alt="" loading="lazy" decoding="async" />
+              <img className="mock-poster" src={card.thumb ?? card.poster} alt="" loading="lazy" decoding="async" />
             </span>
             <img className="mock-photo" src="/brand/photos/hand-phone.webp" alt="" loading="lazy" decoding="async" />
           </Link>

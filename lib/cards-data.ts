@@ -8,7 +8,8 @@ export type CardSample = {
   events: { name: string; date: string; time: string; venue: string }[];
 };
 /** `sample`: the card takes the customer's own names, families and functions; these are its starting values. */
-export type CardRow = { slug: string; name: string; occasion: string; group: CardGroup; poster: string; sample?: CardSample };
+/** `thumb`: a small copy of the poster for lists (scripts/card-thumbs.py). */
+export type CardRow = { slug: string; name: string; occasion: string; group: CardGroup; poster: string; thumb?: string; sample?: CardSample };
 export const CARD_ROWS: CardRow[] = [
  {
   "slug": "aaina",
@@ -16,6 +17,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Bride to be",
   "group": "to-be",
   "poster": "/cards/aaina/img/poster.webp",
+  "thumb": "/brand/card-thumbs/aaina.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -44,6 +46,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Shaadi",
   "group": "wedding",
   "poster": "/cards/aarti/img/poster.webp",
+  "thumb": "/brand/card-thumbs/aarti.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -81,6 +84,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Ameen",
   "group": "gathering",
   "poster": "/cards/ameen/img/poster.webp",
+  "thumb": "/brand/card-thumbs/ameen.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -106,6 +110,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Mangni",
   "group": "wedding",
   "poster": "/cards/angoothi/img/poster.webp",
+  "thumb": "/brand/card-thumbs/angoothi.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -137,6 +142,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Aqeeqah",
   "group": "aqiqah",
   "poster": "/cards/aqeeqah/img/poster.webp",
+  "thumb": "/brand/card-thumbs/aqeeqah.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -162,6 +168,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Aqiqah",
   "group": "aqiqah",
   "poster": "/cards/badal/img/poster.webp",
+  "thumb": "/brand/card-thumbs/badal.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -195,6 +202,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Aqiqah",
   "group": "aqiqah",
   "poster": "/cards/bagh/img/poster.webp",
+  "thumb": "/brand/card-thumbs/bagh.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -228,6 +236,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Mayun · Dholki · Mehndi",
   "group": "wedding",
   "poster": "/cards/bangles/poster.webp",
+  "thumb": "/brand/card-thumbs/bangles.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -267,6 +276,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Groom to be",
   "group": "to-be",
   "poster": "/cards/bhangra/img/poster.webp",
+  "thumb": "/brand/card-thumbs/bhangra.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -295,6 +305,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Birthday Party",
   "group": "birthday",
   "poster": "/cards/cake/img/poster.webp",
+  "thumb": "/brand/card-thumbs/cake.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -320,6 +331,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Aqiqah",
   "group": "aqiqah",
   "poster": "/cards/chadar/img/poster.webp",
+  "thumb": "/brand/card-thumbs/chadar.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -353,6 +365,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Aqiqah",
   "group": "aqiqah",
   "poster": "/cards/chand-tara/img/poster.webp",
+  "thumb": "/brand/card-thumbs/chand-tara.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -386,6 +399,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Mehfil-e-Bismillah",
   "group": "bismillah",
   "poster": "/cards/chandni/img/poster.webp",
+  "thumb": "/brand/card-thumbs/chandni.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -414,6 +428,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Bride to be",
   "group": "to-be",
   "poster": "/cards/chunri/img/poster.webp",
+  "thumb": "/brand/card-thumbs/chunri.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -442,6 +457,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Baraat",
   "group": "wedding",
   "poster": "/cards/dastak/img/poster.webp",
+  "thumb": "/brand/card-thumbs/dastak.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -473,6 +489,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Walima",
   "group": "wedding",
   "poster": "/cards/dawat/img/poster.webp",
+  "thumb": "/brand/card-thumbs/dawat.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -498,6 +515,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Shaadi",
   "group": "wedding",
   "poster": "/cards/doli/img/poster.webp",
+  "thumb": "/brand/card-thumbs/doli.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -535,6 +553,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Dholki",
   "group": "wedding",
   "poster": "/cards/drum-night/poster.webp",
+  "thumb": "/brand/card-thumbs/drum-night.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -574,6 +593,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Groom to be",
   "group": "to-be",
   "poster": "/cards/dulha-raja/img/poster.webp",
+  "thumb": "/brand/card-thumbs/dulha-raja.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -602,6 +622,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah",
   "group": "wedding",
   "poster": "/cards/emerald-seal/img/poster.webp",
+  "thumb": "/brand/card-thumbs/emerald-seal.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -639,6 +660,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Baraat",
   "group": "wedding",
   "poster": "/cards/fajr/img/poster.webp",
+  "thumb": "/brand/card-thumbs/fajr.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -676,6 +698,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah",
   "group": "wedding",
   "poster": "/cards/fanoos/img/poster.webp",
+  "thumb": "/brand/card-thumbs/fanoos.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -707,6 +730,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Bride to be",
   "group": "to-be",
   "poster": "/cards/gajra/img/poster.webp",
+  "thumb": "/brand/card-thumbs/gajra.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -735,6 +759,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Shaadi",
   "group": "wedding",
   "poster": "/cards/gathbandhan/img/poster.webp",
+  "thumb": "/brand/card-thumbs/gathbandhan.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -772,6 +797,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Shaadi",
   "group": "wedding",
   "poster": "/cards/ghanti/img/poster.webp",
+  "thumb": "/brand/card-thumbs/ghanti.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -809,6 +835,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Mehfil-e-Bismillah",
   "group": "bismillah",
   "poster": "/cards/ghilaf/img/poster.webp",
+  "thumb": "/brand/card-thumbs/ghilaf.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -837,6 +864,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Groom to be",
   "group": "to-be",
   "poster": "/cards/ghodi/img/poster.webp",
+  "thumb": "/brand/card-thumbs/ghodi.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -865,6 +893,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Holy Matrimony",
   "group": "wedding",
   "poster": "/cards/girja/img/poster.webp",
+  "thumb": "/brand/card-thumbs/girja.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -896,6 +925,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Anniversary",
   "group": "anniversary",
   "poster": "/cards/gramophone/img/poster.webp",
+  "thumb": "/brand/card-thumbs/gramophone.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -921,6 +951,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Shaadi",
   "group": "wedding",
   "poster": "/cards/griha/img/poster.webp",
+  "thumb": "/brand/card-thumbs/griha.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -958,6 +989,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Birthday Party",
   "group": "birthday",
   "poster": "/cards/gubbare/img/poster.webp",
+  "thumb": "/brand/card-thumbs/gubbare.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -983,6 +1015,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Anniversary",
   "group": "anniversary",
   "poster": "/cards/gulab/img/poster.webp",
+  "thumb": "/brand/card-thumbs/gulab.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -1008,6 +1041,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Aqiqah",
   "group": "aqiqah",
   "poster": "/cards/gulab-ki-tokri/img/poster.webp",
+  "thumb": "/brand/card-thumbs/gulab-ki-tokri.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -1041,6 +1075,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Dua-e-Khair",
   "group": "dua",
   "poster": "/cards/gulab-thaal/img/poster.webp",
+  "thumb": "/brand/card-thumbs/gulab-thaal.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -1069,6 +1104,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah",
   "group": "wedding",
   "poster": "/cards/gulabi-parda/img/poster.webp",
+  "thumb": "/brand/card-thumbs/gulabi-parda.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -1106,6 +1142,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Shaadi",
   "group": "wedding",
   "poster": "/cards/haldi/img/poster.webp",
+  "thumb": "/brand/card-thumbs/haldi.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -1143,6 +1180,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Mehndi",
   "group": "wedding",
   "poster": "/brand/card-posters/henna-vine.webp",
+  "thumb": "/brand/card-thumbs/henna-vine.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -1182,6 +1220,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Dawat-e-Iftar",
   "group": "gathering",
   "poster": "/cards/iftar/img/poster.webp",
+  "thumb": "/brand/card-thumbs/iftar.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -1207,6 +1246,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Mehfil-e-Bismillah",
   "group": "bismillah",
   "poster": "/cards/itr/img/poster.webp",
+  "thumb": "/brand/card-thumbs/itr.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -1235,6 +1275,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah · Baraat · Walima",
   "group": "wedding",
   "poster": "/cards/jasmine-veil/poster.webp",
+  "thumb": "/brand/card-thumbs/jasmine-veil.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -1274,6 +1315,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah · Baraat · Walima",
   "group": "wedding",
   "poster": "/cards/jewel-box/poster.webp",
+  "thumb": "/brand/card-thumbs/jewel-box.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -1313,6 +1355,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Aqiqah",
   "group": "aqiqah",
   "poster": "/cards/jharokha-subah/img/poster.webp",
+  "thumb": "/brand/card-thumbs/jharokha-subah.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -1346,6 +1389,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Dua-e-Khair",
   "group": "dua",
   "poster": "/cards/jhoomar/img/poster.webp",
+  "thumb": "/brand/card-thumbs/jhoomar.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -1374,6 +1418,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Holy Matrimony",
   "group": "wedding",
   "poster": "/cards/kabootar/img/poster.webp",
+  "thumb": "/brand/card-thumbs/kabootar.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -1405,6 +1450,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Bride to be",
   "group": "to-be",
   "poster": "/cards/kaleeray/img/poster.webp",
+  "thumb": "/brand/card-thumbs/kaleeray.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -1433,6 +1479,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah",
   "group": "wedding",
   "poster": "/cards/kashi/img/poster.webp",
+  "thumb": "/brand/card-thumbs/kashi.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -1470,6 +1517,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Aqiqah",
   "group": "aqiqah",
   "poster": "/cards/kashti/img/poster.webp",
+  "thumb": "/brand/card-thumbs/kashti.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -1503,6 +1551,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Anniversary",
   "group": "anniversary",
   "poster": "/cards/khat/img/poster.webp",
+  "thumb": "/brand/card-thumbs/khat.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -1528,6 +1577,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Groom to be",
   "group": "to-be",
   "poster": "/cards/kulla/img/poster.webp",
+  "thumb": "/brand/card-thumbs/kulla.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -1556,6 +1606,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Hajj Mubarak",
   "group": "gathering",
   "poster": "/cards/labbaik/img/poster.webp",
+  "thumb": "/brand/card-thumbs/labbaik.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -1581,6 +1632,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Aqiqah",
   "group": "aqiqah",
   "poster": "/cards/lori/img/poster.webp",
+  "thumb": "/brand/card-thumbs/lori.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -1614,6 +1666,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Mehndi",
   "group": "wedding",
   "poster": "/cards/mehndi-raat/img/poster.webp",
+  "thumb": "/brand/card-thumbs/mehndi-raat.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -1645,6 +1698,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Mehfil-e-Milad",
   "group": "gathering",
   "poster": "/cards/milad/img/poster.webp",
+  "thumb": "/brand/card-thumbs/milad.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -1670,6 +1724,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah",
   "group": "wedding",
   "poster": "/cards/moonlight/img/poster.webp",
+  "thumb": "/brand/card-thumbs/moonlight.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -1707,6 +1762,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Walima",
   "group": "wedding",
   "poster": "/cards/moti/img/poster.webp",
+  "thumb": "/brand/card-thumbs/moti.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -1732,6 +1788,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Dua gathering",
   "group": "gathering",
   "poster": "/cards/musalla/img/poster.webp",
+  "thumb": "/brand/card-thumbs/musalla.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -1757,6 +1814,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah",
   "group": "wedding",
   "poster": "/cards/naqsh/img/poster.webp",
+  "thumb": "/brand/card-thumbs/naqsh.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -1794,6 +1852,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah",
   "group": "wedding",
   "poster": "/cards/noor/img/poster.webp",
+  "thumb": "/brand/card-thumbs/noor.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -1819,6 +1878,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah",
   "group": "wedding",
   "poster": "/cards/palace/img/poster.webp",
+  "thumb": "/brand/card-thumbs/palace.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -1856,6 +1916,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Aqiqah",
   "group": "aqiqah",
   "poster": "/cards/palna/img/poster.webp",
+  "thumb": "/brand/card-thumbs/palna.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -1889,6 +1950,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Aqiqah",
   "group": "aqiqah",
   "poster": "/cards/payal/img/poster.webp",
+  "thumb": "/brand/card-thumbs/payal.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -1922,6 +1984,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Aqiqah",
   "group": "aqiqah",
   "poster": "/cards/pehla-kapra/img/poster.webp",
+  "thumb": "/brand/card-thumbs/pehla-kapra.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -1955,6 +2018,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Bride to be",
   "group": "to-be",
   "poster": "/cards/phoolon-ki-chadar/img/poster.webp",
+  "thumb": "/brand/card-thumbs/phoolon-ki-chadar.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -1983,6 +2047,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Mehndi",
   "group": "wedding",
   "poster": "/cards/potli/img/poster.webp",
+  "thumb": "/brand/card-thumbs/potli.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2008,6 +2073,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Aqiqah",
   "group": "aqiqah",
   "poster": "/cards/qandeel/img/poster.webp",
+  "thumb": "/brand/card-thumbs/qandeel.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -2041,6 +2107,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah",
   "group": "wedding",
   "poster": "/cards/qubool/img/poster.webp",
+  "thumb": "/brand/card-thumbs/qubool.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2066,6 +2133,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Quran Khwani",
   "group": "gathering",
   "poster": "/cards/quran-khwani/img/poster.webp",
+  "thumb": "/brand/card-thumbs/quran-khwani.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2091,6 +2159,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Shaadi",
   "group": "wedding",
   "poster": "/cards/rangoli/img/poster.webp",
+  "thumb": "/brand/card-thumbs/rangoli.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2128,6 +2197,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Mangni",
   "group": "wedding",
   "poster": "/cards/rasm/img/poster.webp",
+  "thumb": "/brand/card-thumbs/rasm.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2153,6 +2223,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Mehfil-e-Bismillah",
   "group": "bismillah",
   "poster": "/cards/rehal/img/poster.webp",
+  "thumb": "/brand/card-thumbs/rehal.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -2181,6 +2252,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Dua-e-Khair",
   "group": "dua",
   "poster": "/cards/resham/img/poster.webp",
+  "thumb": "/brand/card-thumbs/resham.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -2209,6 +2281,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah",
   "group": "wedding",
   "poster": "/cards/rose-sleeve/img/poster.webp",
+  "thumb": "/brand/card-thumbs/rose-sleeve.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2246,6 +2319,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah · Baraat · Walima",
   "group": "wedding",
   "poster": "/brand/card-posters/rose-window.webp",
+  "thumb": "/brand/card-thumbs/rose-window.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2285,6 +2359,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Aqiqah",
   "group": "aqiqah",
   "poster": "/cards/saat-dane/img/poster.webp",
+  "thumb": "/brand/card-thumbs/saat-dane.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -2318,6 +2393,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Shaadi",
   "group": "wedding",
   "poster": "/cards/saat-phere/img/poster.webp",
+  "thumb": "/brand/card-thumbs/saat-phere.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2355,6 +2431,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Baraat",
   "group": "wedding",
   "poster": "/cards/sandooq/img/poster.webp",
+  "thumb": "/brand/card-thumbs/sandooq.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2392,6 +2469,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah",
   "group": "wedding",
   "poster": "/cards/sapphire/img/poster.webp",
+  "thumb": "/brand/card-thumbs/sapphire.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2429,6 +2507,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah",
   "group": "wedding",
   "poster": "/cards/shafaq/img/poster.webp",
+  "thumb": "/brand/card-thumbs/shafaq.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2466,6 +2545,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Baraat",
   "group": "wedding",
   "poster": "/cards/shagun/img/poster.webp",
+  "thumb": "/brand/card-thumbs/shagun.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2497,6 +2577,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Aqiqah",
   "group": "aqiqah",
   "poster": "/cards/shahad/img/poster.webp",
+  "thumb": "/brand/card-thumbs/shahad.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -2530,6 +2611,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah",
   "group": "wedding",
   "poster": "/cards/shahi-khat/img/poster.webp",
+  "thumb": "/brand/card-thumbs/shahi-khat.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2567,6 +2649,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah",
   "group": "wedding",
   "poster": "/cards/shalimar/img/poster.webp",
+  "thumb": "/brand/card-thumbs/shalimar.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2604,6 +2687,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Holy Matrimony",
   "group": "wedding",
   "poster": "/cards/shama/img/poster.webp",
+  "thumb": "/brand/card-thumbs/shama.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2635,6 +2719,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Dua-e-Khair",
   "group": "dua",
   "poster": "/cards/sharbat/img/poster.webp",
+  "thumb": "/brand/card-thumbs/sharbat.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -2663,6 +2748,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah",
   "group": "wedding",
   "poster": "/cards/sheesh-mahal/img/poster.webp",
+  "thumb": "/brand/card-thumbs/sheesh-mahal.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2700,6 +2786,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Groom to be",
   "group": "to-be",
   "poster": "/cards/sherwani/img/poster.webp",
+  "thumb": "/brand/card-thumbs/sherwani.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -2728,6 +2815,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Shaadi",
   "group": "wedding",
   "poster": "/cards/shubh-aarambh/img/poster.webp",
+  "thumb": "/brand/card-thumbs/shubh-aarambh.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2765,6 +2853,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Baraat",
   "group": "wedding",
   "poster": "/cards/silsila/img/poster.webp",
+  "thumb": "/brand/card-thumbs/silsila.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2802,6 +2891,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Shaadi",
   "group": "wedding",
   "poster": "/cards/sindoor/img/poster.webp",
+  "thumb": "/brand/card-thumbs/sindoor.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2839,6 +2929,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah",
   "group": "wedding",
   "poster": "/cards/sitara-raat/img/poster.webp",
+  "thumb": "/brand/card-thumbs/sitara-raat.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2870,6 +2961,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Dua-e-Khair",
   "group": "dua",
   "poster": "/cards/subh/img/poster.webp",
+  "thumb": "/brand/card-thumbs/subh.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -2898,6 +2990,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Birthday Party",
   "group": "birthday",
   "poster": "/cards/surprise/img/poster.webp",
+  "thumb": "/brand/card-thumbs/surprise.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2923,6 +3016,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah",
   "group": "wedding",
   "poster": "/cards/sweet-box/img/poster.webp",
+  "thumb": "/brand/card-thumbs/sweet-box.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -2960,6 +3054,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Mehfil-e-Bismillah",
   "group": "bismillah",
   "poster": "/cards/tasbeeh/img/poster.webp",
+  "thumb": "/brand/card-thumbs/tasbeeh.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -2988,6 +3083,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah",
   "group": "wedding",
   "poster": "/cards/the-arch/img/poster.webp",
+  "thumb": "/brand/card-thumbs/the-arch.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -3025,6 +3121,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah",
   "group": "wedding",
   "poster": "/cards/the-scroll/img/poster.webp",
+  "thumb": "/brand/card-thumbs/the-scroll.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -3062,6 +3159,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Nikah",
   "group": "wedding",
   "poster": "/cards/the-swing/img/poster.webp",
+  "thumb": "/brand/card-thumbs/the-swing.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -3099,6 +3197,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Aqiqah",
   "group": "aqiqah",
   "poster": "/cards/titli/img/poster.webp",
+  "thumb": "/brand/card-thumbs/titli.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -3132,6 +3231,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Birthday Party",
   "group": "birthday",
   "poster": "/cards/tohfa/img/poster.webp",
+  "thumb": "/brand/card-thumbs/tohfa.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",
@@ -3157,6 +3257,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Aqiqah",
   "group": "aqiqah",
   "poster": "/cards/tohfa-e-rehmat/img/poster.webp",
+  "thumb": "/brand/card-thumbs/tohfa-e-rehmat.webp",
   "sample": {
    "layout": "person",
    "wording": "muslim",
@@ -3190,6 +3291,7 @@ export const CARD_ROWS: CardRow[] = [
   "occasion": "Umrah Mubarak",
   "group": "gathering",
   "poster": "/cards/zamzam/img/poster.webp",
+  "thumb": "/brand/card-thumbs/zamzam.webp",
   "sample": {
    "layout": "events",
    "wording": "muslim",

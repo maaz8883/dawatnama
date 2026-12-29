@@ -56,7 +56,7 @@ export default async function AdminDesigns() {
 
   const { all: cards, saved: cardSaved } = await loadCards();
   const cardItems = cards.map((c) => ({
-    slug: c.slug, name: c.name, occasion: c.occasion, group: c.group, groupLabel: c.groupLabel, poster: c.poster,
+    slug: c.slug, name: c.name, occasion: c.occasion, group: c.group, groupLabel: c.groupLabel, poster: c.thumb ?? c.poster,
     price: c.price, originalPrice: c.originalPrice, hidden: c.hidden, changed: Boolean(cardSaved[c.slug]),
   }));
   const cardGroups = CARD_GROUPS.map((g) => {
