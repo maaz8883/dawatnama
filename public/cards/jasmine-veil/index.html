@@ -338,7 +338,7 @@ bt.onclick=force;document.body.appendChild(bt)},3500)}
     <p class="lede t" data-k="lede">With the blessings of Allah and our elders, we request the honour of your presence as our children begin their life together.</p>
     <div class="fams">
       <div><small class="t" data-k="dOf">Daughter of</small><b class="t" data-k="bf">Mr &amp; Mrs Imran Sheikh</b></div>
-      <img src="wreath.webp" alt="">
+      <img loading="lazy" decoding="async" src="wreath.webp" alt="">
       <div><small class="t" data-k="sOf">Son of</small><b class="t" data-k="gf">Mr &amp; Mrs Asad Chaudhry</b></div>
     </div>
     <p class="verse t" data-k="verse">“And He placed between you affection and mercy. Indeed in that are signs for a people who reflect.”<b>Surah Ar-Rum · 30:21</b></p>
@@ -348,7 +348,7 @@ bt.onclick=force;document.body.appendChild(bt)},3500)}
     <div class="hang" aria-hidden="true"><span><img src="st2.webp" alt=""></span><span><img src="st5.webp" alt=""></span><span><img src="st8.webp" alt=""></span></div>
     <div class="sh"><div class="k t" data-k="qK">The nikah</div><h2 class="t" data-k="qH">Nikah ke <em>chuharay</em></h2></div>
     <div class="thaal" id="thaal" role="button" tabindex="0" aria-label="Tap the thaal to share the chuharay and reveal the nikah date">
-      <img src="thaal.webp" alt="">
+      <img loading="lazy" decoding="async" src="thaal.webp" alt="">
       <span class="date"><small class="t" data-k="nDay">Nikah · Friday</small><b>15</b><em>JANUARY 2027</em></span>
       <canvas id="thc"></canvas><span class="ring"></span>
     </div>
@@ -442,7 +442,7 @@ bt.onclick=force;document.body.appendChild(bt)},3500)}
   </section>
 
   <footer class="pad">
-    <img src="wreath.webp" alt="">
+    <img loading="lazy" decoding="async" src="wreath.webp" alt="">
     <div class="sig">Zainab &amp; Ahmed</div>
     <div class="fam t" data-k="foot">With love, the Sheikh and Chaudhry families</div>
     <div class="hash">#ZainabWedsAhmed</div>
@@ -614,7 +614,7 @@ th.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefa
 /* ---------- NIKAH NAMA COUNTDOWN ---------- */
 const target=new Date(EV[0].start).getTime();let prev={};
 function buildCd(){prev={};document.getElementById("ledger").innerHTML=`<div class="hd"><span class="t">${T[lang].led}</span><small class="t">${T[lang].ledS}</small></div>`+
-  [["d","days"],["h","hrs"],["m","min"],["s","sec"]].map(([k,l])=>`<div class="ln"><span class="t">${T[lang][l]}</span><i></i><b id="v${k}">--</b></div>`).join("")+`<img class="seal" src="wreath.webp" alt="">`}
+  [["d","days"],["h","hrs"],["m","min"],["s","sec"]].map(([k,l])=>`<div class="ln"><span class="t">${T[lang][l]}</span><i></i><b id="v${k}">--</b></div>`).join("")+`<img loading="lazy" decoding="async" class="seal" src="wreath.webp" alt="">`}
 function cdTick(force){const s=Math.max(0,Math.floor((target-Date.now())/1000));const v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
   for(const k in v){const b=document.getElementById("v"+k);if(!b)continue;const t=k==="d"?String(v[k]):String(v[k]).padStart(2,"0");if(prev[k]!==t){b.textContent=t;if(!force&&!reduce){b.classList.remove("tick");void b.offsetWidth;b.classList.add("tick")}prev[k]=t}}}
 

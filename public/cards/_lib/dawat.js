@@ -1,3 +1,67 @@
+/* DawatBhejo: first things first. On a slow connection a card's cover picture, its videos and its music all
+   start downloading at once, so the cover the guest is looking at arrives last. Until the page's pictures have
+   loaded (or the guest first touches the card), sounds and videos wait their turn; nothing is made smaller,
+   and anything the card plays before then still loads at once. */
+(function () {
+  var released = false, waiting = [], held = [];
+  function release() {
+    if (released) return;
+    released = true;
+    for (var i = 0; i < held.length; i++) {
+      var m = held[i];
+      if (m.preload === "none" && m.__dwPre) { m.preload = m.__dwPre; if (m.paused && m.networkState !== 2) try { m.load(); } catch (_) {} }
+    }
+    held = [];
+    var w = waiting; waiting = [];
+    for (var j = 0; j < w.length; j++) w[j]();
+  }
+  addEventListener("load", function () { setTimeout(release, 50); });
+  ["pointerdown", "touchstart", "keydown", "mousedown"].forEach(function (e) { addEventListener(e, release, true); });
+  setTimeout(release, 12000);
+  function hold(m) {
+    if (released || m.__dwHeld) return;
+    m.__dwHeld = true;
+    var pre = m.getAttribute("preload") || m.preload || "auto";
+    if (pre === "none") return;
+    m.__dwPre = pre === "" ? "auto" : pre;
+    m.preload = "none";
+    held.push(m);
+    var play = m.play;
+    m.play = function () { if (m.preload === "none" && m.__dwPre) { m.preload = m.__dwPre; } return play.apply(m, arguments); };
+  }
+  // Sounds fetched with fetch() and decoded (tap sounds, background music).
+  var F = window.fetch;
+  if (F) window.fetch = function (u) {
+    var a = arguments, s = typeof u === "string" ? u : (u && u.url) || "";
+    if (released || !/\.(mp3|m4a|aac|ogg|wav)(\?|#|$)/i.test(s)) return F.apply(window, a);
+    return new Promise(function (ok) { waiting.push(ok); }).then(function () { return F.apply(window, a); });
+  };
+  // new Audio(src)
+  var A = window.Audio;
+  if (A) {
+    var Wrapped = function (src) { var x = new A(); hold(x); if (src !== undefined) x.src = src; return x; };
+    Wrapped.prototype = A.prototype;
+    window.Audio = Wrapped;
+  }
+  // Pictures the card's script writes into the page (events, gallery) load as the guest scrolls near them.
+  function lazy(h) { return typeof h === "string" && h.indexOf("<img") >= 0 ? h.replace(/<img(?![^>]*\sloading=)/g, '<img loading="lazy" decoding="async"') : h; }
+  var IH = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
+  if (IH && IH.set) Object.defineProperty(Element.prototype, "innerHTML", { configurable: true, enumerable: IH.enumerable, get: IH.get, set: function (h) { IH.set.call(this, released ? h : lazy(h)); } });
+  var IA = Element.prototype.insertAdjacentHTML;
+  Element.prototype.insertAdjacentHTML = function (w, h) { return IA.call(this, w, released ? h : lazy(h)); };
+  // <video> and <audio> in the page, or added by the card's script.
+  function scan(n) {
+    if (!n || n.nodeType !== 1) return;
+    if (n.tagName === "VIDEO" || n.tagName === "AUDIO") hold(n);
+    if (n.querySelectorAll) { var l = n.querySelectorAll("video,audio"); for (var i = 0; i < l.length; i++) hold(l[i]); }
+  }
+  var mo = new MutationObserver(function (rs) {
+    if (released) return mo.disconnect();
+    for (var i = 0; i < rs.length; i++) for (var j = 0; j < rs[i].addedNodes.length; j++) scan(rs[i].addedNodes[j]);
+  });
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+})();
+
 /* DawatBhejo: cards show in English for now. Hides the Urdu switch, and any text whose letters were damaged
    (shown as U+FFFD), so guests never see broken characters. Runs again whenever the card redraws itself. */
 (function () {

@@ -358,40 +358,40 @@ bt.onclick=force;document.body.appendChild(bt)},3500)}
     <p class="lede t" data-k="lede">Three evenings of haldi, geet and mehndi, and a lot of chooriyan. Come and fill the house with colour.</p>
     <div class="fams">
       <div><small class="t" data-k="dOf">Daughter of</small><b class="t" data-k="bf">Mr &amp; Mrs Kamran Qureshi</b></div>
-      <img src="ring.webp" alt="">
+      <img loading="lazy" decoding="async" src="ring.webp" alt="">
       <div><small class="t" data-k="sOf">Son of</small><b class="t" data-k="gf">Mr &amp; Mrs Tariq Malik</b></div>
     </div>
     <p class="verse t" data-k="verse">“And among His signs is that He created for you spouses, that you may find tranquillity in them.”<b>Surah Ar-Rum · 30:21</b></p>
   </section>
 
-  <div class="roll" aria-hidden="true"><img src="ring.webp" alt=""></div>
+  <div class="roll" aria-hidden="true"><img loading="lazy" decoding="async" src="ring.webp" alt=""></div>
 
   <section class="pad">
     <div class="sh"><div class="k t" data-k="dK">The date</div><h2 class="t" data-k="dH">Slide the <em>choori</em></h2></div>
     <div class="rodbox" id="rodbox">
       <div class="dateunder"><div class="dd"><b>06</b><span><small class="t" data-k="mehNight">Mehndi night</small>December<br>2026</span></div></div>
       <div class="rod"></div>
-      <button class="slider" id="slider" aria-label="Slide the choori along the rod to reveal the date"><img src="bpink.webp" alt=""></button>
+      <button class="slider" id="slider" aria-label="Slide the choori along the rod to reveal the date"><img loading="lazy" decoding="async" src="bpink.webp" alt=""></button>
     </div>
     <div class="hint t" data-k="dN" id="dN">Drag the pink chooriyan to the end of the rod</div>
     <div><a class="pill" id="saveDate" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="t" data-k="save">Save the date</span></a></div>
   </section>
 
-  <div class="roll" aria-hidden="true"><img src="ring.webp" alt=""></div>
+  <div class="roll" aria-hidden="true"><img loading="lazy" decoding="async" src="ring.webp" alt=""></div>
 
   <section class="pad">
     <div class="sh"><div class="k t" data-k="cK">Counting down</div><h2 class="t" data-k="cH">Until the <em>mehndi</em></h2></div>
     <div class="rings" id="cd"></div>
   </section>
 
-  <div class="roll" aria-hidden="true"><img src="ring.webp" alt=""></div>
+  <div class="roll" aria-hidden="true"><img loading="lazy" decoding="async" src="ring.webp" alt=""></div>
 
   <section class="pad">
     <div class="sh"><div class="k t" data-k="eK">Three evenings</div><h2 class="t" data-k="eH">The <em>functions</em></h2></div>
     <div class="evs" id="evs"></div>
   </section>
 
-  <div class="roll" aria-hidden="true"><img src="ring.webp" alt=""></div>
+  <div class="roll" aria-hidden="true"><img loading="lazy" decoding="async" src="ring.webp" alt=""></div>
 
   <section class="pad">
     <div class="sh"><div class="k t" data-k="pK">Sunday, 6 December</div><h2 class="t" data-k="pH">Mehndi <em>night</em></h2></div>
@@ -414,7 +414,7 @@ bt.onclick=force;document.body.appendChild(bt)},3500)}
     <div class="acc-list" id="rasm"></div>
   </section>
 
-  <div class="roll" aria-hidden="true"><img src="ring.webp" alt=""></div>
+  <div class="roll" aria-hidden="true"><img loading="lazy" decoding="async" src="ring.webp" alt=""></div>
 
   <section class="pad venue">
     <div class="sh"><div class="k t" data-k="vK">Mehndi venue</div><h2 class="t" data-k="vH">Where to <em>come</em></h2></div>
@@ -473,7 +473,7 @@ bt.onclick=force;document.body.appendChild(bt)},3500)}
   </section>
 
   <footer class="pad">
-    <img src="ring.webp" alt="">
+    <img loading="lazy" decoding="async" src="ring.webp" alt="">
     <div class="sig">Mahira &amp; Saad</div>
     <div class="fam t" data-k="foot">With love, the Qureshi and Malik families</div>
     <div class="hash">#MahiraKiChooriyan</div>
@@ -639,7 +639,7 @@ sl.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "||e.key==="Arro
 
 /* ---------- COUNTDOWN in kundan rings ---------- */
 const target=new Date(EV[2].start).getTime();let prev={};
-function buildCd(){prev={};document.getElementById("cd").innerHTML=[["d","days"],["h","hrs"],["m","min"],["s","sec"]].map(([k,l])=>`<div class="rg"><div class="r"><img src="ring.webp" alt=""><b id="v${k}">--</b></div><small class="${lang==="ur"?"t":""}" style="${lang==="ur"?"letter-spacing:0;font-size:12px":""}">${T[lang][l]}</small></div>`).join("")}
+function buildCd(){prev={};document.getElementById("cd").innerHTML=[["d","days"],["h","hrs"],["m","min"],["s","sec"]].map(([k,l])=>`<div class="rg"><div class="r"><img loading="lazy" decoding="async" src="ring.webp" alt=""><b id="v${k}">--</b></div><small class="${lang==="ur"?"t":""}" style="${lang==="ur"?"letter-spacing:0;font-size:12px":""}">${T[lang][l]}</small></div>`).join("")}
 function cdTick(force){const s=Math.max(0,Math.floor((target-Date.now())/1000));const v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
   for(const k in v){const b=document.getElementById("v"+k);if(!b)continue;const t=k==="d"?String(v[k]):String(v[k]).padStart(2,"0");if(prev[k]!==t){b.textContent=t;if(!force&&!reduce){b.classList.remove("tick");void b.offsetWidth;b.classList.add("tick")}prev[k]=t}}}
 buildCd();cdTick(true);setInterval(()=>cdTick(false),1000);
