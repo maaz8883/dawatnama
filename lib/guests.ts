@@ -24,5 +24,5 @@ export function eventsFor(events: InviteEvent[], allowed: string[] | null) {
 }
 
 export function cleanName(v: unknown) {
-  return typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, 80) : "";
+  return typeof v === "string" ? v.replace(/[<>"`]/g, "").replace(/\s+/g, " ").trim().slice(0, 80) : "";
 }

@@ -1,6 +1,7 @@
 import type { Design, InviteData, InviteEvent } from "@/lib/designs";
 
-const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+// Names, dates and places never need < > " or `; cards write them into the page as HTML.
+const str = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/[<>"`]/g, "").trim().slice(0, max) : "");
 
 /** Cleans data coming from the browser before it is saved. */
 export function sanitizeInvite(raw: unknown, design: Design): InviteData {

@@ -44,14 +44,24 @@ export async function createInvitation(designSlug: string, raw: unknown): Promis
 export async function saveInvitation(id: string, raw: unknown): Promise<Result> {
   const user = await getUser();
   if (!user) return loggedOut;
-  const [row] = await query<{ design_slug: string }>("SELECT design_slug FROM invitations WHERE id = ? AND user_id = ?", [
+  const [row] = await query<{ design_slug: string; status: string }>("SELECT design_slug, status FROM invitations WHERE id = ? AND user_id = ?", [
     String(id),
     user.id,
   ]);
   const design = row && getDesign(row.design_slug);
   if (!design) return { ok: false, error: "Invitation not found." };
+  const data = sanitizeInvite(raw, design);
+  // A published One Function card stays at one function (publishing already checks this; editing must too).
+  if (row.status === "published" && data.events.length > 1) {
+    try {
+      const [p] = await query<{ plan: string | null }>("SELECT plan FROM invitations WHERE id = ?", [String(id)]);
+      if (p?.plan === "one") return { ok: false, error: "Your One Function plan covers one event. Keep one event, or message us to upgrade." };
+    } catch (err) {
+      if (!isMissingColumn(err)) throw err;
+    }
+  }
   await execute("UPDATE invitations SET data = ? WHERE id = ? AND user_id = ?", [
-    JSON.stringify(sanitizeInvite(raw, design)),
+    JSON.stringify(data),
     String(id),
     user.id,
   ]);

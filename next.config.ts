@@ -16,6 +16,21 @@ const nextConfig: NextConfig = {
   // pages, only to their own pictures and sounds (which therefore allow any origin).
   async headers() {
     return [
+      // Every page: not to be shown inside another site's frame (clickjacking), no type guessing, and the full
+      // address (with a guest's personal link) is not passed on to other sites.
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+      // Families' invitations, their photos and customers' own pages stay out of search engines.
+      ...["/i/:path*", "/photo/:path*", "/dashboard/:path*", "/dashboard", "/login"].map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      })),
       {
         source: "/cards/:path*",
         headers: [

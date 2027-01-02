@@ -121,6 +121,14 @@
     }
   } catch (e) { D = null; }
   if (!D || typeof D !== "object") { window.__dw = window.__dwEV = window.__dwT = function () {}; return; }
+  // The cards write these words into the page as HTML, and anyone can make a link with its own #dw=, so no
+  // value may carry markup: names, dates and places never need < > " or `.
+  (function clean(o) {
+    for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) {
+      if (typeof o[k] === "string") o[k] = o[k].replace(/[<>"`]/g, "").slice(0, 300);
+      else if (o[k] && typeof o[k] === "object") clean(o[k]);
+    }
+  })(D);
 
   var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
